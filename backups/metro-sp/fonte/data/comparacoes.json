@@ -1,0 +1,18 @@
+{
+  "comparacoes_custo": [
+    {"titulo": "Linha 6-Laranja (linha inteira)", "trecho": "6-jp-perdizes", "de": {"data": "2013-11", "valor_bi": 9.6}, "para": {"data": "2026-06", "valor_bi": 19.0},
+     "nota": "Mesmo escopo: linha inteira, 15 estações. Corrigido pela inflação, o custo é parecido; a perda está nos 9 anos de atraso e no dinheiro gasto na obra abandonada."},
+    {"titulo": "Linha 5-Lilás: obras civis da extensão", "trecho": "5-extensao", "de": {"data": "2009-09", "valor_bi": 3.4}, "para": {"data": "2015-11", "valor_bi": 5.1},
+     "nota": "Mesmo escopo: obras civis dos 11,5 km (sem trens e sistemas)."},
+    {"titulo": "Linha 17-Ouro: custo por km", "trecho": "17-fase1", "de": {"data": "2010-06", "valor_bi": 2.64, "km": 17.7}, "para": {"data": "2026-03", "valor_bi": 5.97, "km": 6.7},
+     "nota": "O projeto de 2010 previa 17,7 km; o que foi entregue tem 6,7 km. Comparação por quilômetro. O valor de 2026 inclui R$ 989 mi em trens."}
+  ],
+  "custo_do_fracasso": [
+    {"trecho": "6-jp-perdizes", "valor_bi": 1.7, "data": "2018-12", "titulo": "gastos na Linha 6 até a obra ser abandonada", "detalhe": "Cerca de 15% da obra estava feita quando o consórcio parou, em 2016. A PPP foi declarada caduca em 2018.", "ref": {"tipo": "problemas", "data": "2018-12"}},
+    {"trecho": "6-jp-perdizes", "valor_bi": 3.69, "data": "2025-12", "titulo": "de aporte extra do Estado para acelerar a Linha 6", "detalhe": "O item tinha orçamento original de R$ 230 milhões.", "ref": {"tipo": "custos", "data": "2025-12"}},
+    {"trecho": "17-fase1", "valor_bi": 0.27, "data": "2023-01", "titulo": "gastos para concluir só 5% das obras da Linha 17", "detalhe": "Até jan/2023, 62,6% dos contratos da linha estavam rescindidos ou anulados.", "ref": {"tipo": "problemas", "data": "2023-01"}},
+    {"trecho": "4-principal", "valor_bi": 0.201, "data": "2015-07", "titulo": "pagos à empreiteira da Linha 4 antes da rescisão", "detalhe": "As quatro estações ficaram paradas até uma nova licitação, de R$ 858,7 milhões.", "ref": {"tipo": "problemas", "data": "2015-07"}},
+    {"trecho": "15-oratorio-sao-mateus", "valor_bi": 0.0286, "data": "2020-02", "titulo": "em ônibus enquanto o monotrilho ficou 94 dias parado", "detalhe": "Linha inteira parada após o estouro de um pneu em 2020.", "ref": {"tipo": "paralisacoes", "data": "2020-02"}},
+    {"trecho": "5-extensao", "valor_bi": 0.327, "data": "2011-11", "titulo": "de prejuízo estimado pelo MP na licitação da Linha 5", "detalhe": "Estimativa do Ministério Público, contestada pelo governo. Em 2023 o TJ-SP manteve a condenação de um ex-diretor do Metrô.", "ref": {"tipo": "problemas", "data": "2011-11"}}
+  ]
+}

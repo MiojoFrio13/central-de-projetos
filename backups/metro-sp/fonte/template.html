@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrô e trens de São Paulo — Promessa vs Realidade</title>
+<meta name="claude:search" content="Mapa interativo do metrô e dos trens de São Paulo que compara as datas prometidas para cada linha e extensão com as datas reais de entrega. A pessoa filtra linhas por situação (operando, em obras, paralisada, planejada), clica num trecho para ver o histórico de promessas com fontes e abre um gráfico de linha do tempo com os atrasos. Painel de transparência sobre obras públicas de transporte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/* Direção: "placa de obra" — a abertura é uma placa de obra pública preenchida com os
+   números da rede, carimbada de vermelho; o resto do relatório corre como uma linha de
+   metrô (estações numeradas = achados). Paleta areia/concreto conversa com o mapa-base. */
+:root{
+  --areia:#ECE8DD;      /* fundo: mesmo tom do mapa-base */
+  --areia-2:#E3DDD0;    /* faixas e trilhas de barra */
+  --papel:#FCFBF7;      /* superfícies (placa, painel, recibos) */
+  --tinta:#1D2733;      /* texto e traço principal */
+  --terra:#5E5647;      /* texto secundário (AA sobre areia e papel) */
+  --fio:#D3CCBD;        /* fios e divisórias */
+  --alerta:#B42318;     /* atraso, promessa vencida */
+  --alerta-claro:#F6DAD5;
+  --ok:#2F7D5B; --ok-texto:#24694B;
+  --obra:#F2B230;       /* amarelo de obra (só em faixas/barras) */
+  --foco:#0B5BC4;
+  --f-texto:"Archivo", "Segoe UI", system-ui, sans-serif;
+  --f-sinal:"Archivo", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --fita:repeating-linear-gradient(-45deg,var(--obra) 0 9px,var(--tinta) 9px 18px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--areia);color:var(--tinta);font:16px/1.5 var(--f-texto);display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:var(--foco);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit}
+b,strong{font-weight:650}
+
+/* Cabeçalho ------------------------------------------------------- */
+.cab{padding:18px 32px 0;max-width:1240px;width:100%;margin:0 auto}
+.cab-topo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-bottom:14px}
+.cab h1{font:800 semi-condensed 1.25rem/1.1 var(--f-sinal);margin:0;letter-spacing:-.005em;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.cab h1::before{content:"";align-self:center;width:30px;height:10px;border-radius:5px;background:var(--tinta);box-shadow:0 0 0 3px var(--areia),0 0 0 5px var(--tinta);margin:0 6px 0 4px;flex:0 0 auto}
+.cab h1 span{font-weight:450;font-stretch:100%;color:var(--terra);font-size:.82em;letter-spacing:0}
+.cab .meta{font-size:.84rem;color:var(--terra);margin:0}
+.cab .meta button{background:none;border:0;padding:12px 0;margin:-12px 0;color:var(--tinta);text-decoration:underline;text-underline-offset:.15em;cursor:pointer;font-size:inherit;font-weight:600}
+
+/* Placa de obra (abertura) ---------------------------------------- */
+.placa{position:relative;background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:0 7px 0 rgba(29,39,51,.14);
+  /* parafusos nos quatro cantos */
+  background-image:radial-gradient(circle at 16px 16px,var(--fio) 0 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 16px) 16px,var(--fio) 0 4px,transparent 4.5px),radial-gradient(circle at 16px calc(100% - 30px),var(--fio) 0 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 16px) calc(100% - 30px),var(--fio) 0 4px,transparent 4.5px);
+  overflow:hidden;margin-bottom:26px}
+.placa-faixa{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;align-items:baseline;margin:0;padding:9px 40px;background:var(--tinta);color:#fff;font-size:.86rem}
+.placa-faixa b{font:700 semi-condensed .95rem/1.3 var(--f-sinal);letter-spacing:.01em}
+.placa-faixa span{color:#C9D1D9}
+.placa-corpo{padding:30px 40px 0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:start}
+.placa-corpo .placar{grid-column:1/-1}
+.manchete{margin:0;font:850 extra-condensed clamp(2.4rem,4.6vw,4.25rem)/.95 var(--f-sinal);letter-spacing:-.004em;color:var(--tinta);max-width:22ch;text-wrap:balance}
+.carimbo{position:relative;margin:14px 8px 0 0;transform:rotate(-9deg);padding:10px 18px 9px;border:4px double var(--alerta);border-radius:8px;color:var(--alerta);font:850 condensed clamp(1.3rem,2.3vw,2rem)/1 var(--f-sinal);text-transform:uppercase;letter-spacing:.06em;text-align:center;mix-blend-mode:multiply;opacity:.92;
+  animation:carimbar .5s cubic-bezier(.2,1.6,.4,1) .35s both;pointer-events:none}
+.carimbo small{display:block;font:700 normal .7rem/1.3 var(--f-texto);letter-spacing:.04em;margin-top:5px}
+.manchete:empty,.manchete:empty ~ .carimbo{display:none}
+@keyframes carimbar{from{opacity:0;transform:rotate(-14deg) scale(1.9)}to{opacity:.92;transform:rotate(-9deg) scale(1)}}
+
+/* Placar ---------------------------------------------------------- */
+.placar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:26px 0 0;border-top:2px solid var(--tinta)}
+.placar > div:not(.km){padding:14px 16px 18px 0}
+.placar > div:not(.km) + div:not(.km){padding-left:16px;border-left:1px solid var(--fio)}
+.placar .num{font:800 condensed 2.6rem/1 var(--f-sinal);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.placar #p-prazo{color:var(--alerta)}
+.placar .rot{font-size:.84rem;color:var(--terra);line-height:1.3;margin-top:6px;max-width:22ch}
+.placar .km{grid-column:1/-1;grid-row:2;padding:14px 0 20px;border-top:1px solid var(--fio);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center}
+.placar .km .rot{margin:0;font-weight:600;color:var(--tinta)}
+.kmbar{display:flex;height:16px;gap:3px;border-radius:8px;overflow:hidden}
+.kmbar span{display:block;min-width:4px}
+.kmleg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.84rem;color:var(--terra)}
+.kmleg b{font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums}
+.kmleg svg{vertical-align:middle;margin-right:5px}
+.placa::after{content:"";display:block;height:12px;background:var(--fita);border-top:2px solid var(--tinta)}
+
+/* Barra de controle ---------------------------------------------- */
+.controle{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:10px 32px;background:var(--areia);border-bottom:2px solid var(--tinta);position:relative;z-index:1100}
+.abas{display:flex;gap:2px;background:var(--areia-2);padding:3px;border-radius:12px}
+.abas button{white-space:nowrap;border:0;background:none;min-height:42px;padding:6px 16px;border-radius:9px;cursor:pointer;font:700 semi-condensed 1rem/1.1 var(--f-sinal);color:var(--terra);transition:background .15s,color .15s}
+.abas button:hover{color:var(--tinta);background:rgba(255,255,255,.55)}
+.abas button[aria-selected="true"]{background:var(--tinta);color:#fff}
+fieldset{border:0;margin:0;padding:0;min-width:0;min-inline-size:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+legend{float:left;font-size:.82rem;font-weight:600;color:var(--terra);margin-right:6px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px 4px 7px;border:1.5px solid var(--fio);border-radius:999px;font-size:.86rem;font-weight:500;cursor:pointer;user-select:none;background:var(--papel);transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--tinta)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.chip:has(input:not(:checked)){background:transparent;color:var(--terra);text-decoration:line-through;border-style:dashed}
+.chip:has(input:not(:checked)) .sel{opacity:.35}
+.chip:has(input[type=radio]){padding:4px 14px}
+.chip:has(input[type=radio]:not(:checked)){background:var(--papel);color:inherit;text-decoration:none;border-style:solid}
+.chip:has(input[type=radio]:checked){background:var(--tinta);color:#fff;border-color:var(--tinta)}
+#f-modo[hidden]{display:none}
+#f-linhas{flex:1 1 320px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 24px 3px 2px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+#f-linhas legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip{flex:0 0 auto}
+.chip > span:last-child{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnum{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 4px;border-radius:6px;font:800 condensed .9rem/1 var(--f-sinal);flex:0 0 auto}
+
+/* Área principal -------------------------------------------------- */
+.principal{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 410px;grid-template-rows:minmax(0,1fr);min-height:0}
+.vista{position:relative;min-height:520px;min-width:0}
+.vista[hidden]{display:none}
+#mapa{position:absolute;inset:0;background:#E6E2D6}
+.mapa-aviso{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--terra)}
+
+/* Modo "app" (mapa e linha do tempo): cabeçalho compacto ---------- */
+body:not([data-aba="balanco"]){height:100vh;overflow:hidden}
+body:not([data-aba="balanco"]) .cab{display:flex;align-items:center;gap:14px 28px;max-width:none;padding:10px 32px;background:var(--papel);border-bottom:1px solid var(--fio)}
+body:not([data-aba="balanco"]) .cab-topo{display:block;padding:0;flex:0 1 auto}
+body:not([data-aba="balanco"]) .cab-topo .meta{margin-top:3px}
+body:not([data-aba="balanco"]) .placa{display:contents}
+body:not([data-aba="balanco"]) .placa::after,
+body:not([data-aba="balanco"]) .placa-faixa,
+body:not([data-aba="balanco"]) .manchete,
+body:not([data-aba="balanco"]) .carimbo{display:none}
+body:not([data-aba="balanco"]) .placa-corpo{display:contents}
+body:not([data-aba="balanco"]) .placar{flex:1;margin:0;border:0;grid-template-columns:minmax(220px,1.7fr) repeat(5,minmax(0,1fr));align-items:center;gap:0}
+body:not([data-aba="balanco"]) .placar .km{grid-column:1;grid-row:1;border:0;padding:0 18px 0 0;grid-template-columns:minmax(0,1fr);gap:5px}
+body:not([data-aba="balanco"]) .placar .km > .rot{display:none}
+body:not([data-aba="balanco"]) .kmbar{height:10px}
+body:not([data-aba="balanco"]) .kmleg{font-size:.74rem;gap:0 12px;display:grid;grid-template-columns:auto auto;justify-content:start}
+body:not([data-aba="balanco"]) .placar > div:not(.km){padding:2px 0 2px 14px;border-left:1px solid var(--fio)}
+body:not([data-aba="balanco"]) .placar .num{font-size:1.5rem}
+body:not([data-aba="balanco"]) .placar .rot{font-size:.72rem;margin-top:2px;line-height:1.2}
+body:not([data-aba="balanco"]) .controle{padding:8px 32px;border-bottom-width:1px;border-bottom-color:var(--fio);background:var(--papel)}
+
+/* Modo relatório (prometido × entregue): a página rola inteira ---- */
+body[data-aba="balanco"]{height:auto}
+html:has(body[data-aba="balanco"]){height:auto}
+body[data-aba="balanco"] .controle{position:sticky;top:0;box-shadow:0 1px 0 rgba(29,39,51,.06)}
+body[data-aba="balanco"] .controle > *{max-width:none}
+body[data-aba="balanco"] #f-status{display:none}
+body[data-aba="balanco"] .principal{display:block}
+
+/* Painel ---------------------------------------------------------- */
+.painel{background:var(--papel);border-left:2px solid var(--tinta);overflow:auto;min-height:0}
+.puxador{display:none}
+.painel-corpo{padding:20px 24px 32px}
+.painel h2{font:800 condensed 1.9rem/1 var(--f-sinal);margin:6px 0 4px;letter-spacing:-.005em}
+.painel h3{font:750 semi-condensed 1.02rem/1.2 var(--f-sinal);margin:26px 0 10px;color:var(--tinta);padding-top:12px;border-top:1px solid var(--fio)}
+.painel .sub{color:var(--terra);font-size:.9rem;margin:0}
+#det-titulo:focus{outline:none}
+.voltar{background:none;border:0;padding:10px 0;margin:-6px 0 0;min-height:44px;color:var(--foco);cursor:pointer;font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:.15em}
+.lista{list-style:none;margin:12px 0 0;padding:0}
+.lista li+li{border-top:1px solid var(--fio)}
+.lista button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;min-height:52px;text-align:left;background:none;border:0;padding:9px 6px;cursor:pointer;border-radius:8px;transition:background .12s}
+.lista button:hover{background:var(--areia)}
+.lista .tn{font-weight:550;line-height:1.25}
+.lista .tn small{display:block;color:var(--terra);font-weight:400;font-size:.8rem}
+.lista .at{font:800 condensed 1.05rem/1 var(--f-sinal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vazio{color:var(--terra);font-size:.92rem}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:650;padding:3px 10px 3px 7px;border-radius:999px;border:1.5px solid currentColor;background:var(--papel)}
+.badge.operando{color:#1D5E33}.badge.obras{color:#7A4300}.badge.paralisada{color:var(--alerta)}.badge.planejada{color:#4D4A42}
+.fatos{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 0;font-size:.9rem}
+.veredito{margin:18px 0 0;padding:14px 16px 13px;border:2px solid var(--tinta);border-radius:10px;background:var(--areia)}
+.veredito.atrasado{border:3px double var(--alerta);background:#FDF3F1}
+.veredito .grande{font:850 condensed 2.1rem/1 var(--f-sinal);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.veredito.atrasado .grande{color:var(--alerta)}
+.veredito p{margin:6px 0 0;font-size:.9rem;color:var(--terra)}
+
+.tl{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.tl li{position:relative;padding:0 0 16px 28px}
+.tl li::before{content:"";position:absolute;left:5px;top:14px;bottom:-2px;width:4px;border-radius:2px;background:var(--fio)}
+.tl li:last-child::before{display:none}
+.tl .pt{position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:3px solid var(--tinta);background:var(--papel)}
+.tl .pt.cheio{background:var(--tinta)}
+.tl .pt.losango{border-radius:3px;transform:rotate(45deg) scale(.85)}
+.tl .quando{font-size:.8rem;color:var(--terra);font-variant-numeric:tabular-nums}
+.tl .oque{font-weight:650;line-height:1.3}
+.tl .oque .dif{font-weight:700;color:var(--alerta);white-space:nowrap}
+.tl .quem,.tl .nota{font-size:.88rem;color:var(--terra)}
+.tl .fonte{font-size:.85rem}
+.situ{font-size:.95rem;max-width:62ch}
+.fontes{margin:6px 0 0;padding-left:18px;font-size:.85rem}
+.custos{list-style:none;margin:0;padding:0}.custos li{padding:9px 0;border-bottom:1px solid var(--fio)}
+.custos .v{font:800 condensed 1.3rem/1 var(--f-sinal)}.custos .tp{font-size:.78rem;color:var(--terra);margin-left:8px}
+.custos .bar{height:8px;background:var(--alerta);border-radius:0 4px 4px 0;margin:7px 0 5px}.custos .esc{font-size:.82rem;color:var(--terra)}
+.parada{background:#FDF3F1;border-left:4px solid var(--alerta);border-radius:0 8px 8px 0;padding:9px 12px;margin:6px 0;font-size:.88rem}
+.probs{margin:0;padding-left:18px;font-size:.88rem}.probs li{margin:6px 0}.probs .d{font-weight:700}
+.nota-nominal{font-size:.76rem;color:var(--terra);margin:6px 0 0}
+
+/* Gantt ----------------------------------------------------------- */
+#vista-promessas{overflow:auto;padding:16px 32px 40px;background:var(--papel)}
+.g-topo{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.g-topo label{font-size:.88rem;font-weight:600;color:var(--terra);display:inline-flex;align-items:center;gap:8px}
+.g-topo select{font:inherit;font-size:.9rem;font-weight:500;min-height:40px;padding:4px 10px;border:1.5px solid var(--fio);border-radius:8px;background:var(--papel);color:var(--tinta)}
+.g-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--terra);align-items:center}
+.g-leg i{display:inline-block;vertical-align:middle;margin-right:5px}
+.gantt{min-width:720px}
+.g-eixo,.g-linha{display:grid;grid-template-columns:240px minmax(0,1fr) 96px;align-items:center}
+.g-eixo{position:sticky;top:-16px;background:var(--papel);z-index:3;height:30px;border-bottom:2px solid var(--tinta)}
+.g-trilha{position:relative;height:100%}
+.g-ano{position:absolute;top:8px;transform:translateX(-50%);font:600 condensed .84rem/1 var(--f-sinal);color:var(--terra);font-variant-numeric:tabular-nums}
+.g-linha{width:100%;min-height:46px;background:none;border:0;border-bottom:1px solid #ECE7DC;padding:0;text-align:left;cursor:pointer}
+.g-linha:hover,.g-linha.ativo{background:#F3EFE6}
+.g-rot{display:flex;gap:8px;align-items:center;padding:6px 10px 6px 2px;font-size:.88rem;font-weight:550;line-height:1.2;position:sticky;left:0;z-index:4;background:var(--papel)}
+.g-linha:hover .g-rot,.g-linha.ativo .g-rot{background:#F3EFE6}
+.g-rot small{display:block;color:var(--terra);font-size:.76rem;font-weight:400}
+.g-grade{position:absolute;top:0;bottom:0;width:1px;background:#EEE9DF}
+.g-hoje{position:absolute;top:0;bottom:0;width:0;border-left:2px dotted var(--tinta);z-index:1}
+.g-janela{position:absolute;top:50%;height:6px;margin-top:-3px;background:#C9C2B3;border-radius:3px}
+.g-atraso{position:absolute;top:50%;height:12px;margin-top:-6px;background:rgba(180,35,24,.82);border-radius:0 6px 6px 0}
+.g-atraso.previsto{background:repeating-linear-gradient(135deg,rgba(180,35,24,.8) 0 4px,rgba(180,35,24,.2) 4px 8px)}
+.g-atraso.aberto{background:linear-gradient(90deg,rgba(180,35,24,.65),rgba(180,35,24,0))}
+.g-reprog{position:absolute;top:50%;height:0;border-top:1.5px dashed var(--tinta);z-index:1}
+.g-prom{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;transform:rotate(45deg);background:var(--papel);border:2px solid var(--tinta);z-index:2}
+.g-prom.primeira{background:var(--tinta)}
+.g-fim{position:absolute;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;border:3px solid var(--tinta);background:var(--papel);z-index:2}
+.g-fim.real{background:var(--tinta)}
+.g-val{font:800 condensed 1.08rem/1 var(--f-sinal);text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.g-val.atrasado{color:var(--alerta)}
+.g-val small{display:block;font:400 normal .72rem/1.25 var(--f-texto);color:var(--terra);margin-top:2px}
+
+/* Metodologia ----------------------------------------------------- */
+dialog{max-width:640px;border:3px solid var(--tinta);border-radius:14px;padding:24px 28px;color:var(--tinta);background:var(--papel);box-shadow:0 8px 0 rgba(29,39,51,.2)}
+dialog::backdrop{background:rgba(29,39,51,.55)}
+dialog h2{font:850 condensed 1.9rem/1 var(--f-sinal);margin:0 0 12px}
+dialog li{margin-bottom:7px;font-size:.95rem}
+dialog .fechar{margin-top:10px;min-height:44px;padding:6px 20px;border-radius:9px;border:0;background:var(--tinta);color:#fff;cursor:pointer;font-weight:650}
+.erro-dados{margin:24px;padding:16px;border-left:5px solid var(--alerta);background:var(--papel)}
+
+.leaflet-tooltip{font:550 .82rem/1.2 var(--f-texto);border-radius:6px;border:1.5px solid var(--tinta);box-shadow:0 3px 0 rgba(29,39,51,.15)}
+.leaflet-container{font-family:var(--f-texto)}
+.leaflet-bar{border:2px solid var(--tinta)!important;border-radius:10px!important;box-shadow:0 3px 0 rgba(29,39,51,.15)!important;overflow:hidden}
+.leaflet-bar a{width:36px!important;height:36px!important;line-height:34px!important;color:var(--tinta)!important;background:var(--papel)!important}
+.tiles-claros{filter:grayscale(1) brightness(1.08) contrast(.85) opacity(.75)}
+.leaflet-container.sem-fundo{background:#E6E2D6}
+.rotulo-ref{background:none;border:0;box-shadow:none;color:#5f7484;font:600 11px/1 Archivo,system-ui,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.rotulo-ref::before{display:none}
+
+/* Prometido × entregue: relatório como uma linha de metrô ---------- */
+.principal.so-vista{grid-template-columns:minmax(0,1fr)}
+.principal.so-vista .painel{display:none}
+.balanco{background:var(--areia)}
+.bl{max-width:1240px;margin:0 auto;padding:12px 32px 80px;counter-reset:achado;position:relative}
+.bl::before{content:"";position:absolute;left:calc(32px + 21px);top:44px;bottom:120px;width:6px;border-radius:3px;background:var(--tinta)}
+.bl-sec{scroll-margin-top:70px;position:relative;padding:40px 0 44px 96px;counter-increment:achado}
+.bl-sec + .bl-sec{border-top:1px solid var(--fio)}
+.bl-sec::before{content:counter(achado);position:absolute;left:3px;top:38px;width:42px;height:42px;border-radius:50%;background:var(--papel);border:6px solid var(--tinta);display:grid;place-items:center;font:850 condensed 1.15rem/1 var(--f-sinal);box-sizing:border-box}
+.bl-sec h2{font:850 extra-condensed clamp(2rem,3.6vw,3.1rem)/.98 var(--f-sinal);letter-spacing:-.01em;margin:0 0 14px;max-width:24ch;text-wrap:balance}
+.bl-lead{font-size:1.16rem;line-height:1.5;max-width:62ch;margin:0 0 20px;color:#2C3440}
+.bl-lead b{color:var(--alerta);font-weight:750;font-variant-numeric:tabular-nums}
+.bl-nota{font-size:.82rem;color:var(--terra);margin:10px 0 0;max-width:80ch}
+.bl-leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem;color:var(--terra);margin-bottom:10px}
+.bl-leg i{display:inline-block;vertical-align:middle;margin-right:7px}
+.bl-leg .lp{width:24px;height:0;border-top:3px solid var(--tinta)}
+.bl-leg .le{width:24px;height:0;border-top:5px solid var(--ok)}
+.bl-leg .lf{width:24px;height:0;border-top:3px dashed var(--ok)}
+.bl-leg .lg{width:24px;height:12px;background:repeating-linear-gradient(135deg,var(--alerta) 0 3px,var(--alerta-claro) 3px 7px)}
+.bl-leg .dq,.bl-leg .dc,.bl-leg .dp{width:13px;height:13px;border-radius:50%}
+.bl-leg .dq{background:var(--alerta);width:12px;height:15px;border-radius:6px 6px 2px 2px}
+.bl-leg .dc{background:var(--ok)}.bl-leg .dp{border:2.5px solid #8E8573}
+.bl-graf{display:block;width:100%;height:360px;background:var(--papel);border:1.5px solid var(--fio);border-radius:12px}
+.bl-graf text{font:500 12px/1 var(--f-texto,system-ui);fill:var(--terra)}
+
+/* cemitério */
+.bl-prom{display:grid;gap:4px;background:var(--papel);border:1.5px solid var(--fio);border-radius:12px;padding:16px 20px 8px}
+.bl-pl{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px;align-items:center;padding:3px 0;border-bottom:1px dashed #E2DCCF}
+.bl-pl .nm{display:flex;gap:8px;align-items:center;font-size:.92rem;font-weight:550}
+.bl-pl .dots{display:flex;flex-wrap:wrap;gap:0}
+.bl-pl .dots button{position:relative;width:26px;height:34px;border:0;padding:0;cursor:pointer;background:none;display:grid;place-items:end center;padding-bottom:7px}
+.bl-pl .dots button::before{content:"";display:block;width:16px;height:16px;border-radius:50%;transition:transform .15s ease}
+.bl-pl .dots button:hover::before,.bl-pl .dots button:focus-visible::before{transform:translateY(-3px) scale(1.15)}
+.bl-pl .dots .q::before{background:var(--alerta);height:21px;border-radius:8px 8px 2px 2px}
+.bl-pl .dots .c::before{background:var(--ok)}
+.bl-pl .dots .p::before{border:2.5px solid #8E8573;box-sizing:border-box}
+.bl-pl .dots button::after{content:"";position:absolute;left:3px;right:3px;bottom:5px;height:2px;border-radius:1px;background:#C9C2B3}
+.bl-pl .dots .c::after,.bl-pl .dots .p::after{display:none}
+.bl-dica{min-height:3.2em;font-size:.92rem;color:var(--tinta);margin:8px 0 0;padding:10px 0 4px;max-width:80ch;border-top:0}
+.bl-pl:last-of-type{border-bottom:0}
+
+/* dívidas */
+.bl-div{display:grid;gap:0;background:var(--papel);border:1.5px solid var(--fio);border-radius:12px;padding:6px 20px}
+.bl-dr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 92px;gap:16px;align-items:center;background:none;border:0;padding:11px 0;min-height:56px;text-align:left;cursor:pointer;border-bottom:1px solid #EEE9DF}
+.bl-dr:last-child{border-bottom:0}
+.bl-dr .t{font-size:.94rem;font-weight:550;display:flex;gap:9px;align-items:center;line-height:1.25}
+.bl-dr .t small{display:block;color:var(--terra);font-size:.78rem;font-weight:400;margin-top:2px}
+.bl-dr .barra{height:14px;background:var(--alerta);border-radius:0 7px 7px 0;transform-origin:left;transition:filter .15s}
+.bl-dr:hover .barra{filter:brightness(1.15)}
+.bl-dr:hover .t > span:last-child{text-decoration:underline;text-underline-offset:.15em}
+.bl-dr .a{font:850 condensed 1.4rem/1 var(--f-sinal);color:var(--alerta);text-align:right;font-variant-numeric:tabular-nums}
+
+/* recibos */
+.bl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px;align-items:start}
+.bl-card{background:var(--papel);padding:18px 20px 30px;border-radius:4px 4px 0 0;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x}
+.bl-card .ln{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--terra);padding-bottom:12px;border-bottom:2px dashed var(--fio);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.bl-card .v{font:850 condensed 2.6rem/1 var(--f-sinal);color:var(--alerta);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.bl-card .tt{font-weight:650;margin:6px 0 8px;line-height:1.3}
+.bl-card p{font-size:.88rem;margin:0 0 10px;color:#3D4550}
+.bl-card a{font-size:.82rem}
+
+/* custos corrigidos */
+.bl-custo{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:980px}
+.bl-cc div.row:nth-of-type(even) > span:last-child{grid-column:2/-1;font-size:.8rem;color:var(--terra)}
+.bl-cc{background:var(--papel);border:1.5px solid var(--fio);border-radius:12px;padding:18px 20px}
+.bl-cc h3{font:800 semi-condensed 1.1rem/1.2 var(--f-sinal);margin:0 0 12px;display:flex;gap:9px;align-items:center}
+.bl-cc .row{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:.85rem}
+.bl-cc .row + .row{margin-bottom:8px}
+.bl-cc .bar{height:16px;border-radius:0 8px 8px 0}
+.bl-cc .val{font-variant-numeric:tabular-nums;text-align:right}
+.bl-cc .val b{font:800 condensed 1.05rem/1 var(--f-sinal)}
+.bl-cc p{font-size:.86rem;color:#3D4550;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--fio)}
+.bl-cc .dif{font-weight:750}
+
+/* Celular --------------------------------------------------------- */
+@media (max-width:820px){
+  .cab{padding:12px 16px 0}
+  .cab-topo{padding-bottom:12px}
+  .cab h1{font-size:1.1rem}
+  .placa{border-radius:12px;margin-bottom:18px;border-width:2.5px}
+  .placa-faixa{padding:8px 16px;font-size:.78rem}
+  .placa-faixa span{display:none}
+  .placa-corpo{padding:20px 18px 0}
+  .manchete{font-size:clamp(2.1rem,10.4vw,2.9rem);max-width:none;padding-right:0}
+  .carimbo{display:inline-block;margin:16px 0 0 2px;font-size:1.15rem;padding:7px 12px 6px;border-width:3px}
+  .placar{grid-template-columns:1fr 1fr;margin-top:18px}
+  .placar > div:not(.km), .placar > div:not(.km) + div:not(.km){padding:12px 10px 14px 0;border-left:0;border-top:1px solid var(--fio)}
+  .placar > div:not(.km):nth-child(4), .placar > div:not(.km):nth-child(6){padding-left:12px;border-left:1px solid var(--fio)}
+  .placar > div:not(.km):nth-child(2){grid-column:1/-1;border-top:0}
+  .placar .num{font-size:2.1rem}
+  .placar #p-prazo{font-size:3rem}
+  .placar .km{grid-row:auto;grid-template-columns:1fr;order:9}
+  .controle{padding:8px 16px;gap:8px}
+  body[data-aba="balanco"] .controle{position:relative}
+  .abas{width:100%}
+  .abas button{flex:1 1 auto;min-height:44px;padding:6px 8px;font-size:.9rem}
+  #f-linhas{flex:1 1 100%;padding-right:24px}
+  body:not([data-aba="balanco"]) .cab .meta{font-size:0}
+  body:not([data-aba="balanco"]) .cab .meta button{font-size:.84rem}
+  body:not([data-aba="balanco"]) .controle legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .placa-corpo{display:block}
+  .controle fieldset{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:3px 2px;scrollbar-width:none}
+  .controle legend{float:none;flex:0 0 auto;padding:0}
+  .chip{flex:0 0 auto;min-height:44px}
+  .principal{display:block}
+  .vista{min-height:0}
+  body:not([data-aba="balanco"]){height:100dvh}
+  body:not([data-aba="balanco"]) .cab{padding:8px 16px}
+  body:not([data-aba="balanco"]) .placar{display:none}
+  body:not([data-aba="balanco"]) .cab h1 span{display:none}
+  body:not([data-aba="balanco"]) .controle{padding:6px 12px;gap:6px}
+  body:not([data-aba="balanco"]) .principal{position:relative;flex:1;min-height:0}
+  body:not([data-aba="balanco"]) .vista{position:absolute;inset:0}
+  #vista-promessas{padding:12px 12px 120px}
+  .painel{position:fixed;left:0;right:0;bottom:0;z-index:1200;max-height:78vh;border-left:0;border-top:2.5px solid var(--tinta);border-radius:16px 16px 0 0;box-shadow:0 -6px 0 rgba(29,39,51,.1);transform:translateY(calc(100% - 52px));transition:transform .25s ease;overflow:hidden;display:flex;flex-direction:column}
+  .painel.aberto{transform:none}
+  .puxador{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;flex:0 0 52px;border:0;background:var(--papel);cursor:pointer;font:750 semi-condensed 1rem/1 var(--f-sinal)}
+  .puxador::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--fio);position:absolute;top:7px;left:50%;margin-left:-20px}
+  .painel-corpo{overflow:auto;padding:4px 18px 28px}
+  .gantt{min-width:640px}
+  #vista-promessas{max-width:100vw}
+  .g-eixo,.g-linha{grid-template-columns:150px minmax(0,1fr) 72px}
+  .g-topo label{min-height:44px}
+  .g-topo select{min-height:44px}
+}
+@media (max-width:700px){
+  .bl{padding:4px 14px 80px}
+  .bl::before{left:calc(14px + 13px);width:4px;top:30px}
+  .bl-sec{padding:28px 0 32px 46px}
+  .bl-sec::before{width:30px;height:30px;border-width:4px;left:1px;top:26px;font-size:.95rem}
+  .bl-sec h2{font-size:2.05rem}
+  .bl-lead{font-size:1.04rem}
+  .bl-graf{height:270px}
+  .bl-prom,.bl-div{padding:10px 12px;margin-left:-6px;margin-right:-4px}
+  .bl-pl{grid-template-columns:1fr;gap:2px;padding:8px 0}
+  .bl-pl .dots button{width:36px;height:44px}
+  .bl-dr{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+  .bl-dr .a{white-space:nowrap}
+  .bl-dr .barra{grid-column:1/-1;grid-row:2}
+  .bl-cards{grid-template-columns:1fr;margin-left:-6px}
+  .bl-custo{margin-left:-6px}
+  .bl-cc{padding:14px}
+  .bl-cc .row{grid-template-columns:76px minmax(0,1fr)}
+  .bl-cc .row .val{grid-column:2;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* navegação: busca, grupos por linha, estação, legenda */
+.busca{position:relative;margin:12px 0 4px}
+.busca input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px 8px 36px;border:1.5px solid var(--fio);border-radius:10px;background:#fff}
+.busca input:focus{outline:3px solid var(--foco);outline-offset:1px}
+.busca svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.55}
+.leg-at{font-size:.78rem;color:var(--terra);margin:6px 0 0}
+.grupo{margin-top:14px}
+.grupo-cab{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:8px 4px;min-height:44px;cursor:pointer;text-align:left;border-bottom:2px solid var(--fio);border-radius:6px 6px 0 0}
+.grupo-cab:hover{background:var(--areia)}
+.grupo-cab b{font-size:1rem;line-height:1.15}
+.grupo-cab small{display:block;font-weight:400;color:var(--terra);font-size:.78rem}
+.grupo-cab .zoom{margin-left:auto;font-size:.75rem;color:var(--foco);white-space:nowrap;font-weight:600}
+.lista .at.cinza{color:var(--cinza)!important;font-family:inherit;font-weight:500;font-size:.78rem}
+.est-pop{font:14px/1.35 var(--f-texto,system-ui)}
+.est-pop h4{margin:0 0 4px;font-size:1rem}
+.est-pop .ls{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.est-pop button{display:flex;gap:6px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid #eee;padding:6px 0;cursor:pointer;font:inherit;font-size:.85rem;min-height:36px}
+.est-pop button:hover{color:var(--foco)}
+.rot-est{background:rgba(255,255,255,.88)!important;border:0!important;box-shadow:none!important;padding:1px 4px!important;font-size:11px!important;font-weight:600;color:#1D2733}
+.rot-est::before{display:none}
+.mapa-leg{background:rgba(252,251,247,.94);border:1px solid var(--fio);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.mapa-leg div{display:flex;gap:8px;align-items:center}
+.mapa-leg svg{flex:none}
+.mais-linha{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mais-linha button{border:1px solid var(--fio);background:#fff;border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer;font:inherit;font-size:.82rem}
+.mais-linha button:hover{border-color:var(--tinta)}
+@media (max-width:700px){.mapa-leg{display:none}}
+.z-perto .leaflet-overlay-pane g#rotulos{display:none}
+</style>
+</head>
+<body data-aba="balanco">
+<script id="dados" type="application/json">/*__DADOS__*/</script>
+<template id="base-br">/*__SVG_BR__*/</template>
+<template id="base-sp">/*__SVG_SP__*/</template>
+<template id="base-rg">/*__SVG_RG__*/</template>
+
+<header class="cab">
+  <div class="cab-topo">
+    <h1>Metrô e trens de São Paulo<span>Promessa vs realidade, trecho por trecho</span></h1>
+    <p class="meta"><span id="atualizado">Dados atualizados em —</span>. <button type="button" id="abrir-metodo">Como o atraso é calculado</button></p>
+  </div>
+  <div class="placa">
+    <p class="placa-faixa"><b>Placa de obra: expansão da rede sobre trilhos</b><span>Datas e valores com fonte, comparados com o que foi entregue</span></p>
+    <div class="placa-corpo">
+      <p class="manchete" id="manchete"></p>
+      <div class="carimbo" aria-hidden="true">Prazo vencido<small>conferido com as fontes</small></div>
+      <section class="placar" aria-label="Placar da rede">
+        <div class="km">
+          <div class="rot">Extensão por situação</div>
+          <div class="kmbar" id="kmbar" aria-hidden="true"></div>
+          <div class="kmleg" id="kmleg"></div>
+        </div>
+        <div><div class="num" id="p-prazo">—</div><div class="rot">das promessas vencidas foram cumpridas no prazo</div></div>
+        <div><div class="num" id="p-atraso">—</div><div class="rot">de atraso médio por trecho</div></div>
+        <div><div class="num" id="p-reprog">—</div><div class="rot">vezes que a data de entrega foi adiada</div></div>
+        <div><div class="num" id="p-parado">—</div><div class="rot">anos somados de obra parada</div></div>
+        <div><div class="num" id="p-rescind">—</div><div class="rot">contratos rescindidos ou anulados registrados</div></div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<nav class="controle" aria-label="Visualização e filtros">
+  <div class="abas" role="tablist" aria-label="Visualização">
+    <button type="button" role="tab" id="aba-balanco" aria-controls="vista-balanco" aria-selected="true">Prometido × entregue</button>
+    <button type="button" role="tab" id="aba-mapa" aria-controls="vista-mapa" aria-selected="false" tabindex="-1">Mapa</button>
+    <button type="button" role="tab" id="aba-promessas" aria-controls="vista-promessas" aria-selected="false" tabindex="-1">Linha do tempo</button>
+  </div>
+  <fieldset id="f-modo"><legend>Rede</legend></fieldset>
+  <fieldset id="f-status"><legend>Situação</legend></fieldset>
+  <fieldset id="f-linhas"><legend>Linhas</legend></fieldset>
+</nav>
+
+<main class="principal so-vista" id="principal">
+  <section class="vista balanco" id="vista-balanco" role="tabpanel" aria-labelledby="aba-balanco">
+    <div class="bl">
+      <section class="bl-sec">
+        <h2 id="bl-titulo-km">A rede prometida e a rede que existe não batem</h2>
+        <p class="bl-lead" id="bl-lead-km"></p>
+        <div class="bl-leg"><span><i class="lp"></i>km prometidos (pela 1ª data anunciada)</span><span><i class="le"></i>km entregues</span><span><i class="lf"></i>previsão atual</span><span><i class="lg"></i>km devidos à população</span></div>
+        <svg id="bl-km" class="bl-graf" role="img" aria-labelledby="bl-titulo-km bl-lead-km"></svg>
+        <p class="bl-nota">Considera só os trechos com promessa de data documentada. Linhas antigas sem promessa registrada ficam fora da conta.</p>
+      </section>
+      <section class="bl-sec">
+        <h2>Cemitério de promessas: datas anunciadas que venceram</h2>
+        <p class="bl-lead" id="bl-lead-prom"></p>
+        <div class="bl-leg"><span><i class="dq"></i>data passou sem entrega</span><span><i class="dc"></i>cumprida</span><span><i class="dp"></i>ainda no prazo</span></div>
+        <div id="bl-prom" class="bl-prom"></div>
+      </section>
+      <section class="bl-sec">
+        <h2>Obras que já deveriam estar funcionando</h2>
+        <p class="bl-lead" id="bl-lead-div"></p>
+        <div id="bl-div" class="bl-div"></div>
+      </section>
+      <section class="bl-sec">
+        <h2>Dinheiro público em obras paradas, refeitas ou sob suspeita</h2>
+        <p class="bl-lead">Casos com fonte. Os valores não devem ser somados entre si, porque medem coisas diferentes.</p>
+        <div id="bl-fracasso" class="bl-cards"></div>
+      </section>
+      <section class="bl-sec">
+        <h2>Quanto custava, quanto custa, já descontada a inflação</h2>
+        <p class="bl-lead" id="bl-lead-custo"></p>
+        <div id="bl-custo" class="bl-custo"></div>
+      </section>
+    </div>
+  </section>
+  <section class="vista" id="vista-mapa" role="tabpanel" aria-labelledby="aba-mapa" hidden>
+    <div id="mapa" aria-label="Mapa das linhas e estações do metrô"></div>
+  </section>
+  <section class="vista" id="vista-promessas" role="tabpanel" aria-labelledby="aba-promessas" hidden>
+    <div class="g-topo">
+      <div class="g-leg" aria-label="Legenda do gráfico">
+        <span><i style="width:22px;height:6px;background:#C9C2B3;border-radius:3px"></i>do anúncio ao 1º prazo</span>
+        <span><i style="width:9px;height:9px;background:#1D2733;transform:rotate(45deg)"></i>1º prazo prometido</span>
+        <span><i style="width:9px;height:9px;border:2px solid #1D2733;transform:rotate(45deg)"></i>prazo reprogramado</span>
+        <span><i style="width:22px;height:10px;background:rgba(180,35,24,.78)"></i>atraso até a entrega</span>
+        <span><i style="width:22px;height:10px;background:repeating-linear-gradient(135deg,rgba(180,35,24,.75) 0 4px,rgba(180,35,24,.18) 4px 8px)"></i>atraso pela previsão atual</span>
+        <span><i style="width:12px;height:12px;border-radius:50%;background:#1D2733"></i>entregue</span>
+        <span><i style="width:12px;height:12px;border-radius:50%;border:3px solid #1D2733"></i>previsão atual</span>
+      </div>
+      <label>Ordenar por
+        <select id="ordem">
+          <option value="atraso">maior atraso</option>
+          <option value="linha">linha</option>
+          <option value="anuncio">anúncio mais antigo</option>
+        </select>
+      </label>
+    </div>
+    <div class="gantt" id="gantt" role="list" aria-label="Linha do tempo das promessas por trecho"></div>
+  </section>
+
+  <aside class="painel" id="painel" aria-label="Detalhes do trecho">
+    <button type="button" class="puxador" id="puxador" aria-expanded="false" aria-controls="painel-corpo">Trechos</button>
+    <div class="painel-corpo" id="painel-corpo"></div>
+  </aside>
+</main>
+
+<dialog id="metodo" aria-labelledby="metodo-t">
+  <h2 id="metodo-t">Como o atraso é calculado</h2>
+  <ul>
+    <li><strong>Atraso</strong> = ano da entrega real (ou, se ainda não entregue, da previsão oficial atual) menos o ano prometido na <em>primeira</em> promessa com fonte. Contamos apenas anos, não meses.</li>
+    <li>Trechos sem previsão oficial (por exemplo, obras paralisadas sem nova data) aparecem como <strong>sem data</strong> e ficam fora da média. Para eles mostramos há quantos anos o prazo original venceu.</li>
+    <li><strong>Cumprida no prazo</strong>: o trecho foi entregue no mesmo ano ou antes do ano da primeira promessa. A porcentagem considera só trechos com promessa cujo prazo original já venceu ou que já foram entregues.</li>
+    <li><strong>Adiamentos</strong>: cada nova promessa com data diferente da anterior conta como uma reprogramação; históricos repetidos em vários trechos da mesma linha contam uma vez só.</li>
+    <li><strong>Obra parada</strong>: soma da duração das paralisações registradas com fonte (as que continuam contam até hoje).</li>
+    <li><strong>Contratos rescindidos</strong>: rescisões, caducidades e anulações de contrato registradas com fonte; não é uma contagem oficial completa.</li>
+    <li><strong>Custos</strong>: valores nominais em R$ bilhões, como divulgados na época, sem correção pela inflação.</li>
+    <li><strong>Traçado</strong>: as linhas ligam as estações em ordem e não seguem o trilho exato; a posição das estações planejadas ou em obras é aproximada.</li>
+    <li>Toda promessa tem fonte com link. Promessas sem fonte confiável não entram.</li>
+    <li>O traçado no mapa liga as estações em ordem; não representa o caminho exato dos trilhos.</li>
+  </ul>
+  <form method="dialog"><button class="fechar">Fechar</button></form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- utilidades ---------- */
+var STATUS = ["operando","obras","paralisada","planejada"];
+var ROTULO = {operando:"Operando", obras:"Em obras", paralisada:"Paralisada", planejada:"Planejada"};
+var MESES = ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
+var HOJE = new Date();
+var ANO_ATUAL = HOJE.getFullYear();
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function urlSegura(u){ return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : null; }
+function ano(s){ if (s == null) return null; var m = /^(\d{4})/.exec(String(s)); return m ? parseInt(m[1],10) : null; }
+function anoFrac(s){
+  if (s == null) return null; var m = /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/.exec(String(s)); if (!m) return null;
+  var a = +m[1]; if (!m[2]) return a + 0.5; return a + (+m[2]-1)/12 + (m[3] ? (+m[3]-1)/365 : 1/24);
+}
+function fmtData(s){
+  if (s == null || s === "") return "sem data";
+  var m = /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/.exec(String(s)); if (!m) return esc(s);
+  if (m[3]) return (+m[3]) + " " + MESES[+m[2]-1] + " " + m[1];
+  if (m[2]) return MESES[+m[2]-1] + " " + m[1];
+  return m[1];
+}
+function anos(n){ n = Math.abs(n); return n + (n === 1 ? " ano" : " anos"); }
+function num(n, d){ return n.toLocaleString("pt-BR", {minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
+function textoContraste(hex){
+  var m = /^#?([0-9a-f]{6})$/i.exec(hex||""); if (!m) return "#fff";
+  var v = parseInt(m[1],16), r=(v>>16)&255, g=(v>>8)&255, b=v&255;
+  function c(x){ x/=255; return x<=.03928 ? x/12.92 : Math.pow((x+.055)/1.055,2.4); }
+  var L = .2126*c(r)+.7152*c(g)+.0722*c(b);
+  return L > 0.33 ? "#142029" : "#fff";
+}
+function corValida(c){ return /^#[0-9a-f]{3,8}$/i.test(c||"") ? c : "#6B7785"; }
+
+/* Amostra do traço de cada situação (mesma linguagem do mapa) */
+function amostra(status, cor, w){
+  cor = cor || "#142029"; w = w || 28;
+  var y = 6, base = '<svg width="'+w+'" height="12" aria-hidden="true" class="sel">';
+  if (status === "operando") return base+'<line x1="1" y1="'+y+'" x2="'+(w-1)+'" y2="'+y+'" stroke="'+cor+'" stroke-width="5" stroke-linecap="round"/></svg>';
+  if (status === "obras") return base+'<line x1="2" y1="'+y+'" x2="'+(w-2)+'" y2="'+y+'" stroke="'+cor+'" stroke-width="4" stroke-dasharray="7 4"/></svg>';
+  if (status === "paralisada") return base+'<line x1="1" y1="'+y+'" x2="'+(w-1)+'" y2="'+y+'" stroke="#B42318" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><line x1="3" y1="'+y+'" x2="'+(w-3)+'" y2="'+y+'" stroke="'+(status==="paralisada"&&cor==="#142029"?"#6B7785":cor)+'" stroke-width="3.5" stroke-dasharray="0.1 6" stroke-linecap="round"/></svg>';
+  return base+'<line x1="1" y1="'+y+'" x2="'+(w-1)+'" y2="'+y+'" stroke="'+cor+'" stroke-opacity=".5" stroke-width="2.5"/></svg>';
+}
+function badge(status){ var s = STATUS.indexOf(status) >= 0 ? status : "planejada"; return '<span class="badge '+s+'">'+amostra(s, null, 22)+(ROTULO[status] || "Situação desconhecida")+'</span>'; }
+function lnum(linha){ var c = corValida(linha.cor); return '<span class="lnum" style="background:'+c+';color:'+textoContraste(c)+'">'+esc(linha.id)+'</span>'; }
+
+/* ---------- dados ---------- */
+var DADOS;
+try {
+  DADOS = JSON.parse(document.getElementById("dados").textContent);
+  if (!DADOS || !Array.isArray(DADOS.linhas)) throw new Error("sem linhas");
+} catch (e) {
+  document.querySelector("main").innerHTML = '<div class="erro-dados" role="alert"><strong>Os dados não foram carregados.</strong> Gere a página com <code>python3 build.py dados.json saida.html</code>.</div>';
+  return;
+}
+var EST = {};
+(DADOS.estacoes || []).forEach(function(e){ if (e && e.id) EST[e.id] = e; });
+function semAcento(t){ return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+
+/* Achata trechos com métricas derivadas */
+var TRECHOS = [];
+DADOS.linhas.forEach(function(l, li){
+  l.cor = corValida(l.cor);
+  (l.trechos || []).forEach(function(t){
+    var proms = (Array.isArray(t.promessas) ? t.promessas : []).filter(function(p){ return p && ano(p.previsao) != null || (p && p.feita_em); })
+      .slice().sort(function(a,b){ return (anoFrac(a.feita_em)||0) - (anoFrac(b.feita_em)||0); });
+    var primeira = null;
+    for (var i=0;i<proms.length;i++){ if (ano(proms[i].previsao) != null){ primeira = proms[i]; break; } }
+    var alvo = t.entrega_real || t.previsao_atual || null;
+    var anoPrim = primeira ? ano(primeira.previsao) : null;
+    var atraso = (anoPrim != null && ano(alvo) != null) ? ano(alvo) - anoPrim : null;
+    var reprog = 0, ult = null;
+    proms.forEach(function(p){ var a = p.previsao ? String(p.previsao) : null; if (a == null) return; if (ult != null && a !== ult) reprog++; ult = a; });
+    var vencida = anoPrim != null && (t.entrega_real || anoPrim < ANO_ATUAL);
+    TRECHOS.push({
+      t:t, linha:l, ordemLinha:li, status: STATUS.indexOf(t.status) >= 0 ? t.status : "planejada",
+      proms:proms, primeira:primeira, anoPrim:anoPrim, atraso:atraso, reprog:reprog,
+      entregue: !!t.entrega_real, vencida: !!vencida,
+      cumprida: !!(t.entrega_real && anoPrim != null && ano(t.entrega_real) <= anoPrim),
+      key: l.id + "::" + (t.id || t.nome)
+    });
+  });
+});
+
+/* ---------- estado ---------- */
+var estado = {
+  status: {operando:true, obras:true, paralisada:true, planejada:true},
+  linhas: {}, sel: null, aba: "balanco", ordem: "atraso", modo: "todos"
+};
+function modoDe(l){ return l && l.modo === "trem" ? "trem" : "metro"; }
+function noModo(x){ return estado.modo === "todos" || modoDe(x.linha) === estado.modo; }
+DADOS.linhas.forEach(function(l){ estado.linhas[l.id] = true; });
+function visivel(x){ return noModo(x) && estado.status[x.status] && estado.linhas[x.linha.id]; }
+
+/* ---------- cabeçalho / placar ---------- */
+document.getElementById("atualizado").textContent = "Dados atualizados em " + (DADOS.atualizado_em ? fmtData(DADOS.atualizado_em) : "data não informada");
+
+function placar(){
+  var TR = TRECHOS.filter(noModo);
+  var km = {operando:0, obras:0, paralisada:0, planejada:0}, total = 0;
+  TR.forEach(function(x){ var k = +x.t.km; if (isFinite(k) && k > 0){ km[x.status] += k; total += k; } });
+  var cores = {operando:"#1D2733", obras:"#B87A00", paralisada:"#B42318", planejada:"#8E8573"};
+  var barra = "", leg = "";
+  STATUS.forEach(function(s){
+    if (total > 0 && km[s] > 0){
+      var estilo = "flex:"+km[s]+";background:"+cores[s];
+      if (s === "obras") estilo = "flex:"+km[s]+";background:repeating-linear-gradient(-45deg,#F2B230 0 6px,#1D2733 6px 12px)";
+      if (s === "paralisada") estilo = "flex:"+km[s]+";background:radial-gradient(circle,#B42318 3px,transparent 3.5px) 0 50%/9px 16px repeat-x;box-shadow:inset 0 0 0 2px #B42318;border-radius:8px";
+      if (s === "planejada") estilo = "flex:"+km[s]+";background:repeating-linear-gradient(90deg,#C9C2B3 0 10px,transparent 10px 14px);box-shadow:inset 0 0 0 2px #8E8573;border-radius:0 8px 8px 0";
+      barra += '<span style="'+estilo+'" title="'+ROTULO[s]+'"></span>';
+    }
+    leg += '<span>'+amostra(s, cores[s], 22)+ROTULO[s]+' <b>'+num(km[s],1)+' km</b></span>';
+  });
+  document.getElementById("kmbar").innerHTML = barra;
+  document.getElementById("kmleg").innerHTML = leg;
+
+  var venc = TR.filter(function(x){ return x.vencida; });
+  var ok = venc.filter(function(x){ return x.cumprida; }).length;
+  document.getElementById("p-prazo").textContent = venc.length ? Math.round(100*ok/venc.length) + "%" : "sem dados";
+  document.getElementById("p-prazo").title = ok + " de " + venc.length + " trechos";
+  var com = TR.filter(function(x){ return x.atraso != null; });
+  var media = com.length ? com.reduce(function(s,x){ return s + Math.max(0,x.atraso); },0)/com.length : null;
+  document.getElementById("p-atraso").textContent = media == null ? "sem dados" : num(media,1) + (Math.abs(media-1) < .05 ? " ano" : " anos");
+  // promessas da linha inteira se repetem em vários trechos: conta cada histórico uma vez só
+  var vistos = {};
+  var hojeA = ANO_ATUAL + HOJE.getMonth()/12, parado = 0, resc = 0, vistosP = {};
+  function frac(s){ var a = ano(s); if (a == null) return null; var m = /^\d{4}-(\d{2})/.exec(String(s)); return a + (m ? (parseInt(m[1],10)-1)/12 : 0); }
+  TR.forEach(function(x){
+    (x.t.paralisacoes || []).forEach(function(p){ var k = p.inicio+"|"+(p.fonte && p.fonte.url); if (vistosP[k]) return; vistosP[k]=1;
+      var i = frac(p.inicio), f = p.fim ? frac(p.fim) : hojeA; if (i != null && f != null && f > i) parado += f - i; });
+    (x.t.problemas || []).forEach(function(p){ if (p.tipo === "contrato_rescindido") resc++; });
+  });
+  document.getElementById("p-parado").textContent = num(parado,1);
+  document.getElementById("p-rescind").textContent = num(resc);
+  var temT = DADOS.linhas.some(function(l){ return modoDe(l) === "trem"; });
+  var onde = temT ? {todos:"Metrô e trem: ", metro:"Metrô: ", trem:"Trens: "}[estado.modo] : "";
+  document.getElementById("manchete").textContent = venc.length
+    ? onde + (ok === 0 ? "Nenhum dos "+venc.length+" trechos com prazo vencido foi entregue na data prometida." : ok+" de "+venc.length+" trechos com prazo vencido foram entregues na data prometida.")
+      + (media != null ? " Atraso médio: "+num(media,1)+" anos." : "")
+    : "";
+  document.getElementById("p-reprog").textContent = num(TR.reduce(function(s,x){
+    var ch = x.proms.map(function(p){ return (p.fonte && p.fonte.url)+"|"+p.feita_em+"|"+p.previsao; }).join("~");
+    if (!ch || vistos[ch]) return s; vistos[ch] = 1; return s + x.reprog; },0));
+}
+placar();
+
+/* ---------- filtros ---------- */
+(function filtros(){
+  var fs = document.getElementById("f-status"), fl = document.getElementById("f-linhas");
+  STATUS.forEach(function(s){
+    var lb = document.createElement("label"); lb.className = "chip";
+    lb.innerHTML = '<input type="checkbox" checked value="'+s+'">'+amostra(s)+ROTULO[s];
+    lb.querySelector("input").addEventListener("change", function(e){ estado.status[s] = e.target.checked; atualizar(); });
+    fs.appendChild(lb);
+  });
+  var fm = document.getElementById("f-modo");
+  var temTrem = DADOS.linhas.some(function(l){ return modoDe(l) === "trem"; });
+  if (!temTrem) fm.hidden = true;
+  [["todos","Tudo"],["metro","Metrô"],["trem","Trem"]].forEach(function(m){
+    var lb = document.createElement("label"); lb.className = "chip";
+    lb.innerHTML = '<input type="radio" name="modo" value="'+m[0]+'"'+(m[0]===estado.modo?' checked':'')+'><span>'+m[1]+'</span>';
+    lb.querySelector("input").addEventListener("change", function(){
+      estado.modo = m[0];
+      fl.querySelectorAll("label[data-modo]").forEach(function(c){ c.hidden = !(estado.modo === "todos" || c.dataset.modo === estado.modo); });
+      placar(); atualizar();
+    });
+    fm.appendChild(lb);
+  });
+  DADOS.linhas.forEach(function(l){
+    var lb = document.createElement("label"); lb.className = "chip"; lb.dataset.modo = modoDe(l);
+    var nome = String(l.nome || ("Linha " + l.id)).replace(/^Linha\s+\S+?-/, "");
+    lb.innerHTML = '<input type="checkbox" checked aria-label="'+esc(l.nome || ("Linha " + l.id))+'">' + lnum(l).replace('class="lnum"','class="lnum sel"') + '<span>'+esc(nome)+'</span>';
+    lb.querySelector("input").addEventListener("change", function(e){ estado.linhas[l.id] = e.target.checked; atualizar(); });
+    fl.appendChild(lb);
+  });
+})();
+
+/* ---------- mapa ---------- */
+var mapa = null, camadas = {}, camEst = [];
+function estiloTrecho(x, destaque, apagado){
+  var c = x.linha.cor, op = apagado ? .3 : 1, w = destaque ? 2 : 0;
+  switch (x.status){
+    case "operando":  return [{color:c, weight:7+w, opacity:op, lineCap:"round", lineJoin:"round"}];
+    case "obras":     return [{color:"#fff", weight:8+w, opacity:op*.9}, {color:c, weight:5+w, opacity:op, dashArray:"12 8", lineCap:"butt"}];
+    case "paralisada":return [{color:"#B42318", weight:11+w, opacity:op*.35, lineCap:"round"}, {color:"#6B7785", weight:7+w, opacity:op*.5, lineCap:"round"}, {color:c, weight:5+w, opacity:op, dashArray:"0.1 10", lineCap:"round"}];
+    default:          return [{color:c, weight:3+w, opacity:op*.45, lineCap:"round"}];
+  }
+}
+function iniciarMapa(){
+  var el = document.getElementById("mapa");
+  if (typeof L === "undefined"){ el.innerHTML = '<div class="mapa-aviso"><p>O mapa não carregou (biblioteca de mapas indisponível). A lista de trechos e a aba Promessas continuam funcionando.</p></div>'; return; }
+  mapa = L.map(el, {zoomControl:true, preferCanvas:false}).setView([-23.56, -46.64], 11);
+  // mapa-base próprio (SVG embutido, gerado de dados do IBGE/GeoSampa/OSM): Brasil de longe, Grande SP de perto
+  function baseSvg(id){ var t = document.getElementById(id); var sv = t && t.content && t.content.querySelector("svg"); return sv ? sv.cloneNode(true) : null; }
+  var svBR = baseSvg("base-br"), svSP = baseSvg("base-sp"), svRG = baseSvg("base-rg");
+  var camRG = svRG ? L.svgOverlay(svRG, [[-24.05, -47.25], [-22.70, -45.95]], {interactive:false}) : null;
+  var camBR = svBR ? L.svgOverlay(svBR, [[-34.5, -74.5], [6.0, -33.5]], {interactive:false}) : null;
+  var camSP = svSP ? L.svgOverlay(svSP, [[-23.85, -46.95], [-23.30, -46.30]], {interactive:false}) : null;
+  if (camBR || camSP || camRG){
+    el.classList.add("sem-fundo");
+    mapa.setMinZoom(4); mapa.setMaxBounds([[-40, -80], [12, -28]]);
+    mapa.attributionControl.addAttribution('Base: IBGE, Prefeitura de SP (GeoSampa), &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Natural Earth');
+    var trocaBase = function(){
+      var z = mapa.getZoom();
+      // Brasil de longe, região metropolitana/macrometrópole no meio, Grande SP de perto
+      var quer = (z >= 10 && camSP) || (z >= 7 && camRG) || (z >= 7 && camSP) || camBR;
+      // só um SVG no documento por vez (todos usam os mesmos ids internos)
+      [camBR, camRG, camSP].forEach(function(c){ if (!c) return;
+        if (c === quer && !mapa.hasLayer(c)) c.addTo(mapa);
+        if (c !== quer && mapa.hasLayer(c)) mapa.removeLayer(c); });
+      if (quer) quer.bringToBack();
+      // de perto, os nomes de bairro do mapa-base ficam gigantes: esconde e deixa só os nomes das estações
+      el.classList.toggle("z-perto", z >= 13);
+    };
+    mapa.on("zoomend", trocaBase); trocaBase();
+  }
+  var todos = [];
+  TRECHOS.forEach(function(x){
+    var pts = (x.t.estacoes || []).map(function(id){ var e = EST[id]; return (e && isFinite(e.lat) && isFinite(e.lng)) ? [e.lat, e.lng] : null; }).filter(Boolean);
+    x.pts = pts;
+    if (pts.length < 2) return;
+    var g = L.layerGroup(), linhas = [];
+    estiloTrecho(x).forEach(function(st){ var p = L.polyline(pts, st); linhas.push(p); g.addLayer(p); });
+    var alvo = L.polyline(pts, {color:"#000", opacity:0, weight:18});
+    alvo.bindTooltip(esc((x.linha.nome || "Linha " + x.linha.id) + " — " + (x.t.nome || "")), {sticky:true});
+    alvo.on("click", function(){ selecionar(x.key); });
+    g.addLayer(alvo);
+    camadas[x.key] = {grupo:g, linhas:linhas, x:x};
+    todos = todos.concat(pts);
+  });
+  (DADOS.estacoes || []).forEach(function(e){
+    if (!e || !isFinite(e.lat) || !isFinite(e.lng)) return;
+    var l = null; (e.linhas || []).some(function(id){ l = DADOS.linhas.filter(function(z){ return z.id === id; })[0]; return !!l; });
+    var cor = l ? l.cor : "#142029", oper = e.status === "operando";
+    var m = L.circleMarker([e.lat, e.lng], {radius: 4, color: oper ? "#fff" : cor, weight: oper ? 1.5 : 2, fillColor: oper ? cor : "#fff", fillOpacity: oper ? 1 : .9});
+    var txt = esc(e.nome || e.id) + (e.status && e.status !== "operando" ? " <em>(" + (ROTULO[e.status] || e.status).toLowerCase() + ")</em>" : "");
+    m.bindTooltip(txt, {direction:"top", offset:[0,-4]});
+    m.on("click", function(){ abrirEstacao(e, m); });
+    camEst.push({m:m, e:e, integ:(e.linhas||[]).length > 1, oper:oper, txt:txt});
+  });
+  // enquadra a cidade (as linhas intercidades ficam para quem afastar o zoom)
+  var naCidade = todos.filter(function(p){ return p[0] < -23.30 && p[0] > -23.85 && p[1] > -46.95 && p[1] < -46.30; });
+  if (naCidade.length) mapa.fitBounds(L.latLngBounds(naCidade), {padding:[30,30]});
+  else if (todos.length) mapa.fitBounds(L.latLngBounds(todos), {padding:[30,30]});
+  var leg = L.control({position:"bottomleft"});
+  leg.onAdd = function(){ var d = L.DomUtil.create("div","mapa-leg");
+    d.innerHTML = STATUS.map(function(st){ return '<div>'+amostra(st,"#1D2733",26)+ROTULO[st]+'</div>'; }).join("") +
+      '<div><svg width="26" height="12"><circle cx="13" cy="6" r="4.5" fill="#1D2733" stroke="#fff" stroke-width="1.5"/></svg>estação (clique para ver)</div>';
+    return d; };
+  leg.addTo(mapa);
+  mapa.on("zoomend", ajustarEstacoes);
+}
+var ROT_ZOOM = 14;
+function ajustarEstacoes(){
+  if (!mapa) return;
+  var z = mapa.getZoom();
+  camEst.forEach(function(s){
+    // de longe só um pontinho (integrações um pouco maiores); de perto, bolinha cheia
+    var r = z <= 10 ? (s.integ ? 3.5 : 2.2) : z <= 12 ? (s.integ ? 5.5 : 4) : (s.integ ? 7.5 : 6);
+    s.m.setRadius(r);
+    var tt = s.m.getTooltip(), perm = z >= ROT_ZOOM;
+    if (tt && tt.options.permanent !== perm){
+      s.m.unbindTooltip();
+      s.m.bindTooltip(s.txt, perm ? {permanent:true, direction:"right", offset:[6,0], className:"rot-est"} : {direction:"top", offset:[0,-4]});
+    }
+  });
+}
+function trechosDaEstacao(id){ return TRECHOS.filter(function(x){ return (x.t.estacoes||[]).indexOf(id) >= 0; }); }
+function abrirEstacao(e, m){
+  var ls = (e.linhas||[]).map(function(id){ return DADOS.linhas.filter(function(l){ return l.id === id; })[0]; }).filter(Boolean);
+  var tr = trechosDaEstacao(e.id);
+  var h = '<div class="est-pop"><h4>'+esc(e.nome||e.id)+'</h4><div class="ls">'+ls.map(lnum).join("")+'</div>'+
+    '<div style="font-size:.8rem;color:#5B6670;margin-bottom:4px">'+esc(ROTULO[e.status]||"")+(e.inauguracao ? ' · inaugurada em '+esc(fmtData(e.inauguracao)) : '')+'</div>'+
+    tr.map(function(x){ var r = resumoAtraso(x); return '<button type="button" data-k="'+esc(x.key)+'">'+lnum(x.linha)+'<span>'+esc(x.t.nome)+' <b style="color:'+(r.atrasado?'var(--alerta)':'#5B6670')+'">'+esc(r.curto)+'</b></span></button>'; }).join("")+'</div>';
+  var pop = L.popup({maxWidth:300, autoPanPadding:[40,40]}).setLatLng(m.getLatLng()).setContent(h).openOn(mapa);
+  var el = pop.getElement();
+  if (el) el.querySelectorAll("button[data-k]").forEach(function(b){ b.addEventListener("click", function(){ mapa.closePopup(); selecionar(b.dataset.k); }); });
+}
+function focarLinha(id){
+  if (!mapa) return;
+  var pts = []; TRECHOS.forEach(function(x){ if (x.linha.id === id && visivel(x) && x.pts) pts = pts.concat(x.pts); });
+  if (pts.length > 1) mapa.flyToBounds(L.latLngBounds(pts), {padding:[40,40], maxZoom:13, duration:.6});
+}
+function irParaEstacao(e){
+  if (!mapa || !isFinite(e.lat)) return;
+  mapa.flyTo([e.lat, e.lng], 15, {duration:.6});
+  var s = camEst.filter(function(c){ return c.e === e; })[0];
+  mapa.once("moveend", function(){ if (s && mapa.hasLayer(s.m)) abrirEstacao(e, s.m); });
+}
+function desenharMapa(){
+  if (!mapa) return;
+  var visiveisEst = {};
+  Object.keys(camadas).forEach(function(k){
+    var c = camadas[k], v = visivel(c.x);
+    if (v){ if (!mapa.hasLayer(c.grupo)) c.grupo.addTo(mapa); (c.x.t.estacoes||[]).forEach(function(id){ visiveisEst[id] = true; }); }
+    else if (mapa.hasLayer(c.grupo)) mapa.removeLayer(c.grupo);
+    var sts = estiloTrecho(c.x, estado.sel === k, estado.sel && estado.sel !== k);
+    c.linhas.forEach(function(p,i){ p.setStyle(sts[i]); });
+  });
+  if (estado.sel && camadas[estado.sel] && mapa.hasLayer(camadas[estado.sel].grupo)) camadas[estado.sel].grupo.eachLayer(function(l){ l.bringToFront(); });
+  camEst.forEach(function(s){
+    var v = !!visiveisEst[s.e.id];
+    if (v && !mapa.hasLayer(s.m)) s.m.addTo(mapa); else if (!v && mapa.hasLayer(s.m)) mapa.removeLayer(s.m);
+    if (v) s.m.bringToFront();
+  });
+  ajustarEstacoes();
+}
+
+/* ---------- textos de atraso ---------- */
+function resumoAtraso(x){
+  var t = x.t;
+  if (x.atraso == null){
+    if (x.anoPrim != null && !t.entrega_real && x.anoPrim < ANO_ATUAL)
+      return {curto:"venceu em "+x.anoPrim, grande:"Sem nova data", sub:"O primeiro prazo prometido ("+x.anoPrim+") venceu há "+anos(ANO_ATUAL-x.anoPrim)+" e não há previsão oficial de entrega.", atrasado:true};
+    if (x.anoPrim == null) return {curto:"sem promessa registrada", cinza:true, grande:"Sem data prometida", sub:"Não há promessa de entrega com fonte registrada para este trecho.", atrasado:false};
+    return {curto:"prazo: "+x.anoPrim, grande:"Sem previsão atual", sub:"Prazo original: "+x.anoPrim+".", atrasado:false};
+  }
+  var base = t.entrega_real ? "entregue" : "pela previsão atual";
+  if (x.atraso > 0) return {curto:"+"+anos(x.atraso), grande:anos(x.atraso)+" de atraso", sub:(t.entrega_real ? "Prometido para "+x.anoPrim+", entregue em "+ano(t.entrega_real)+"." : "Prometido para "+x.anoPrim+"; a previsão oficial agora é "+ano(t.previsao_atual)+"."), atrasado:true, base:base};
+  if (x.atraso === 0) return {curto:"no prazo", grande:"No prazo", sub:(t.entrega_real ? "Entregue no ano prometido ("+x.anoPrim+")." : "A previsão atual mantém o ano prometido ("+x.anoPrim+")."), atrasado:false};
+  return {curto:"adiantado", grande:"Antes do prazo", sub:(t.entrega_real ? "Entregue " : "Previsto ")+anos(x.atraso)+" antes do prometido ("+x.anoPrim+").", atrasado:false};
+}
+
+/* ---------- painel ---------- */
+var painel = document.getElementById("painel"), corpo = document.getElementById("painel-corpo"), puxador = document.getElementById("puxador");
+function linkFonte(f){
+  if (!f) return "";
+  var u = urlSegura(f.url), rot = esc([f.veiculo, f.titulo].filter(Boolean).join(": ") || "Fonte");
+  return u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+rot+'</a>' : rot;
+}
+var busca = "";
+function desenharLista(){
+  var vis = TRECHOS.filter(visivel);
+  var q = semAcento(busca).trim();
+  var estAchadas = [];
+  if (q){
+    estAchadas = (DADOS.estacoes||[]).filter(function(e){ return semAcento(e.nome).indexOf(q) >= 0; }).slice(0, 6);
+    vis = vis.filter(function(x){
+      return semAcento(x.t.nome + " " + (x.linha.nome||"") + " linha " + x.linha.id).indexOf(q) >= 0 ||
+        (x.t.estacoes||[]).some(function(id){ return EST[id] && semAcento(EST[id].nome).indexOf(q) >= 0; });
+    });
+  }
+  var h = '<h2>Trechos</h2><p class="sub">Toque num trecho para ver as promessas, os custos e o que deu errado. Toque no nome da linha para enquadrá-la no mapa.</p>';
+  h += '<div class="busca"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#1D2733" stroke-width="2"/><path d="M11 11l4 4" stroke="#1D2733" stroke-width="2" stroke-linecap="round"/></svg>'+
+       '<input id="busca" type="search" placeholder="Buscar estação ou linha (ex.: Paulista, Laranja)" aria-label="Buscar estação ou linha" value="'+esc(busca)+'" autocomplete="off"></div>';
+  h += '<p class="leg-at">À direita: <b style="color:var(--alerta)">anos de atraso</b> em relação à primeira data prometida.</p>';
+  if (estAchadas.length){
+    h += '<ul class="lista">'+estAchadas.map(function(e){
+      var ls = (e.linhas||[]).map(function(id){ return DADOS.linhas.filter(function(l){ return l.id === id; })[0]; }).filter(Boolean);
+      return '<li><button type="button" data-est="'+esc(e.id)+'">'+(ls[0] ? lnum(ls[0]) : '')+'<span class="tn">Estação '+esc(e.nome)+'<small>'+ls.map(function(l){ return esc(l.nome||l.id); }).join(" · ")+'</small></span><span class="at cinza">ver no mapa</span></button></li>';
+    }).join("")+'</ul>';
+  }
+  if (!vis.length) h += '<p class="vazio">'+(q ? 'Nenhum trecho encontrado para essa busca.' : 'Nenhum trecho com os filtros atuais. Marque uma situação ou linha acima.')+'</p>';
+  else {
+    var grupos = [], porL = {};
+    vis.forEach(function(x){ if (!porL[x.linha.id]){ porL[x.linha.id] = {l:x.linha, itens:[]}; grupos.push(porL[x.linha.id]); } porL[x.linha.id].itens.push(x); });
+    grupos.forEach(function(g){
+      var piores = g.itens.map(function(x){ return x.atraso != null ? x.atraso : (x.anoPrim != null && !x.t.entrega_real && x.anoPrim < ANO_ATUAL ? ANO_ATUAL - x.anoPrim : 0); });
+      var pior = Math.max.apply(null, piores);
+      var cont = {}; g.itens.forEach(function(x){ cont[x.status] = (cont[x.status]||0) + 1; });
+      var res = STATUS.filter(function(st){ return cont[st]; }).map(function(st){ return cont[st]+" "+ROTULO[st].toLowerCase(); }).join(" · ");
+      h += '<section class="grupo"><button type="button" class="grupo-cab" data-linha="'+esc(g.l.id)+'">'+lnum(g.l)+'<span><b>'+esc(g.l.nome || "Linha "+g.l.id)+'</b><small>'+esc(res)+(pior > 0 ? ' · pior atraso: '+anos(pior) : '')+(g.l.operador ? ' · '+esc(g.l.operador) : '')+'</small></span><span class="zoom">ver no mapa</span></button><ul class="lista">';
+      g.itens.forEach(function(x){
+        var r = resumoAtraso(x);
+        h += '<li><button type="button" data-k="'+esc(x.key)+'">'+lnum(x.linha)+'<span class="tn">'+esc(x.t.nome || "Trecho sem nome")+'<small>'+(ROTULO[x.status])+(isFinite(+x.t.km) && x.t.km ? " · "+num(+x.t.km,1)+" km" : "")+'</small></span><span class="at'+(r.cinza ? ' cinza' : '')+'" style="color:'+(r.atrasado ? "var(--alerta)" : "var(--cinza)")+'">'+esc(r.curto)+'</span></button></li>';
+      });
+      h += '</ul></section>';
+    });
+  }
+  corpo.innerHTML = h;
+  puxador.textContent = "Trechos (" + vis.length + ")";
+  var inp = document.getElementById("busca");
+  inp.addEventListener("input", function(){ busca = inp.value; var pos = inp.selectionStart; desenharLista(); var n = document.getElementById("busca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch(_){} });
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ var b = corpo.querySelector("button[data-est], .lista button[data-k]"); if (b) b.click(); } });
+}
+function desenharDetalhe(x){
+  var t = x.t, l = x.linha, r = resumoAtraso(x);
+  var h = '<button type="button" class="voltar" id="voltar">Voltar à lista de trechos</button>';
+  h += '<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+lnum(l)+'<span class="sub">'+esc(l.nome || "Linha "+l.id)+(l.operador ? " · "+esc(l.operador) : "")+'</span></div>';
+  h += '<h2 id="det-titulo" tabindex="-1">'+esc(t.nome || "Trecho sem nome")+'</h2>';
+  h += '<div class="fatos">'+badge(x.status)+'<span>'+(isFinite(+t.km) && t.km != null && t.km !== "" ? num(+t.km,1)+" km" : "extensão não informada")+'</span>'+((x.t.estacoes||[]).length ? '<span>'+(x.t.estacoes.length)+' estações</span>' : '')+'</div>';
+  if (x.pts && x.pts.length < 2 && mapa) h += '<p class="vazio">Traçado indisponível no mapa (estações sem coordenadas).</p>';
+  h += '<div class="veredito'+(r.atrasado ? " atrasado" : "")+'"><div class="grande">'+esc(r.grande)+'</div><p>'+esc(r.sub)+'</p></div>';
+
+  h += '<h3>Histórico de promessas</h3><ol class="tl">';
+  var primFeita = x.proms[0] && x.proms[0].feita_em;
+  if (t.anuncio_original && (!primFeita || ano(t.anuncio_original) !== ano(primFeita) || String(t.anuncio_original) < String(primFeita)) && !(primFeita && String(t.anuncio_original) === String(primFeita)))
+    h += '<li><span class="pt"></span><div class="quando">'+fmtData(t.anuncio_original)+'</div><div class="oque">Anúncio original do trecho</div></li>';
+  var prev = null;
+  x.proms.forEach(function(p, i){
+    var dif = "";
+    if (prev != null && ano(p.previsao) != null && ano(p.previsao) !== prev){ var d = ano(p.previsao) - prev; dif = ' <span class="dif">('+(d>0?"+":"−")+anos(d)+')</span>'; }
+    if (ano(p.previsao) != null) prev = ano(p.previsao);
+    h += '<li><span class="pt losango'+(i===0 ? " cheio" : "")+'"></span><div class="quando">'+fmtData(p.feita_em)+'</div>'+
+         '<div class="oque">'+(i===0 ? "Promete entrega em " : "Nova data: ")+fmtData(p.previsao)+dif+'</div>'+
+         (p.quem ? '<div class="quem">'+esc(p.quem)+'</div>' : '')+
+         (p.nota ? '<div class="nota">'+esc(p.nota)+'</div>' : '')+
+         (p.fonte ? '<div class="fonte">Fonte: '+linkFonte(p.fonte)+'</div>' : '')+'</li>';
+  });
+  if (!x.proms.length) h += '<li><span class="pt"></span><div class="oque">Sem promessas com fonte registradas</div></li>';
+  if (t.entrega_real) h += '<li><span class="pt cheio"></span><div class="quando">'+fmtData(t.entrega_real)+'</div><div class="oque">Entregue</div></li>';
+  else if (t.previsao_atual) h += '<li><span class="pt"></span><div class="quando">hoje</div><div class="oque">Previsão atual: '+fmtData(t.previsao_atual)+'</div></li>';
+  else h += '<li><span class="pt"></span><div class="quando">hoje</div><div class="oque">Sem previsão oficial de entrega</div></li>';
+  h += '</ol>';
+
+  var cs = (t.custos || []).filter(function(c){ return c && +c.valor_bi > 0; });
+  if (cs.length){
+    var mx = Math.max.apply(null, cs.map(function(c){ return +c.valor_bi; }));
+    var TIPO = {orcamento_inicial:"orçamento inicial", contrato:"contrato", aditivo:"aditivo", estimativa_atualizada:"estimativa atualizada", custo_final:"custo final"};
+    h += '<h3>Quanto custa</h3><ul class="custos">' + cs.map(function(c){
+      return '<li><span class="v">R$ '+esc(num(+c.valor_bi, c.valor_bi < 1 ? 2 : 1))+' bi</span><span class="tp">'+esc(TIPO[c.tipo] || c.tipo)+' · '+esc(fmtData(c.data))+'</span>'+
+        '<div class="bar" style="width:'+Math.max(2, 100*c.valor_bi/mx).toFixed(1)+'%"></div>'+
+        '<div class="esc">'+esc(c.escopo || "")+(c.nota ? ' — '+esc(c.nota) : '')+' '+(c.fonte ? linkFonte(c.fonte) : '')+'</div></li>';
+    }).join("") + '</ul><p class="nota-nominal">Valores nominais da época, sem correção pela inflação. Valores com escopos diferentes não devem ser comparados diretamente.</p>';
+  }
+  var ps = t.paralisacoes || [];
+  if (ps.length){
+    h += '<h3>Obra parada</h3>' + ps.map(function(p){
+      return '<div class="parada"><strong>'+esc(fmtData(p.inicio))+' → '+(p.fim ? esc(fmtData(p.fim)) : 'ainda parada')+'</strong><br>'+esc(p.motivo || "")+' '+(p.fonte ? linkFonte(p.fonte) : '')+'</div>';
+    }).join("");
+  }
+  var pr = (t.problemas || []).slice().sort(function(a,b){ return String(a.data).localeCompare(String(b.data)); });
+  if (pr.length){
+    h += '<h3>Problemas registrados</h3><ul class="probs">' + pr.map(function(p){
+      return '<li><span class="d">'+esc(fmtData(p.data))+'</span> — '+esc(p.descricao || "")+' '+(p.fonte ? linkFonte(p.fonte) : '')+'</li>';
+    }).join("") + '</ul>';
+  }
+  h += '<h3>Situação atual</h3><p class="situ">'+(t.situacao_texto ? esc(t.situacao_texto) : '<span class="vazio">Sem descrição registrada.</span>')+'</p>';
+  var fs = Array.isArray(t.fontes_situacao) ? t.fontes_situacao.filter(Boolean) : [];
+  if (fs.length) h += '<ul class="fontes">'+fs.map(function(f){ return '<li>'+linkFonte(f)+'</li>'; }).join("")+'</ul>';
+  var irmaos = TRECHOS.filter(function(z){ return z.linha.id === l.id && z.key !== x.key && visivel(z); });
+  if (irmaos.length) h += '<h3>Outros trechos da '+esc(l.nome || "linha")+'</h3><div class="mais-linha">'+irmaos.map(function(z){ var r2 = resumoAtraso(z); return '<button type="button" data-k="'+esc(z.key)+'">'+esc(z.t.nome)+(r2.atrasado ? ' · <b style="color:var(--alerta)">'+esc(r2.curto)+'</b>' : '')+'</button>'; }).join("")+'</div>';
+  h += '<button type="button" class="voltar" id="voltar2">Voltar à lista de trechos</button>';
+  corpo.innerHTML = h;
+  puxador.textContent = (l.id ? "Linha "+l.id+": " : "") + (t.nome || "Trecho");
+}
+function desenharPainel(focar){
+  var x = estado.sel && TRECHOS.filter(function(z){ return z.key === estado.sel; })[0];
+  if (x) desenharDetalhe(x); else desenharLista();
+  if (focar){ var alvo = document.getElementById("det-titulo"); if (alvo) alvo.focus({preventScroll:false}); }
+  corpo.scrollTop = 0; painel.scrollTop = 0;
+}
+function abrirGaveta(v){ painel.classList.toggle("aberto", v); puxador.setAttribute("aria-expanded", v ? "true" : "false"); }
+puxador.addEventListener("click", function(){ abrirGaveta(!painel.classList.contains("aberto")); });
+corpo.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-k]"); if (b){ selecionar(b.getAttribute("data-k")); return; }
+  var gl = e.target.closest("button[data-linha]"); if (gl){ if (estado.aba !== "mapa") trocarAba("mapa"); focarLinha(gl.dataset.linha); abrirGaveta(false); return; }
+  var be = e.target.closest("button[data-est]"); if (be){ if (estado.aba !== "mapa") trocarAba("mapa"); abrirGaveta(false); var est = EST[be.dataset.est]; if (est) irParaEstacao(est); return; }
+  if (e.target.id === "voltar" || e.target.id === "voltar2"){ selecionar(null); var p = corpo.querySelector(".lista button"); if (p) p.focus(); }
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !document.getElementById("metodo").open){
+    if (painel.classList.contains("aberto")) abrirGaveta(false);
+    else if (estado.sel) selecionar(null);
+  }
+});
+
+function selecionar(k){
+  estado.sel = k;
+  desenharPainel(!!k); desenharMapa(); desenharGantt();
+  if (k) abrirGaveta(true);
+  if (k && mapa && camadas[k] && estado.aba === "mapa"){
+    var pts = camadas[k].x.pts; if (pts && pts.length > 1) mapa.fitBounds(L.latLngBounds(pts), {padding:[50,50], maxZoom:14});
+  }
+}
+
+/* ---------- Gantt ---------- */
+function desenharGantt(){
+  var el = document.getElementById("gantt");
+  // só trechos com promessa registrada (linhas centenárias sem promessa esticariam o eixo até o século XIX)
+  var vis = TRECHOS.filter(visivel).filter(function(x){ return x.proms.length; });
+  if (!vis.length){ el.innerHTML = '<p class="vazio">Nenhum trecho com os filtros atuais. Marque uma situação ou linha acima.</p>'; return; }
+  var min = Infinity, max = ANO_ATUAL + 1;
+  vis.forEach(function(x){
+    [x.t.anuncio_original, x.t.entrega_real, x.t.previsao_atual].concat(x.proms.map(function(p){ return p.feita_em; }), x.proms.map(function(p){ return p.previsao; }))
+      .forEach(function(s){ var a = ano(s); if (a != null){ if (a < min) min = a; if (a + 1 > max) max = a + 1; } });
+  });
+  if (!isFinite(min)) min = ANO_ATUAL - 10;
+  min = Math.floor(min/5)*5; max = Math.ceil((max+0.5)/5)*5;
+  var span = Math.max(1, max - min);
+  function pos(f){ return ((f - min)/span*100).toFixed(3) + "%"; }
+  var passo = span > 120 ? 25 : span > 60 ? 20 : span > 40 ? 10 : 5;
+
+  var ord = vis.slice();
+  if (estado.ordem === "atraso") ord.sort(function(a,b){
+    var va = a.atraso != null ? a.atraso : (a.anoPrim != null && !a.entregue && a.anoPrim < ANO_ATUAL ? ANO_ATUAL - a.anoPrim - 0.01 : -999);
+    var vb = b.atraso != null ? b.atraso : (b.anoPrim != null && !b.entregue && b.anoPrim < ANO_ATUAL ? ANO_ATUAL - b.anoPrim - 0.01 : -999);
+    return vb - va || a.ordemLinha - b.ordemLinha;
+  });
+  else if (estado.ordem === "anuncio") ord.sort(function(a,b){
+    var fa = anoFrac(a.t.anuncio_original || (a.proms[0] && a.proms[0].feita_em)) || 9999, fb = anoFrac(b.t.anuncio_original || (b.proms[0] && b.proms[0].feita_em)) || 9999; return fa - fb; });
+  else ord.sort(function(a,b){ return a.ordemLinha - b.ordemLinha; });
+
+  var grade = ""; for (var y = min; y <= max; y += passo) grade += '<span class="g-grade" style="left:'+pos(y)+'"></span>';
+  var hoje = '<span class="g-hoje" style="left:'+pos(ANO_ATUAL + HOJE.getMonth()/12)+'" title="Hoje"></span>';
+  var h = '<div class="g-eixo" aria-hidden="true"><span></span><div class="g-trilha">';
+  var agora = ANO_ATUAL + HOJE.getMonth()/12;
+  for (var y2 = min; y2 <= max; y2 += passo) if (Math.abs(y2 - agora)/span > 0.07) h += '<span class="g-ano" style="left:'+pos(y2)+'">'+y2+'</span>';
+  h += '<span class="g-ano" style="left:'+pos(agora)+';font-weight:700;color:var(--tinta)">hoje</span>';
+  h += '</div><span></span></div>';
+
+  ord.forEach(function(x){
+    var t = x.t, r = resumoAtraso(x), barras = "";
+    var ini = anoFrac(t.anuncio_original || (x.proms[0] && x.proms[0].feita_em));
+    var p1 = x.primeira ? anoFrac(x.primeira.previsao) : null;
+    if (ini != null && p1 != null && p1 > ini) barras += '<span class="g-janela" style="left:'+pos(ini)+';width:calc('+pos(p1)+' - '+pos(ini)+')"></span>';
+    var fim = t.entrega_real ? anoFrac(t.entrega_real) : (t.previsao_atual ? anoFrac(t.previsao_atual) : null);
+    if (p1 != null){
+      if (fim != null && fim > p1) barras += '<span class="g-atraso'+(t.entrega_real ? "" : " previsto")+'" style="left:'+pos(p1)+';width:calc('+pos(fim)+' - '+pos(p1)+')"></span>';
+      else if (fim == null && !t.entrega_real && p1 < ANO_ATUAL + HOJE.getMonth()/12) barras += '<span class="g-atraso aberto" style="left:'+pos(p1)+';width:calc('+pos(ANO_ATUAL + HOJE.getMonth()/12 + 1)+' - '+pos(p1)+')"></span>';
+    }
+    var prevF = null, marcas = "";
+    x.proms.forEach(function(p, i){
+      var f = anoFrac(p.previsao); if (f == null) return;
+      if (prevF != null && f !== prevF) barras += '<span class="g-reprog" style="left:'+pos(Math.min(prevF,f))+';width:calc('+pos(Math.max(prevF,f))+' - '+pos(Math.min(prevF,f))+')"></span>';
+      marcas += '<span class="g-prom'+(p === x.primeira ? " primeira" : "")+'" style="left:'+pos(f)+'" title="'+esc("Promessa de "+fmtData(p.feita_em)+": entrega em "+fmtData(p.previsao)+(p.quem ? " ("+p.quem+")" : ""))+'"></span>';
+      prevF = f;
+    });
+    if (fim != null) marcas += '<span class="g-fim'+(t.entrega_real ? " real" : "")+'" style="left:'+pos(fim)+'" title="'+esc(t.entrega_real ? "Entregue em "+fmtData(t.entrega_real) : "Previsão atual: "+fmtData(t.previsao_atual))+'"></span>';
+    var desc = (x.linha.nome || "Linha "+x.linha.id)+", "+(t.nome||"")+": "+r.grande+". "+r.sub;
+    h += '<button type="button" role="listitem" class="g-linha'+(estado.sel === x.key ? " ativo" : "")+'" data-k="'+esc(x.key)+'" aria-label="'+esc(desc)+'">'+
+         '<span class="g-rot">'+lnum(x.linha)+'<span>'+esc(t.nome || "Trecho sem nome")+'<small>'+ROTULO[x.status]+'</small></span></span>'+
+         '<span class="g-trilha" style="height:44px">'+grade+hoje+barras+marcas+'</span>'+
+         '<span class="g-val'+(r.atrasado ? " atrasado" : "")+'">'+esc(r.curto)+(x.reprog ? '<small>'+x.reprog+(x.reprog===1?" adiamento":" adiamentos")+'</small>' : '')+'</span></button>';
+  });
+  el.innerHTML = h;
+}
+document.getElementById("gantt").addEventListener("click", function(e){ var b = e.target.closest(".g-linha"); if (b) selecionar(b.getAttribute("data-k")); });
+document.getElementById("ordem").addEventListener("change", function(e){ estado.ordem = e.target.value; desenharGantt(); });
+
+
+/* ---------- prometido × entregue ---------- */
+var IPCA = (DADOS.ipca && DADOS.ipca.mensal) || null;
+function ipcaEm(d){ // índice do mês (ou do ano médio) da data
+  if (!IPCA) return null; var s = String(d||""), m = /^(\d{4})(?:-(\d{2}))?/.exec(s); if (!m) return null;
+  if (m[2]) { var v = IPCA[m[1]+"-"+m[2]]; if (v) return v; }
+  var soma = 0, n = 0; for (var k = 1; k <= 12; k++){ var x = IPCA[m[1]+"-"+(k<10?"0":"")+k]; if (x){ soma += x; n++; } }
+  return n ? soma/n : null;
+}
+function corrigir(v, d){ var a = ipcaEm(d), b = DADOS.ipca && DADOS.ipca.ultimo_indice; return (a && b) ? v*b/a : null; }
+var MES_IPCA = DADOS.ipca ? fmtData(DADOS.ipca.ultimo_mes.slice(0,4)+"-"+DADOS.ipca.ultimo_mes.slice(4)) : "";
+function reais(v){ return v >= 1 ? "R$ "+num(v, v >= 10 ? 1 : 2)+" bi" : "R$ "+num(v*1000, v*1000 >= 100 ? 0 : 1)+" mi"; }
+function fracA(s){ var a = ano(s); if (a == null) return null; var m = /^\d{4}-(\d{2})/.exec(String(s)); return a + (m ? (parseInt(m[1],10)-1)/12 : .99); }
+var AGORA = ANO_ATUAL + HOJE.getMonth()/12;
+function noBalanco(x){ return noModo(x) && estado.linhas[x.linha.id]; }
+function porId(id){ for (var i = 0; i < TRECHOS.length; i++) if (TRECHOS[i].t.id === id) return TRECHOS[i]; return null; }
+
+function graficoKm(TR){
+  var svg = document.getElementById("bl-km"); if (!svg) return;
+  var W = svg.clientWidth || 800, H = svg.clientHeight || 320, m = {l:44, r:16, t:14, b:28};
+  var base = TR.filter(function(x){ return x.anoPrim != null && +x.t.km > 0; });
+  if (!base.length){ svg.innerHTML = ""; return; }
+  var a0 = Math.min.apply(null, base.map(function(x){ return x.anoPrim; })) - 1;
+  var a1 = Math.max(ANO_ATUAL + 3, Math.min(2036, Math.max.apply(null, base.map(function(x){ return ano(x.t.entrega_real || x.t.previsao_atual) || ANO_ATUAL; })) + 1));
+  function soma(f, Y){ return base.reduce(function(s,x){ var v = f(x); return s + (v != null && v <= Y ? +x.t.km : 0); }, 0); }
+  var prom = function(x){ return x.anoPrim; }, ent = function(x){ return x.t.entrega_real ? fracA(x.t.entrega_real) : null; };
+  var fut = function(x){ return x.t.entrega_real ? fracA(x.t.entrega_real) : (x.t.previsao_atual ? fracA(x.t.previsao_atual) : null); };
+  var maxK = soma(prom, a1); maxK = Math.max(maxK, soma(fut, a1)) || 1;
+  var X = function(y){ return m.l + (y - a0)/(a1 - a0)*(W - m.l - m.r); }, Y = function(k){ return H - m.b - k/maxK*(H - m.t - m.b); };
+  var passo = 1/12, pp = [], pe = [], pf = [], gap = [];
+  for (var y = a0; y <= a1 + 1e-9; y += passo){
+    var kp = soma(prom, y), ke = y <= AGORA ? soma(ent, y) : null, kf = y >= AGORA ? soma(fut, y) : null;
+    pp.push(X(y).toFixed(1)+","+Y(kp).toFixed(1));
+    if (ke != null){ pe.push(X(y).toFixed(1)+","+Y(ke).toFixed(1)); gap.push([y, kp, ke]); }
+    if (kf != null) pf.push(X(y).toFixed(1)+","+Y(kf).toFixed(1));
+  }
+  var area = gap.map(function(g){ return X(g[0]).toFixed(1)+","+Y(g[1]).toFixed(1); }).join(" ") + " " +
+             gap.slice().reverse().map(function(g){ return X(g[0]).toFixed(1)+","+Y(g[2]).toFixed(1); }).join(" ");
+  var h = '<defs><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F6DAD5"/><rect width="3" height="7" fill="#B42318" opacity=".6"/></pattern></defs>';
+  var passoT = (a1 - a0) > 24 ? 5 : 2;
+  for (var t = Math.ceil(a0/passoT)*passoT; t <= a1; t += passoT) h += '<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+m.t+'" y2="'+(H-m.b)+'" stroke="#EEE9DF"/><text x="'+X(t)+'" y="'+(H-8)+'" text-anchor="middle">'+t+'</text>';
+  var pk = maxK > 150 ? 50 : maxK > 60 ? 20 : 10;
+  for (var k = 0; k <= maxK; k += pk) h += '<text x="'+(m.l-6)+'" y="'+(Y(k)+4)+'" text-anchor="end">'+k+(k===0?"":"")+'</text>';
+  h += '<text x="'+(m.l+8)+'" y="'+(m.t+12)+'" text-anchor="start" font-weight="600">km acumulados</text>';
+  h += '<polygon points="'+area+'" fill="url(#hach)"/>';
+  h += '<polyline points="'+pp.join(" ")+'" fill="none" stroke="#1D2733" stroke-width="3" stroke-linejoin="round"/>';
+  h += '<polyline points="'+pf.join(" ")+'" fill="none" stroke="#2F7D5B" stroke-width="3" stroke-dasharray="7 5"/>';
+  h += '<polyline points="'+pe.join(" ")+'" fill="none" stroke="#2F7D5B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  var hojeP = soma(prom, AGORA), hojeE = soma(ent, AGORA);
+  h += '<line x1="'+X(AGORA)+'" x2="'+X(AGORA)+'" y1="'+m.t+'" y2="'+(H-m.b)+'" stroke="#1D2733" stroke-width="1.5" stroke-dasharray="2 3"/>';
+  h += '<text x="'+(X(AGORA)-6)+'" y="'+(Y(hojeP)-8)+'" text-anchor="end" font-weight="750" font-size="14" fill="#1D2733" stroke="#FCFBF7" stroke-width="5" paint-order="stroke" style="fill:#1D2733">'+num(hojeP,1)+' km prometidos até hoje</text>';
+  h += '<text x="'+(X(AGORA)-6)+'" y="'+(Y(hojeE)+24)+'" text-anchor="end" font-weight="750" font-size="14" fill="#24694B" stroke="#FCFBF7" stroke-width="5" paint-order="stroke" style="fill:#24694B">'+num(hojeE,1)+' km entregues</text>';
+  svg.setAttribute("viewBox", "0 0 "+W+" "+H); svg.innerHTML = h;
+  var dev = hojeP - hojeE;
+  document.getElementById("bl-lead-km").innerHTML = dev > .05
+    ? 'Se as primeiras promessas tivessem sido cumpridas, hoje haveria <b>'+esc(num(hojeP,1))+' km</b> desses trechos funcionando. Existem <b>'+esc(num(hojeE,1))+' km</b>. Faltam <b>'+esc(num(dev,1))+' km</b> que já deveriam estar servindo a população.'
+    : 'Os trechos com promessa documentada estão em dia com a primeira data anunciada.';
+}
+
+function promessasQuebradas(TR){
+  var vistos = {}, porLinha = {}, ordem = [], tot = {q:0, c:0, p:0};
+  TR.forEach(function(x){
+    var fim = x.t.entrega_real ? fracA(x.t.entrega_real) : null;
+    x.proms.forEach(function(p){
+      var k = (p.fonte && p.fonte.url)+"|"+p.feita_em+"|"+p.previsao; if (vistos[k]) return; vistos[k] = 1;
+      var pv = fracA(p.previsao); if (pv == null) return;
+      var st = fim != null ? (fim <= pv + 1e-6 ? "c" : "q") : (pv < AGORA ? "q" : "p");
+      if (!porLinha[x.linha.id]){ porLinha[x.linha.id] = {linha:x.linha, itens:[]}; ordem.push(x.linha.id); }
+      porLinha[x.linha.id].itens.push({p:p, st:st, x:x}); tot[st]++;
+    });
+  });
+  var el = document.getElementById("bl-prom"), h = "";
+  ordem.forEach(function(id){
+    var g = porLinha[id];
+    h += '<div class="bl-pl"><div class="nm">'+lnum(g.linha)+'<span>'+esc(String(g.linha.nome||"").replace(/^Linha\s+\S+?-/,""))+'</span></div><div class="dots">' +
+      g.itens.map(function(it, i){
+        var txt = (it.p.quem ? it.p.quem+" prometeu " : "Promessa de ") + "entrega para "+fmtData(it.p.previsao)+(it.p.feita_em ? " (anúncio de "+fmtData(it.p.feita_em)+")" : "")+" — "+it.x.t.nome+". "+
+          (it.st === "q" ? (it.x.t.entrega_real ? "Entregue só em "+fmtData(it.x.t.entrega_real)+"." : "A data passou e o trecho não foi entregue.") : it.st === "c" ? "Cumprida." : "Ainda dentro do prazo.");
+        return '<button type="button" class="'+it.st+'" data-k="'+esc(it.x.key)+'" title="'+esc(txt)+'" aria-label="'+esc(txt)+'"></button>';
+      }).join("") + '</div></div>';
+  });
+  el.innerHTML = h + '<p class="bl-dica" id="bl-dica" aria-live="polite">Passe o mouse ou toque numa bolinha para ver a promessa.</p>';
+  el.querySelectorAll(".dots button").forEach(function(b){
+    var mostra = function(){ document.getElementById("bl-dica").textContent = b.title; };
+    b.addEventListener("mouseenter", mostra); b.addEventListener("focus", mostra);
+    b.addEventListener("click", function(){ mostra(); });
+  });
+  var n = tot.q + tot.c + tot.p;
+  document.getElementById("bl-lead-prom").innerHTML = n
+    ? 'Cada bolinha é uma data de entrega anunciada publicamente. De <b>'+n+'</b> datas, <b>'+tot.q+'</b> passaram sem que a obra ficasse pronta, '+tot.c+' foram cumpridas e '+tot.p+' ainda estão no prazo.'
+    : 'Sem promessas registradas para esta seleção.';
+}
+
+function dividas(TR){
+  var dev = TR.filter(function(x){ return !x.t.entrega_real && x.anoPrim != null && x.anoPrim < AGORA; })
+    .map(function(x){ return {x:x, anos: AGORA - x.anoPrim}; }).sort(function(a,b){ return b.anos - a.anos; });
+  var mx = dev.length ? dev[0].anos : 1, km = dev.reduce(function(s,d){ return s + (+d.x.t.km || 0); }, 0);
+  document.getElementById("bl-lead-div").innerHTML = dev.length
+    ? '<b>'+dev.length+'</b> trechos, somando <b>'+esc(num(km,1))+' km</b>, já deveriam estar funcionando e ainda não estão. A barra mostra há quantos anos venceu o primeiro prazo prometido.'
+    : 'Nenhum trecho com prazo vencido e sem entrega nesta seleção.';
+  document.getElementById("bl-div").innerHTML = dev.map(function(d){
+    var x = d.x;
+    return '<button type="button" class="bl-dr" data-k="'+esc(x.key)+'"><span class="t">'+lnum(x.linha)+'<span>'+esc(x.t.nome)+
+      '<small>prometido para '+esc(String(x.anoPrim))+' · '+(x.t.previsao_atual ? 'agora: '+esc(fmtData(x.t.previsao_atual)) : 'sem nova data')+' · '+ROTULO[x.status].toLowerCase()+'</small></span></span>'+
+      '<span class="barra" style="width:'+Math.max(2,100*d.anos/mx).toFixed(1)+'%"></span><span class="a">'+esc(num(d.anos,0))+' anos</span></button>';
+  }).join("");
+}
+
+function refDe(x, ref){
+  if (!x || !ref) return null; var arr = x.t[ref.tipo] || [];
+  for (var i = 0; i < arr.length; i++){ var it = arr[i]; if (String(it.data || it.inicio || "").indexOf(ref.data) === 0) return it.fonte || null; }
+  return null;
+}
+function fracassos(TR){
+  var ids = {}; TR.forEach(function(x){ ids[x.t.id] = x; });
+  var lista = (DADOS.custo_do_fracasso || []).filter(function(c){ return ids[c.trecho]; });
+  document.getElementById("bl-fracasso").innerHTML = lista.length ? lista.map(function(c){
+    var x = ids[c.trecho], f = refDe(x, c.ref);
+    return '<article class="bl-card"><div class="ln">'+lnum(x.linha)+esc(fmtData(c.data))+'</div><div class="v">'+esc(reais(c.valor_bi))+'</div><div class="tt">'+esc(c.titulo)+'</div><p>'+esc(c.detalhe||"")+'</p>'+(f ? linkFonte(f) : "")+'</article>';
+  }).join("") : '<p class="bl-nota">Sem casos registrados para esta seleção.</p>';
+}
+
+function custos(TR){
+  var ids = {}; TR.forEach(function(x){ ids[x.t.id] = x; });
+  var achar = function(x, alvo){ var cs = x.t.custos || []; for (var i = 0; i < cs.length; i++){ var c = cs[i]; if (String(c.data).indexOf(alvo.data) === 0 && Math.abs(+c.valor_bi - alvo.valor_bi) < 1e-6) return c; } return null; };
+  var lista = (DADOS.comparacoes_custo || []).filter(function(c){ return ids[c.trecho]; });
+  document.getElementById("bl-lead-custo").textContent = IPCA
+    ? "Valores da época corrigidos pela inflação (IPCA/IBGE) até "+MES_IPCA+", para comparar dinheiro de anos diferentes de forma justa. Só comparamos valores com o mesmo escopo."
+    : "Valores nominais (sem correção pela inflação).";
+  document.getElementById("bl-custo").innerHTML = lista.map(function(c){
+    var x = ids[c.trecho], A = achar(x, c.de), B = achar(x, c.para);
+    var pk = c.de.km && c.para.km;
+    var va = corrigir(c.de.valor_bi, c.de.data) || c.de.valor_bi, vb = corrigir(c.para.valor_bi, c.para.data) || c.para.valor_bi;
+    if (pk){ va = va / c.de.km; vb = vb / c.para.km; }
+    var mx = Math.max(va, vb), dif = 100*(vb/va - 1);
+    var un = pk ? " por km" : "";
+    var lin = function(rot, v, nom, d, km, fonte, cor){
+      return '<div class="row"><span>'+esc(rot)+' ('+esc(fmtData(d))+')</span><span class="bar" style="width:'+Math.max(2,100*v/mx).toFixed(1)+'%;background:'+cor+'"></span><span class="val"><b>'+esc(reais(v))+un+'</b></span></div>'+
+        '<div class="row"><span></span><span style="font-size:.78rem;color:#5B6670">valor da época: '+esc(reais(nom))+(km ? ' para '+esc(num(km,1))+' km' : '')+' '+(fonte ? linkFonte(fonte) : '')+'</span></div>';
+    };
+    return '<div class="bl-cc"><h3>'+lnum(x.linha)+esc(c.titulo)+'</h3>'+
+      lin("Previsto", va, c.de.valor_bi, c.de.data, c.de.km, A && A.fonte, "#A39A88")+
+      lin("Atual", vb, c.para.valor_bi, c.para.data, c.para.km, B && B.fonte, dif > 10 ? "#B42318" : "#142029")+
+      '<p><span class="dif" style="color:'+(dif > 10 ? "#B42318" : "#142029")+'">'+esc(Math.abs(dif) < 5 ? "Praticamente igual à inflação"+(pk ? " por km" : "") : (num(Math.abs(dif),0)+"% "+(dif > 0 ? "acima" : "abaixo")+" da inflação"+(pk ? " por km" : "")))+'.</span> '+esc(c.nota||"")+'</p></div>';
+  }).join("") || '<p class="bl-nota">Sem comparações de custo para esta seleção.</p>';
+}
+
+function desenharBalanco(){
+  var TR = TRECHOS.filter(noBalanco);
+  graficoKm(TR); promessasQuebradas(TR); dividas(TR); fracassos(TR); custos(TR);
+  document.querySelectorAll("#vista-balanco [data-k]").forEach(function(b){
+    if (b.tagName === "BUTTON" && b.closest(".dots")) return;
+    b.addEventListener("click", function(){ trocarAba("mapa"); selecionar(b.dataset.k, true); });
+  });
+}
+var roKm = new ResizeObserver(function(){ if (estado.aba === "balanco") graficoKm(TRECHOS.filter(noBalanco)); });
+roKm.observe(document.getElementById("bl-km"));
+
+/* ---------- abas ---------- */
+var abas = {balanco: document.getElementById("aba-balanco"), mapa: document.getElementById("aba-mapa"), promessas: document.getElementById("aba-promessas")};
+var ORDEM_ABAS = ["balanco", "mapa", "promessas"];
+function trocarAba(nome, focar){
+  estado.aba = nome;
+  document.body.setAttribute("data-aba", nome);
+  abrirGaveta(false);
+  Object.keys(abas).forEach(function(k){
+    var on = k === nome; abas[k].setAttribute("aria-selected", on); abas[k].tabIndex = on ? 0 : -1;
+    document.getElementById("vista-" + k).hidden = !on;
+  });
+  document.getElementById("principal").classList.toggle("so-vista", nome === "balanco");
+  if (nome === "balanco") desenharBalanco();
+  if (focar) abas[nome].focus();
+  if (nome === "mapa" && !mapa){ iniciarMapa(); desenharMapa(); }
+  if (nome === "mapa" && mapa) setTimeout(function(){ mapa.invalidateSize(); }, 0);
+}
+Object.keys(abas).forEach(function(k){
+  abas[k].addEventListener("click", function(){ trocarAba(k); });
+  abas[k].addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); var i = ORDEM_ABAS.indexOf(k) + (e.key === "ArrowRight" ? 1 : -1); trocarAba(ORDEM_ABAS[(i + ORDEM_ABAS.length) % ORDEM_ABAS.length], true); }
+  });
+});
+
+/* ---------- metodologia ---------- */
+var dlg = document.getElementById("metodo");
+document.getElementById("abrir-metodo").addEventListener("click", function(){ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+
+/* ---------- início ---------- */
+function atualizar(){
+  if (estado.sel && !TRECHOS.some(function(x){ return x.key === estado.sel && visivel(x); })) estado.sel = null;
+  desenharPainel(false); desenharMapa(); desenharGantt();
+  if (estado.aba === "balanco") desenharBalanco();
+}
+// o mapa só é criado quando a aba fica visível (Leaflet não mede um contêiner escondido)
+if (estado.aba === "mapa") iniciarMapa();
+atualizar();
+window.__metro = {estado:estado, trechos:TRECHOS, selecionar:selecionar, trocarAba:trocarAba};
+})();
+</script>
+</body>
+</html>

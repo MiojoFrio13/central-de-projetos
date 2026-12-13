@@ -1,0 +1,2900 @@
+{
+ "gerado_em": "2026-12-13",
+ "descricao": "Coordenadas de estações existentes de metrô/monotrilho e CPTM, tiradas de datasets (nada digitado à mão). linhas = linhas cujas rotas param na estação segundo a fonte. conferencia = distância (m) até a mesma estação em outra fonte.",
+ "fontes": {
+  "OpenStreetMap": "© colaboradores do OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright). Coleta via API 0.6 em 13/12/2026: route_master das linhas -> stop_area -> railway=station.",
+  "GTFS SPTrans": "GTFS da SPTrans (versão de ago/2026), espelhado em github.com/pabsantos/2026_sptrans_gtfs (repositório Apache-2.0; dados sujeitos aos termos de uso da SPTrans, área do desenvolvedor).",
+  "GeoSampa PDE 2014": "Prefeitura de São Paulo / GeoSampa, camadas do Plano Diretor 2014 (09_Metro_Estacao_Existente, 09_Trem_Estacao_Existente), via github.com/nucleo-digital/sp-mapas. Usado só para conferência (retrato de 2014)."
+ },
+ "estacoes": [
+  {
+   "nome": "Ana Rosa",
+   "linhas": [
+    "1",
+    "2"
+   ],
+   "lat": -23.581442,
+   "lng": -46.638379,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4924478010)",
+   "nome_gtfs": "Ana Rosa",
+   "conferencia": {
+    "gtfs_sptrans_m": 10,
+    "geosampa_pde2014_m": 93
+   }
+  },
+  {
+   "nome": "Armênia",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.525361,
+   "lng": -46.629153,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 16645299)",
+   "nome_gtfs": "Armênia",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 48
+   }
+  },
+  {
+   "nome": "Carandiru",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.509176,
+   "lng": -46.624987,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 16644515)",
+   "nome_gtfs": "Carandiru",
+   "conferencia": {
+    "gtfs_sptrans_m": 51,
+    "geosampa_pde2014_m": 66
+   }
+  },
+  {
+   "nome": "Conceição",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.635011,
+   "lng": -46.641295,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4922664269)",
+   "nome_gtfs": "Conceição",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 69
+   }
+  },
+  {
+   "nome": "Jabaquara",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.646338,
+   "lng": -46.641046,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4962907887)",
+   "nome_osm": "Jabaquara - Comitê Paralímpico Brasileiro",
+   "nome_gtfs": "Jabaquara",
+   "conferencia": {
+    "gtfs_sptrans_m": 34,
+    "geosampa_pde2014_m": 112
+   }
+  },
+  {
+   "nome": "Japão - Liberdade",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.555229,
+   "lng": -46.635862,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369277070)",
+   "nome_gtfs": "Liberdade",
+   "conferencia": {
+    "gtfs_sptrans_m": 29,
+    "geosampa_pde2014_m": 106
+   }
+  },
+  {
+   "nome": "Jardim São Paulo - Ayrton Senna",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.492403,
+   "lng": -46.61701,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4964617785)",
+   "nome_gtfs": "Jardim São Paulo-ayrton Senna",
+   "conferencia": {
+    "gtfs_sptrans_m": 51,
+    "geosampa_pde2014_m": 81
+   }
+  },
+  {
+   "nome": "Luz",
+   "linhas": [
+    "1",
+    "4",
+    "10",
+    "11"
+   ],
+   "lat": -23.535389,
+   "lng": -46.634438,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5368677484)",
+   "nome_gtfs": "Luz",
+   "conferencia": {
+    "gtfs_sptrans_m": 29,
+    "geosampa_pde2014_m": 44
+   },
+   "linhas_so_no_gtfs": [
+    "7"
+   ]
+  },
+  {
+   "nome": "Parada Inglesa",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.487071,
+   "lng": -46.608842,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 16644748)",
+   "nome_gtfs": "Parada Inglesa",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 75
+   }
+  },
+  {
+   "nome": "Paraíso",
+   "linhas": [
+    "1",
+    "2"
+   ],
+   "lat": -23.575386,
+   "lng": -46.64096,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4861900294)",
+   "nome_gtfs": "Paraíso",
+   "conferencia": {
+    "gtfs_sptrans_m": 19,
+    "geosampa_pde2014_m": 81
+   }
+  },
+  {
+   "nome": "Portuguesa - Tietê",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.516205,
+   "lng": -46.625046,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 1233223262)",
+   "nome_gtfs": "Portuguesa-tietê",
+   "conferencia": {
+    "gtfs_sptrans_m": 11,
+    "geosampa_pde2014_m": 67
+   }
+  },
+  {
+   "nome": "Praça da Árvore",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.610568,
+   "lng": -46.6379,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5153861800)",
+   "nome_gtfs": "Praça Da Árvore",
+   "conferencia": {
+    "gtfs_sptrans_m": 2,
+    "geosampa_pde2014_m": 76
+   }
+  },
+  {
+   "nome": "Santa Cruz",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.599035,
+   "lng": -46.636675,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5153871131)",
+   "nome_gtfs": "Santa Cruz",
+   "conferencia": {
+    "gtfs_sptrans_m": 55,
+    "geosampa_pde2014_m": 93
+   }
+  },
+  {
+   "nome": "Santana",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.502561,
+   "lng": -46.62476,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Santana",
+   "conferencia": {
+    "gtfs_sptrans_m": 18,
+    "geosampa_pde2014_m": 68
+   }
+  },
+  {
+   "nome": "Saúde",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.618426,
+   "lng": -46.639204,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5153861350)",
+   "nome_osm": "Saúde – Ultrafarma",
+   "nome_gtfs": "Saúde",
+   "conferencia": {
+    "gtfs_sptrans_m": 21,
+    "geosampa_pde2014_m": 61
+   }
+  },
+  {
+   "nome": "São Bento",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.544036,
+   "lng": -46.634317,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369277944)",
+   "nome_gtfs": "São Bento",
+   "conferencia": {
+    "gtfs_sptrans_m": 14,
+    "geosampa_pde2014_m": 70
+   }
+  },
+  {
+   "nome": "São Joaquim",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.561816,
+   "lng": -46.638657,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 7717276955)",
+   "nome_gtfs": "São Joaquim",
+   "conferencia": {
+    "gtfs_sptrans_m": 44,
+    "geosampa_pde2014_m": 67
+   }
+  },
+  {
+   "nome": "São Judas",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.625584,
+   "lng": -46.640817,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5153855592)",
+   "nome_gtfs": "São Judas",
+   "conferencia": {
+    "gtfs_sptrans_m": 35,
+    "geosampa_pde2014_m": 85
+   }
+  },
+  {
+   "nome": "Sé",
+   "linhas": [
+    "1",
+    "3"
+   ],
+   "lat": -23.550443,
+   "lng": -46.633446,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4311073828)",
+   "nome_gtfs": "Sé",
+   "conferencia": {
+    "gtfs_sptrans_m": 16,
+    "geosampa_pde2014_m": 107
+   }
+  },
+  {
+   "nome": "Tiradentes",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.530911,
+   "lng": -46.632538,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5153819541)",
+   "nome_gtfs": "Tiradentes",
+   "conferencia": {
+    "gtfs_sptrans_m": 48,
+    "geosampa_pde2014_m": 83
+   }
+  },
+  {
+   "nome": "Tucuruvi",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.480075,
+   "lng": -46.60327,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4924472501)",
+   "nome_gtfs": "Tucuruvi",
+   "conferencia": {
+    "gtfs_sptrans_m": 7,
+    "geosampa_pde2014_m": 86
+   }
+  },
+  {
+   "nome": "Vergueiro",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.568816,
+   "lng": -46.639921,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4897835958)",
+   "nome_osm": "Vergueiro - Sebrae",
+   "nome_gtfs": "Vergueiro",
+   "conferencia": {
+    "gtfs_sptrans_m": 33,
+    "geosampa_pde2014_m": 47
+   }
+  },
+  {
+   "nome": "Vila Mariana",
+   "linhas": [
+    "1"
+   ],
+   "lat": -23.589153,
+   "lng": -46.634664,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4964592035)",
+   "nome_gtfs": "Vila Mariana",
+   "conferencia": {
+    "gtfs_sptrans_m": 23,
+    "geosampa_pde2014_m": 85
+   }
+  },
+  {
+   "nome": "Alto do Ipiranga",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.602237,
+   "lng": -46.612486,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4443122951)",
+   "nome_gtfs": "Alto Do Ipiranga",
+   "conferencia": {
+    "gtfs_sptrans_m": 16,
+    "geosampa_pde2014_m": 120
+   }
+  },
+  {
+   "nome": "Brigadeiro",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.568589,
+   "lng": -46.647763,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4962873828)",
+   "nome_gtfs": "Brigadeiro",
+   "conferencia": {
+    "gtfs_sptrans_m": 170,
+    "geosampa_pde2014_m": 85
+   }
+  },
+  {
+   "nome": "Chácara Klabin",
+   "linhas": [
+    "2",
+    "5"
+   ],
+   "lat": -23.592681,
+   "lng": -46.630681,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4923069358)",
+   "nome_gtfs": "Chácara Klabin",
+   "conferencia": {
+    "gtfs_sptrans_m": 9,
+    "geosampa_pde2014_m": 98
+   }
+  },
+  {
+   "nome": "Clínicas",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.554051,
+   "lng": -46.670884,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5316930424)",
+   "nome_gtfs": "Clínicas",
+   "conferencia": {
+    "gtfs_sptrans_m": 23,
+    "geosampa_pde2014_m": 74
+   }
+  },
+  {
+   "nome": "Consolação",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.557117,
+   "lng": -46.661433,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 817292044)",
+   "nome_gtfs": "Consolação",
+   "conferencia": {
+    "gtfs_sptrans_m": 166,
+    "geosampa_pde2014_m": 77
+   }
+  },
+  {
+   "nome": "Sacomã",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.601282,
+   "lng": -46.602555,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4432647540)",
+   "nome_gtfs": "Sacomã",
+   "conferencia": {
+    "gtfs_sptrans_m": 61,
+    "geosampa_pde2014_m": 66
+   }
+  },
+  {
+   "nome": "Santos - Imigrantes",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.595817,
+   "lng": -46.620894,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 283273122)",
+   "nome_gtfs": "Santos-imigrantes",
+   "conferencia": {
+    "gtfs_sptrans_m": 23,
+    "geosampa_pde2014_m": 80
+   }
+  },
+  {
+   "nome": "Santuário Nossa Senhora de Fátima - Sumaré",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.551028,
+   "lng": -46.677587,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5368635708)",
+   "nome_gtfs": "S. N. Sra. De Fátima-sumaré",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 76
+   }
+  },
+  {
+   "nome": "Tamanduateí",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.592782,
+   "lng": -46.589511,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4119710093)",
+   "nome_gtfs": "Tamanduateí",
+   "conferencia": {
+    "gtfs_sptrans_m": 28,
+    "geosampa_pde2014_m": 42
+   },
+   "linhas_so_no_gtfs": [
+    "10"
+   ]
+  },
+  {
+   "nome": "Trianon-Masp",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.563312,
+   "lng": -46.654203,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5159984781)",
+   "nome_gtfs": "Trianon-masp",
+   "conferencia": {
+    "gtfs_sptrans_m": 42,
+    "geosampa_pde2014_m": 80
+   }
+  },
+  {
+   "nome": "Vila Madalena",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.546496,
+   "lng": -46.691124,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 605663613)",
+   "nome_gtfs": "Vila Madalena",
+   "conferencia": {
+    "gtfs_sptrans_m": 2,
+    "geosampa_pde2014_m": 98
+   }
+  },
+  {
+   "nome": "Vila Prudente",
+   "linhas": [
+    "2"
+   ],
+   "lat": -23.584427,
+   "lng": -46.581938,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4924500191)",
+   "nome_gtfs": "Vila Prudente",
+   "conferencia": {
+    "gtfs_sptrans_m": 3,
+    "geosampa_pde2014_m": 31
+   }
+  },
+  {
+   "nome": "Anhangabaú",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.547769,
+   "lng": -46.639324,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 3511781364)",
+   "nome_gtfs": "Anhangabaú",
+   "conferencia": {
+    "gtfs_sptrans_m": 13,
+    "geosampa_pde2014_m": 98
+   }
+  },
+  {
+   "nome": "Artur Alvim",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.540244,
+   "lng": -46.484706,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369270072)",
+   "nome_gtfs": "Artur Alvim",
+   "conferencia": {
+    "gtfs_sptrans_m": 23,
+    "geosampa_pde2014_m": 75
+   }
+  },
+  {
+   "nome": "Belém",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.542872,
+   "lng": -46.589615,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369261562)",
+   "nome_gtfs": "Belém",
+   "conferencia": {
+    "gtfs_sptrans_m": 8,
+    "geosampa_pde2014_m": 41
+   }
+  },
+  {
+   "nome": "Bresser-Mooca",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.546504,
+   "lng": -46.60693,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369262558)",
+   "nome_gtfs": "Bresser-mooca",
+   "conferencia": {
+    "gtfs_sptrans_m": 34,
+    "geosampa_pde2014_m": 63
+   }
+  },
+  {
+   "nome": "Brás",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.547858,
+   "lng": -46.61592,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4117565742)",
+   "nome_gtfs": "Brás",
+   "conferencia": {
+    "gtfs_sptrans_m": 24,
+    "geosampa_pde2014_m": 71
+   }
+  },
+  {
+   "nome": "Carrão",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.537887,
+   "lng": -46.564262,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369281661)",
+   "nome_osm": "Carrão – Assaí Atacadista",
+   "nome_gtfs": "Carrão",
+   "conferencia": {
+    "gtfs_sptrans_m": 14,
+    "geosampa_pde2014_m": 76
+   }
+  },
+  {
+   "nome": "Corinthians-Itaquera",
+   "linhas": [
+    "3",
+    "11"
+   ],
+   "lat": -23.542299,
+   "lng": -46.471207,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5370729520)",
+   "nome_gtfs": "Corinthians-itaquera",
+   "conferencia": {
+    "gtfs_sptrans_m": 35,
+    "geosampa_pde2014_m": 46
+   }
+  },
+  {
+   "nome": "Guilhermina-Esperança",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.529305,
+   "lng": -46.51664,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369273978)",
+   "nome_gtfs": "Guilhermina Esperança",
+   "conferencia": {
+    "gtfs_sptrans_m": 4,
+    "geosampa_pde2014_m": 72
+   }
+  },
+  {
+   "nome": "Marechal Deodoro",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.533981,
+   "lng": -46.655899,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5368625730)",
+   "nome_gtfs": "Marechal Deodoro",
+   "conferencia": {
+    "gtfs_sptrans_m": 166,
+    "geosampa_pde2014_m": 86
+   }
+  },
+  {
+   "nome": "Palmeiras - Barra Funda",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.525974,
+   "lng": -46.667468,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593556119)",
+   "nome_gtfs": "Palmeiras - Barra Funda",
+   "conferencia": {
+    "gtfs_sptrans_m": 74,
+    "geosampa_pde2014_m": 58
+   }
+  },
+  {
+   "nome": "Patriarca • Vila Ré",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.531046,
+   "lng": -46.501577,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369274765)",
+   "nome_gtfs": "Patriarca",
+   "conferencia": {
+    "gtfs_sptrans_m": 15,
+    "geosampa_pde2014_m": 81
+   }
+  },
+  {
+   "nome": "Pedro II",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.549699,
+   "lng": -46.625982,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4117571828)",
+   "nome_gtfs": "Pedro II",
+   "conferencia": {
+    "gtfs_sptrans_m": 31,
+    "geosampa_pde2014_m": 76
+   }
+  },
+  {
+   "nome": "Penha",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.533495,
+   "lng": -46.542669,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369270115)",
+   "nome_osm": "Penha - Lojas Besni",
+   "nome_gtfs": "Penha",
+   "conferencia": {
+    "gtfs_sptrans_m": 30,
+    "geosampa_pde2014_m": 91
+   }
+  },
+  {
+   "nome": "República",
+   "linhas": [
+    "3",
+    "4"
+   ],
+   "lat": -23.542957,
+   "lng": -46.643987,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 421146631)",
+   "nome_gtfs": "República",
+   "conferencia": {
+    "gtfs_sptrans_m": 176,
+    "geosampa_pde2014_m": 189
+   }
+  },
+  {
+   "nome": "Santa Cecília",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.539324,
+   "lng": -46.648957,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369269022)",
+   "nome_gtfs": "Santa Cecília",
+   "conferencia": {
+    "gtfs_sptrans_m": 137,
+    "geosampa_pde2014_m": 71
+   }
+  },
+  {
+   "nome": "Tatuapé",
+   "linhas": [
+    "3",
+    "11",
+    "12"
+   ],
+   "lat": -23.540252,
+   "lng": -46.576642,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4424425022)",
+   "nome_gtfs": "Tatuapé",
+   "conferencia": {
+    "gtfs_sptrans_m": 8,
+    "geosampa_pde2014_m": 67
+   }
+  },
+  {
+   "nome": "Vila Matilde",
+   "linhas": [
+    "3"
+   ],
+   "lat": -23.531917,
+   "lng": -46.530873,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369273626)",
+   "nome_gtfs": "Vila Matilde",
+   "conferencia": {
+    "gtfs_sptrans_m": 4,
+    "geosampa_pde2014_m": 68
+   }
+  },
+  {
+   "nome": "Butantã",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.5719,
+   "lng": -46.70809,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5368617428)",
+   "nome_gtfs": "Butantã",
+   "conferencia": {
+    "gtfs_sptrans_m": 5,
+    "geosampa_pde2014_m": 53
+   }
+  },
+  {
+   "nome": "Faria Lima",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.566904,
+   "lng": -46.693424,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 683908721)",
+   "nome_osm": "Faria Lima - PagBank",
+   "nome_gtfs": "Faria Lima",
+   "conferencia": {
+    "gtfs_sptrans_m": 55,
+    "geosampa_pde2014_m": 23
+   }
+  },
+  {
+   "nome": "Fradique Coutinho",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.566352,
+   "lng": -46.684086,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 312911288)",
+   "nome_gtfs": "Fradique Coutinho",
+   "conferencia": {
+    "gtfs_sptrans_m": 34
+   }
+  },
+  {
+   "nome": "Higienópolis-Mackenzie",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.548703,
+   "lng": -46.652332,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 555252628)",
+   "nome_gtfs": "Higienópolis-mackenzie",
+   "conferencia": {
+    "gtfs_sptrans_m": 37
+   }
+  },
+  {
+   "nome": "Oscar Freire",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.560849,
+   "lng": -46.671985,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 651946183)",
+   "nome_gtfs": "Oscar Freire",
+   "conferencia": {
+    "gtfs_sptrans_m": 51
+   }
+  },
+  {
+   "nome": "Paulista",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.555269,
+   "lng": -46.662273,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 817292043)",
+   "nome_gtfs": "Paulista",
+   "conferencia": {
+    "gtfs_sptrans_m": 26,
+    "geosampa_pde2014_m": 85
+   }
+  },
+  {
+   "nome": "Pinheiros",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.567249,
+   "lng": -46.701951,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4425010407)",
+   "nome_gtfs": "Pinheiros Metrô",
+   "conferencia": {
+    "gtfs_sptrans_m": 3,
+    "geosampa_pde2014_m": 61
+   }
+  },
+  {
+   "nome": "São Paulo – Morumbi",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.586137,
+   "lng": -46.723912,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5942913082)",
+   "nome_gtfs": "São Paulo - Morumbi",
+   "conferencia": {
+    "gtfs_sptrans_m": 45
+   }
+  },
+  {
+   "nome": "Vila Sônia - Professora Elizabeth Tenreiro",
+   "linhas": [
+    "4"
+   ],
+   "lat": -23.593434,
+   "lng": -46.734809,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 9346910951)",
+   "nome_gtfs": "Vila Sônia",
+   "conferencia": {
+    "gtfs_sptrans_m": 214
+   }
+  },
+  {
+   "nome": "AACD – Servidor",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.597823,
+   "lng": -46.652305,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Aacd - Servidor",
+   "conferencia": {
+    "gtfs_sptrans_m": 24
+   }
+  },
+  {
+   "nome": "Adolfo Pinheiro",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.650073,
+   "lng": -46.704206,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4924414397)",
+   "nome_osm": "Adolfo Pinheiro - Unisa",
+   "nome_gtfs": "Adolfo Pinheiro",
+   "conferencia": {
+    "gtfs_sptrans_m": 3,
+    "geosampa_pde2014_m": 140
+   }
+  },
+  {
+   "nome": "Alto da Boa Vista",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.641634,
+   "lng": -46.69942,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5109491581)",
+   "nome_gtfs": "Alto Da Boa Vista",
+   "conferencia": {
+    "gtfs_sptrans_m": 5
+   }
+  },
+  {
+   "nome": "Borba Gato",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.633466,
+   "lng": -46.692867,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5109495596)",
+   "nome_gtfs": "Borba Gato",
+   "conferencia": {
+    "gtfs_sptrans_m": 21
+   }
+  },
+  {
+   "nome": "Brooklin",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.626802,
+   "lng": -46.688128,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5109495595)",
+   "nome_gtfs": "Brooklin",
+   "conferencia": {
+    "gtfs_sptrans_m": 13
+   }
+  },
+  {
+   "nome": "Campo Belo",
+   "linhas": [
+    "5",
+    "17"
+   ],
+   "lat": -23.618574,
+   "lng": -46.682314,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 698759069)",
+   "nome_gtfs": "Campo Belo",
+   "conferencia": {
+    "gtfs_sptrans_m": 35
+   }
+  },
+  {
+   "nome": "Campo Limpo",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.649287,
+   "lng": -46.758948,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 8000500360)",
+   "nome_gtfs": "Campo Limpo",
+   "conferencia": {
+    "gtfs_sptrans_m": 34,
+    "geosampa_pde2014_m": 36
+   }
+  },
+  {
+   "nome": "Capão Redondo",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.659169,
+   "lng": -46.768001,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5368613746)",
+   "nome_gtfs": "Capão Redondo",
+   "conferencia": {
+    "gtfs_sptrans_m": 112,
+    "geosampa_pde2014_m": 52
+   }
+  },
+  {
+   "nome": "Eucaliptos",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.609739,
+   "lng": -46.668531,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Eucaliptos",
+   "conferencia": {
+    "gtfs_sptrans_m": 16
+   }
+  },
+  {
+   "nome": "Giovanni Gronchi",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.643939,
+   "lng": -46.734117,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 327764346)",
+   "nome_gtfs": "Giovanni Gronchi",
+   "conferencia": {
+    "gtfs_sptrans_m": 4,
+    "geosampa_pde2014_m": 68
+   }
+  },
+  {
+   "nome": "Hospital São Paulo",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.598523,
+   "lng": -46.64558,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 494225775)",
+   "nome_osm": "Estação Hospital São Paulo",
+   "nome_gtfs": "Hospital São Paulo",
+   "conferencia": {
+    "gtfs_sptrans_m": 16
+   }
+  },
+  {
+   "nome": "Largo Treze",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.654458,
+   "lng": -46.710166,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4438460892)",
+   "nome_gtfs": "Largo Treze",
+   "conferencia": {
+    "gtfs_sptrans_m": 14,
+    "geosampa_pde2014_m": 104
+   }
+  },
+  {
+   "nome": "Moema",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.603839,
+   "lng": -46.662194,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Moema",
+   "conferencia": {
+    "gtfs_sptrans_m": 55
+   }
+  },
+  {
+   "nome": "Santa Cruz",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.597944,
+   "lng": -46.637125,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 494225774)",
+   "nome_gtfs": "Santa Cruz",
+   "conferencia": {
+    "gtfs_sptrans_m": 76,
+    "geosampa_pde2014_m": 102
+   }
+  },
+  {
+   "nome": "Santo Amaro",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.655736,
+   "lng": -46.721165,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 1396243234)",
+   "nome_gtfs": "Santo Amaro",
+   "conferencia": {
+    "gtfs_sptrans_m": 19,
+    "geosampa_pde2014_m": 83
+   }
+  },
+  {
+   "nome": "Vila das Belezas",
+   "linhas": [
+    "5"
+   ],
+   "lat": -23.640248,
+   "lng": -46.745769,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4170379232)",
+   "nome_gtfs": "Vila Das Belezas",
+   "conferencia": {
+    "gtfs_sptrans_m": 15,
+    "geosampa_pde2014_m": 53
+   }
+  },
+  {
+   "nome": "Freguesia Do Ó",
+   "linhas": [
+    "6"
+   ],
+   "lat": -23.501756,
+   "lng": -46.693714,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  },
+  {
+   "nome": "João Paulo I",
+   "linhas": [
+    "6"
+   ],
+   "lat": -23.493626,
+   "lng": -46.691468,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  },
+  {
+   "nome": "Perdizes",
+   "linhas": [
+    "6"
+   ],
+   "lat": -23.53208,
+   "lng": -46.676621,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  },
+  {
+   "nome": "Santa Marina",
+   "linhas": [
+    "6"
+   ],
+   "lat": -23.514102,
+   "lng": -46.691658,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  },
+  {
+   "nome": "Sesc-pompeia",
+   "linhas": [
+    "6"
+   ],
+   "lat": -23.527248,
+   "lng": -46.683295,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  },
+  {
+   "nome": "Baltazar Fidélis",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.310124,
+   "lng": -46.723343,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4465142886)",
+   "nome_gtfs": "Baltazar Fidélis",
+   "conferencia": {
+    "gtfs_sptrans_m": 71,
+    "geosampa_pde2014_m": 40
+   }
+  },
+  {
+   "nome": "Botujuru",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.235868,
+   "lng": -46.767605,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4467131459)",
+   "nome_gtfs": "Botujuru",
+   "conferencia": {
+    "gtfs_sptrans_m": 61
+   }
+  },
+  {
+   "nome": "Caieiras",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.366149,
+   "lng": -46.751653,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4465097829)",
+   "nome_gtfs": "Caieiras",
+   "conferencia": {
+    "gtfs_sptrans_m": 165,
+    "geosampa_pde2014_m": 33
+   }
+  },
+  {
+   "nome": "Campo Limpo Paulista",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.20669,
+   "lng": -46.785421,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4467131460)",
+   "nome_gtfs": "Campo Limpo Paulista",
+   "conferencia": {
+    "gtfs_sptrans_m": 85
+   }
+  },
+  {
+   "nome": "Francisco Morato",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.282077,
+   "lng": -46.742446,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4467119634)",
+   "nome_gtfs": "Francisco Morato",
+   "conferencia": {
+    "gtfs_sptrans_m": 316,
+    "geosampa_pde2014_m": 49
+   }
+  },
+  {
+   "nome": "Franco da Rocha",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.32979,
+   "lng": -46.726405,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6666778888)",
+   "nome_gtfs": "Franco Da Rocha",
+   "conferencia": {
+    "gtfs_sptrans_m": 293,
+    "geosampa_pde2014_m": 211
+   }
+  },
+  {
+   "nome": "Jaraguá",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.455098,
+   "lng": -46.738874,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Jaraguá",
+   "conferencia": {
+    "gtfs_sptrans_m": 60,
+    "geosampa_pde2014_m": 41
+   }
+  },
+  {
+   "nome": "Jundiaí",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.195337,
+   "lng": -46.872349,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 481130659)",
+   "nome_gtfs": "Jundiai",
+   "conferencia": {
+    "gtfs_sptrans_m": 57
+   }
+  },
+  {
+   "nome": "Lapa",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.517712,
+   "lng": -46.70379,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 520671386)",
+   "nome_gtfs": "Lapa (linha 7)",
+   "conferencia": {
+    "gtfs_sptrans_m": 25,
+    "geosampa_pde2014_m": 42
+   }
+  },
+  {
+   "nome": "Perus",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.404922,
+   "lng": -46.753696,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4449870324)",
+   "nome_gtfs": "Perus",
+   "conferencia": {
+    "gtfs_sptrans_m": 124,
+    "geosampa_pde2014_m": 36
+   }
+  },
+  {
+   "nome": "Piqueri",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.503115,
+   "lng": -46.714968,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Piqueri",
+   "conferencia": {
+    "gtfs_sptrans_m": 121,
+    "geosampa_pde2014_m": 59
+   }
+  },
+  {
+   "nome": "Pirituba",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.48852,
+   "lng": -46.726066,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 684897702)",
+   "nome_gtfs": "Pirituba",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 31
+   }
+  },
+  {
+   "nome": "Terminal Intermodal da Barra Funda",
+   "linhas": [
+    "7",
+    "8",
+    "11"
+   ],
+   "lat": -23.525403,
+   "lng": -46.667351,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 162429344)",
+   "nome_gtfs": "Palmeiras - Barra Funda",
+   "conferencia": {
+    "gtfs_sptrans_m": 65,
+    "geosampa_pde2014_m": 17
+   },
+   "linhas_so_no_gtfs": [
+    "3"
+   ]
+  },
+  {
+   "nome": "Vila Aurora",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.437905,
+   "lng": -46.747269,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4449870322)",
+   "nome_gtfs": "Vila Aurora",
+   "conferencia": {
+    "gtfs_sptrans_m": 33,
+    "geosampa_pde2014_m": 105
+   }
+  },
+  {
+   "nome": "Vila Clarice",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.469605,
+   "lng": -46.744597,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Vila Clarice",
+   "conferencia": {
+    "gtfs_sptrans_m": 62,
+    "geosampa_pde2014_m": 72
+   }
+  },
+  {
+   "nome": "Várzea Paulista",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.208919,
+   "lng": -46.829279,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4467138660)",
+   "nome_gtfs": "Várzea Paulista",
+   "conferencia": {
+    "gtfs_sptrans_m": 29
+   }
+  },
+  {
+   "nome": "Água Branca",
+   "linhas": [
+    "7"
+   ],
+   "lat": -23.521348,
+   "lng": -46.6887,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Água Branca",
+   "conferencia": {
+    "gtfs_sptrans_m": 56,
+    "geosampa_pde2014_m": 58
+   },
+   "linhas_so_no_gtfs": [
+    "6"
+   ]
+  },
+  {
+   "nome": "Amador Bueno",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.530556,
+   "lng": -46.98394,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6052939428)",
+   "nome_gtfs": "Amador Bueno",
+   "conferencia": {
+    "gtfs_sptrans_m": 16,
+    "geosampa_pde2014_m": 71
+   }
+  },
+  {
+   "nome": "Ambuitá",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.530235,
+   "lng": -46.972772,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 13724871811)",
+   "conferencia": {
+    "geosampa_pde2014_m": 58
+   }
+  },
+  {
+   "nome": "Antônio João",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.517073,
+   "lng": -46.85833,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676900470)",
+   "nome_gtfs": "Antônio João",
+   "conferencia": {
+    "gtfs_sptrans_m": 54,
+    "geosampa_pde2014_m": 45
+   }
+  },
+  {
+   "nome": "Barueri",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.512608,
+   "lng": -46.875075,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4691936386)",
+   "nome_gtfs": "Barueri",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 28
+   }
+  },
+  {
+   "nome": "Carapicuíba",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.518537,
+   "lng": -46.835277,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4691931326)",
+   "nome_gtfs": "Carapicuíba",
+   "conferencia": {
+    "gtfs_sptrans_m": 27,
+    "geosampa_pde2014_m": 26
+   }
+  },
+  {
+   "nome": "Comandante Sampaio",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.525746,
+   "lng": -46.795705,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593692582)",
+   "nome_gtfs": "Comandante Sampaio",
+   "conferencia": {
+    "gtfs_sptrans_m": 45,
+    "geosampa_pde2014_m": 41
+   }
+  },
+  {
+   "nome": "Domingos de Moraes",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.518787,
+   "lng": -46.721672,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593577589)",
+   "nome_gtfs": "Domingos De Moraes",
+   "conferencia": {
+    "gtfs_sptrans_m": 1
+   }
+  },
+  {
+   "nome": "Engenheiro Cardoso",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.535202,
+   "lng": -46.928673,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676958580)",
+   "nome_gtfs": "Engenheiro Cardoso",
+   "conferencia": {
+    "gtfs_sptrans_m": 39,
+    "geosampa_pde2014_m": 36
+   }
+  },
+  {
+   "nome": "General Miguel Costa",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.523457,
+   "lng": -46.815897,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4692782496)",
+   "nome_gtfs": "General Miguel Costa",
+   "conferencia": {
+    "gtfs_sptrans_m": 23,
+    "geosampa_pde2014_m": 60
+   }
+  },
+  {
+   "nome": "Imperatriz Leopoldina",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.523724,
+   "lng": -46.737601,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593586861)",
+   "nome_gtfs": "Imperatriz Leopoldina",
+   "conferencia": {
+    "gtfs_sptrans_m": 7,
+    "geosampa_pde2014_m": 30
+   }
+  },
+  {
+   "nome": "Itapevi",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.545531,
+   "lng": -46.935256,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593623418)",
+   "nome_gtfs": "Itapevi",
+   "conferencia": {
+    "gtfs_sptrans_m": 27,
+    "geosampa_pde2014_m": 18
+   }
+  },
+  {
+   "nome": "Jandira",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.527604,
+   "lng": -46.902373,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676944087)",
+   "nome_gtfs": "Jandira",
+   "conferencia": {
+    "gtfs_sptrans_m": 19,
+    "geosampa_pde2014_m": 27
+   }
+  },
+  {
+   "nome": "Jardim Belval",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.514211,
+   "lng": -46.889319,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676923109)",
+   "nome_gtfs": "Jardim Belval",
+   "conferencia": {
+    "gtfs_sptrans_m": 11,
+    "geosampa_pde2014_m": 43
+   }
+  },
+  {
+   "nome": "Jardim Silveira",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.523495,
+   "lng": -46.893527,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676923108)",
+   "nome_osm": "Jardim Silveira - Leo Madeiras",
+   "nome_gtfs": "Jardim Silveira",
+   "conferencia": {
+    "gtfs_sptrans_m": 9,
+    "geosampa_pde2014_m": 36
+   }
+  },
+  {
+   "nome": "Júlio Prestes",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.533217,
+   "lng": -46.640565,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4985618204)",
+   "nome_gtfs": "Júlio Prestes",
+   "conferencia": {
+    "gtfs_sptrans_m": 35,
+    "geosampa_pde2014_m": 130
+   }
+  },
+  {
+   "nome": "Lapa",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.519981,
+   "lng": -46.699179,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4592396614)",
+   "nome_osm": "Lapa - Senac",
+   "nome_gtfs": "Lapa (linha 8)",
+   "conferencia": {
+    "gtfs_sptrans_m": 106,
+    "geosampa_pde2014_m": 28
+   }
+  },
+  {
+   "nome": "Osasco",
+   "linhas": [
+    "8",
+    "9"
+   ],
+   "lat": -23.527701,
+   "lng": -46.775923,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4427745672)",
+   "nome_gtfs": "Osasco",
+   "conferencia": {
+    "gtfs_sptrans_m": 17,
+    "geosampa_pde2014_m": 37
+   }
+  },
+  {
+   "nome": "Palmeiras-Barra Funda",
+   "linhas": [
+    "8",
+    "10"
+   ],
+   "lat": -23.525462,
+   "lng": -46.667513,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593540897)",
+   "nome_gtfs": "Palmeiras - Barra Funda",
+   "conferencia": {
+    "gtfs_sptrans_m": 77,
+    "geosampa_pde2014_m": 30
+   },
+   "linhas_so_no_gtfs": [
+    "3"
+   ]
+  },
+  {
+   "nome": "Presidente Altino",
+   "linhas": [
+    "8",
+    "9"
+   ],
+   "lat": -23.531234,
+   "lng": -46.761743,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4427135151)",
+   "nome_gtfs": "Presidente Altino",
+   "conferencia": {
+    "gtfs_sptrans_m": 149,
+    "geosampa_pde2014_m": 58
+   }
+  },
+  {
+   "nome": "Quitaúna",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.522717,
+   "lng": -46.807074,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6663080267)",
+   "nome_gtfs": "Quitaúna",
+   "conferencia": {
+    "gtfs_sptrans_m": 17,
+    "geosampa_pde2014_m": 17
+   }
+  },
+  {
+   "nome": "Sagrado Coração",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.529137,
+   "lng": -46.917279,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676959302)",
+   "nome_gtfs": "Sagrado Coração",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 146
+   }
+  },
+  {
+   "nome": "Santa Rita",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.544967,
+   "lng": -46.947479,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4593637408)",
+   "nome_gtfs": "Santa Rita",
+   "conferencia": {
+    "gtfs_sptrans_m": 24,
+    "geosampa_pde2014_m": 608
+   }
+  },
+  {
+   "nome": "Santa Terezinha",
+   "linhas": [
+    "8"
+   ],
+   "lat": -23.516618,
+   "lng": -46.847957,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4676900471)",
+   "nome_gtfs": "Santa Terezinha",
+   "conferencia": {
+    "gtfs_sptrans_m": 32,
+    "geosampa_pde2014_m": 6
+   }
+  },
+  {
+   "nome": "Autódromo",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.705977,
+   "lng": -46.688323,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4144571601)",
+   "nome_gtfs": "Autódromo",
+   "conferencia": {
+    "gtfs_sptrans_m": 19,
+    "geosampa_pde2014_m": 29
+   }
+  },
+  {
+   "nome": "Berrini",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.60471,
+   "lng": -46.69678,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143521759)",
+   "nome_osm": "Berrini - Casas Bahia",
+   "nome_gtfs": "Berrini",
+   "conferencia": {
+    "gtfs_sptrans_m": 6,
+    "geosampa_pde2014_m": 33
+   }
+  },
+  {
+   "nome": "Ceasa",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.53749,
+   "lng": -46.742528,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4142881334)",
+   "nome_gtfs": "Ceasa",
+   "conferencia": {
+    "gtfs_sptrans_m": 140,
+    "geosampa_pde2014_m": 38
+   }
+  },
+  {
+   "nome": "Cidade Jardim",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.585239,
+   "lng": -46.691183,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4128458354)",
+   "nome_gtfs": "Cidade Jardim",
+   "conferencia": {
+    "gtfs_sptrans_m": 16,
+    "geosampa_pde2014_m": 36
+   }
+  },
+  {
+   "nome": "Cidade Universitária",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.557597,
+   "lng": -46.711874,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143229055)",
+   "nome_gtfs": "Cidade Universitária",
+   "conferencia": {
+    "gtfs_sptrans_m": 57,
+    "geosampa_pde2014_m": 31
+   }
+  },
+  {
+   "nome": "Grajaú",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.736393,
+   "lng": -46.697,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4144835344)",
+   "nome_gtfs": "Grajaú",
+   "conferencia": {
+    "gtfs_sptrans_m": 14,
+    "geosampa_pde2014_m": 99
+   }
+  },
+  {
+   "nome": "Granja Julieta",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.627533,
+   "lng": -46.712001,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143554629)",
+   "nome_gtfs": "Granja Julieta",
+   "conferencia": {
+    "gtfs_sptrans_m": 13,
+    "geosampa_pde2014_m": 33
+   }
+  },
+  {
+   "nome": "Hebraica - Rebouças",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.573574,
+   "lng": -46.698645,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143233251)",
+   "nome_gtfs": "Hebraica - Rebouças",
+   "conferencia": {
+    "gtfs_sptrans_m": 28,
+    "geosampa_pde2014_m": 29
+   }
+  },
+  {
+   "nome": "João Dias",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.639923,
+   "lng": -46.723509,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 8651746892)",
+   "nome_gtfs": "João Dias",
+   "conferencia": {
+    "gtfs_sptrans_m": 10
+   }
+  },
+  {
+   "nome": "Jurubatuba",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.677304,
+   "lng": -46.702312,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4144549789)",
+   "nome_osm": "Jurubatuba- Senac",
+   "nome_gtfs": "Jurubatuba",
+   "conferencia": {
+    "gtfs_sptrans_m": 21,
+    "geosampa_pde2014_m": 31
+   }
+  },
+  {
+   "nome": "Mendes - Vila Natal",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.754244,
+   "lng": -46.70924,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 8997093804)",
+   "nome_gtfs": "Bruno Covas-mendes-vila Natal",
+   "conferencia": {
+    "gtfs_sptrans_m": 45
+   }
+  },
+  {
+   "nome": "Morumbi",
+   "linhas": [
+    "9",
+    "17"
+   ],
+   "lat": -23.621593,
+   "lng": -46.701643,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143521761)",
+   "nome_osm": "Morumbi - Claro",
+   "nome_gtfs": "Morumbi",
+   "conferencia": {
+    "gtfs_sptrans_m": 8,
+    "geosampa_pde2014_m": 37
+   }
+  },
+  {
+   "nome": "Pinheiros",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.566426,
+   "lng": -46.703055,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143229056)",
+   "nome_gtfs": "Pinheiros",
+   "conferencia": {
+    "gtfs_sptrans_m": 23,
+    "geosampa_pde2014_m": 35
+   }
+  },
+  {
+   "nome": "Primavera - Interlagos",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.722867,
+   "lng": -46.691768,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4144661923)",
+   "nome_gtfs": "Primavera-interlagos",
+   "conferencia": {
+    "gtfs_sptrans_m": 3,
+    "geosampa_pde2014_m": 96
+   }
+  },
+  {
+   "nome": "Santo Amaro",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.6563,
+   "lng": -46.719106,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 1396244566)",
+   "nome_gtfs": "Santo Amaro",
+   "conferencia": {
+    "gtfs_sptrans_m": 75,
+    "geosampa_pde2014_m": 33
+   }
+  },
+  {
+   "nome": "Socorro",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.663262,
+   "lng": -46.710956,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143953490)",
+   "nome_gtfs": "Socorro",
+   "conferencia": {
+    "gtfs_sptrans_m": 19,
+    "geosampa_pde2014_m": 59
+   }
+  },
+  {
+   "nome": "Varginha",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.7702,
+   "lng": -46.711951,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 9412683971)",
+   "nome_gtfs": "Varginha",
+   "conferencia": {
+    "gtfs_sptrans_m": 21
+   }
+  },
+  {
+   "nome": "Vila Olímpia",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.593369,
+   "lng": -46.692732,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4143521770)",
+   "nome_gtfs": "Vila Olímpia",
+   "conferencia": {
+    "gtfs_sptrans_m": 25,
+    "geosampa_pde2014_m": 31
+   }
+  },
+  {
+   "nome": "Villa Lobos - Jaguaré",
+   "linhas": [
+    "9"
+   ],
+   "lat": -23.545987,
+   "lng": -46.732853,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4142881339)",
+   "nome_gtfs": "Villa Lobos- Jaguaré",
+   "conferencia": {
+    "gtfs_sptrans_m": 113
+   }
+  },
+  {
+   "nome": "Brás",
+   "linhas": [
+    "10",
+    "11",
+    "12"
+   ],
+   "lat": -23.545326,
+   "lng": -46.616444,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4987808825)",
+   "nome_gtfs": "Brás",
+   "conferencia": {
+    "gtfs_sptrans_m": 27,
+    "geosampa_pde2014_m": 70
+   }
+  },
+  {
+   "nome": "Capuava",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.658271,
+   "lng": -46.490002,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 170264832)",
+   "nome_gtfs": "Capuava",
+   "conferencia": {
+    "gtfs_sptrans_m": 61,
+    "geosampa_pde2014_m": 16
+   }
+  },
+  {
+   "nome": "Guapituba",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.692097,
+   "lng": -46.448723,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5177348538)",
+   "nome_gtfs": "Guapituba",
+   "conferencia": {
+    "gtfs_sptrans_m": 102
+   }
+  },
+  {
+   "nome": "Ipiranga",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.582486,
+   "lng": -46.596628,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4124619036)",
+   "nome_gtfs": "Ipiranga",
+   "conferencia": {
+    "gtfs_sptrans_m": 15,
+    "geosampa_pde2014_m": 33
+   }
+  },
+  {
+   "nome": "Mauá",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.66826,
+   "lng": -46.461554,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 7004042564)",
+   "nome_gtfs": "Mauá",
+   "conferencia": {
+    "gtfs_sptrans_m": 35,
+    "geosampa_pde2014_m": 176
+   }
+  },
+  {
+   "nome": "Moóca",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.557799,
+   "lng": -46.608419,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  },
+  {
+   "nome": "Prefeito Celso Daniel - Santo André",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.652104,
+   "lng": -46.52818,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6671954743)",
+   "nome_gtfs": "Prefeito Celso Daniel - Santo André",
+   "conferencia": {
+    "gtfs_sptrans_m": 57,
+    "geosampa_pde2014_m": 257
+   }
+  },
+  {
+   "nome": "Prefeito Saladino",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.638368,
+   "lng": -46.536699,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6667105311)",
+   "nome_gtfs": "Prefeito Saladino",
+   "conferencia": {
+    "gtfs_sptrans_m": 47,
+    "geosampa_pde2014_m": 49
+   }
+  },
+  {
+   "nome": "Ribeirão Pires",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.713977,
+   "lng": -46.414419,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 170264825)",
+   "nome_osm": "Ribeirão Pires - Antônio Bespalec",
+   "nome_gtfs": "Ribeirão Pires",
+   "conferencia": {
+    "gtfs_sptrans_m": 59
+   }
+  },
+  {
+   "nome": "Rio Grande da Serra",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.743376,
+   "lng": -46.391799,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6625162134)",
+   "nome_gtfs": "Rio Grande Da Serra",
+   "conferencia": {
+    "gtfs_sptrans_m": 50
+   }
+  },
+  {
+   "nome": "São Caetano do Sul - Prefeito Walter Braido",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.610062,
+   "lng": -46.570055,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4580231040)",
+   "nome_gtfs": "São Caetano",
+   "conferencia": {
+    "gtfs_sptrans_m": 37,
+    "geosampa_pde2014_m": 28
+   }
+  },
+  {
+   "nome": "Utinga",
+   "linhas": [
+    "10"
+   ],
+   "lat": -23.626178,
+   "lng": -46.544063,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4441459870)",
+   "nome_gtfs": "Utinga",
+   "conferencia": {
+    "gtfs_sptrans_m": 45,
+    "geosampa_pde2014_m": 30
+   }
+  },
+  {
+   "nome": "Antonio Gianetti Neto",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.554412,
+   "lng": -46.383631,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4580265049)",
+   "nome_gtfs": "Antônio Gianetti Neto",
+   "conferencia": {
+    "gtfs_sptrans_m": 11,
+    "geosampa_pde2014_m": 30
+   }
+  },
+  {
+   "nome": "Braz Cubas",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.53626,
+   "lng": -46.225164,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4975684337)",
+   "nome_gtfs": "Brás Cubas",
+   "conferencia": {
+    "gtfs_sptrans_m": 16,
+    "geosampa_pde2014_m": 772
+   }
+  },
+  {
+   "nome": "Calmon Viana",
+   "linhas": [
+    "11",
+    "12"
+   ],
+   "lat": -23.525445,
+   "lng": -46.332771,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4581523860)",
+   "nome_gtfs": "Calmon Viana",
+   "conferencia": {
+    "gtfs_sptrans_m": 7,
+    "geosampa_pde2014_m": 30
+   }
+  },
+  {
+   "nome": "Dom Bosco",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.541767,
+   "lng": -46.448131,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4580167464)",
+   "nome_gtfs": "Dom Bosco",
+   "conferencia": {
+    "gtfs_sptrans_m": 15,
+    "geosampa_pde2014_m": 29
+   }
+  },
+  {
+   "nome": "Estudantes",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.515383,
+   "lng": -46.18417,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4975769521)",
+   "nome_osm": "Estação Estudantes",
+   "nome_gtfs": "Estudantes",
+   "conferencia": {
+    "gtfs_sptrans_m": 85,
+    "geosampa_pde2014_m": 1163
+   }
+  },
+  {
+   "nome": "Ferraz de Vasconcelos",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.540811,
+   "lng": -46.368376,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4580278637)",
+   "nome_gtfs": "Ferraz De Vasconcelos",
+   "conferencia": {
+    "gtfs_sptrans_m": 22,
+    "geosampa_pde2014_m": 7
+   }
+  },
+  {
+   "nome": "Guaianases",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.542331,
+   "lng": -46.415701,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6666741370)",
+   "nome_gtfs": "Guaianases",
+   "conferencia": {
+    "gtfs_sptrans_m": 8
+   }
+  },
+  {
+   "nome": "José Bonifácio",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.539123,
+   "lng": -46.431673,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4580257954)",
+   "nome_gtfs": "José Bonifácio",
+   "conferencia": {
+    "gtfs_sptrans_m": 1,
+    "geosampa_pde2014_m": 25
+   }
+  },
+  {
+   "nome": "Jundiapeba",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.542728,
+   "lng": -46.258132,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4975541725)",
+   "nome_gtfs": "Jundiapeba",
+   "conferencia": {
+    "gtfs_sptrans_m": 186,
+    "geosampa_pde2014_m": 25
+   }
+  },
+  {
+   "nome": "Mogi das Cruzes",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.521489,
+   "lng": -46.197846,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4975735298)",
+   "nome_gtfs": "Mogi Das Cruzes",
+   "conferencia": {
+    "gtfs_sptrans_m": 80,
+    "geosampa_pde2014_m": 1063
+   }
+  },
+  {
+   "nome": "Poá",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.525232,
+   "lng": -46.343257,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4580282204)",
+   "nome_gtfs": "Poá",
+   "conferencia": {
+    "gtfs_sptrans_m": 2,
+    "geosampa_pde2014_m": 8
+   }
+  },
+  {
+   "nome": "Suzano",
+   "linhas": [
+    "11"
+   ],
+   "lat": -23.534323,
+   "lng": -46.307992,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6666708467)",
+   "nome_gtfs": "Suzano",
+   "conferencia": {
+    "gtfs_sptrans_m": 154,
+    "geosampa_pde2014_m": 64
+   }
+  },
+  {
+   "nome": "Aracaré",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.500077,
+   "lng": -46.339107,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4581539510)",
+   "nome_gtfs": "Aracaré",
+   "conferencia": {
+    "gtfs_sptrans_m": 29,
+    "geosampa_pde2014_m": 47
+   }
+  },
+  {
+   "nome": "Comendador Ermelino",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.485115,
+   "lng": -46.482288,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4728592796)",
+   "nome_gtfs": "Comendador Ermelino",
+   "conferencia": {
+    "gtfs_sptrans_m": 55,
+    "geosampa_pde2014_m": 65
+   }
+  },
+  {
+   "nome": "Engenheiro Goulart",
+   "linhas": [
+    "12",
+    "13"
+   ],
+   "lat": -23.498095,
+   "lng": -46.519895,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5039552221)",
+   "nome_gtfs": "Eng. Goulart",
+   "conferencia": {
+    "gtfs_sptrans_m": 3,
+    "geosampa_pde2014_m": 70
+   }
+  },
+  {
+   "nome": "Engenheiro Manoel Feio",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.479227,
+   "lng": -46.367778,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4693953605)",
+   "nome_gtfs": "Eng Manoel Feio",
+   "conferencia": {
+    "gtfs_sptrans_m": 344,
+    "geosampa_pde2014_m": 13
+   }
+  },
+  {
+   "nome": "Itaim Paulista",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.493985,
+   "lng": -46.402162,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4702146336)",
+   "nome_gtfs": "Itaim Paulista",
+   "conferencia": {
+    "gtfs_sptrans_m": 15,
+    "geosampa_pde2014_m": 17
+   }
+  },
+  {
+   "nome": "Itaquaquecetuba",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.486039,
+   "lng": -46.348016,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4581547752)",
+   "nome_gtfs": "Itaquaquecetuba",
+   "conferencia": {
+    "gtfs_sptrans_m": 54,
+    "geosampa_pde2014_m": 69
+   }
+  },
+  {
+   "nome": "Jardim Helena - Vila Mara",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.492686,
+   "lng": -46.421472,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4728457160)",
+   "nome_gtfs": "Jardim Helena - Vila Mara",
+   "conferencia": {
+    "gtfs_sptrans_m": 113,
+    "geosampa_pde2014_m": 148
+   }
+  },
+  {
+   "nome": "Jardim Romano",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.485026,
+   "lng": -46.38574,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 4693985640)",
+   "nome_gtfs": "Jardim Romano",
+   "conferencia": {
+    "gtfs_sptrans_m": 50,
+    "geosampa_pde2014_m": 140
+   }
+  },
+  {
+   "nome": "São Miguel Paulista",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.490514,
+   "lng": -46.443892,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 421341833)",
+   "nome_gtfs": "São Miguel Paulista",
+   "conferencia": {
+    "gtfs_sptrans_m": 20,
+    "geosampa_pde2014_m": 167
+   }
+  },
+  {
+   "nome": "USP Leste",
+   "linhas": [
+    "12"
+   ],
+   "lat": -23.485499,
+   "lng": -46.501059,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 508241619)",
+   "nome_gtfs": "USP Leste",
+   "conferencia": {
+    "gtfs_sptrans_m": 207,
+    "geosampa_pde2014_m": 61
+   }
+  },
+  {
+   "nome": "Aeroporto-Guarulhos",
+   "linhas": [
+    "13"
+   ],
+   "lat": -23.432681,
+   "lng": -46.493709,
+   "fonte": "OpenStreetMap",
+   "metodo": "média das stop_positions",
+   "nome_gtfs": "Aeroporto Guarulhos",
+   "conferencia": {
+    "gtfs_sptrans_m": 110
+   }
+  },
+  {
+   "nome": "Guarulhos-Cecap",
+   "linhas": [
+    "13"
+   ],
+   "lat": -23.447412,
+   "lng": -46.493766,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 572795481)",
+   "nome_gtfs": "Guarulhos Cecap",
+   "conferencia": {
+    "gtfs_sptrans_m": 78
+   }
+  },
+  {
+   "nome": "Camilo Haddad",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.59554,
+   "lng": -46.537576,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5540052300)",
+   "nome_gtfs": "Camilo Haddad",
+   "conferencia": {
+    "gtfs_sptrans_m": 7
+   }
+  },
+  {
+   "nome": "Fazenda da Juta",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.611818,
+   "lng": -46.48747,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 7058843469)",
+   "nome_gtfs": "Fazenda Da Juta",
+   "conferencia": {
+    "gtfs_sptrans_m": 12
+   }
+  },
+  {
+   "nome": "Jardim Colonial",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.599214,
+   "lng": -46.469065,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 8915053909)",
+   "nome_gtfs": "Jardim Colonial",
+   "conferencia": {
+    "gtfs_sptrans_m": 22
+   }
+  },
+  {
+   "nome": "Jardim Planalto",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.606538,
+   "lng": -46.507614,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6764734909)",
+   "nome_gtfs": "Jardim Planalto",
+   "conferencia": {
+    "gtfs_sptrans_m": 65
+   }
+  },
+  {
+   "nome": "Oratório",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.582102,
+   "lng": -46.561639,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5368659768)",
+   "nome_gtfs": "Oratorio",
+   "conferencia": {
+    "gtfs_sptrans_m": 25
+   }
+  },
+  {
+   "nome": "Sapopemba",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.614706,
+   "lng": -46.500831,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 7058843479)",
+   "nome_gtfs": "Sapopemba",
+   "conferencia": {
+    "gtfs_sptrans_m": 3
+   }
+  },
+  {
+   "nome": "São Lucas",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.588935,
+   "lng": -46.544635,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5540052301)",
+   "nome_gtfs": "São Lucas",
+   "conferencia": {
+    "gtfs_sptrans_m": 8
+   }
+  },
+  {
+   "nome": "São Mateus",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.612319,
+   "lng": -46.477304,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 6571970481)",
+   "nome_gtfs": "São Mateus",
+   "conferencia": {
+    "gtfs_sptrans_m": 5
+   }
+  },
+  {
+   "nome": "Vila Prudente",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.584595,
+   "lng": -46.583437,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5369265811)",
+   "nome_gtfs": "Vila Prudente (monotrilho)",
+   "conferencia": {
+    "gtfs_sptrans_m": 12,
+    "geosampa_pde2014_m": 163
+   }
+  },
+  {
+   "nome": "Vila Tolstói",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.600835,
+   "lng": -46.527217,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5540052299)",
+   "nome_gtfs": "Vila Tolstói",
+   "conferencia": {
+    "gtfs_sptrans_m": 20
+   }
+  },
+  {
+   "nome": "Vila União",
+   "linhas": [
+    "15"
+   ],
+   "lat": -23.602965,
+   "lng": -46.515557,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (node 5540052298)",
+   "nome_gtfs": "Vila União",
+   "conferencia": {
+    "gtfs_sptrans_m": 22
+   }
+  },
+  {
+   "nome": "Aeroporto de Congonhas",
+   "linhas": [
+    "17"
+   ],
+   "lat": -23.627002,
+   "lng": -46.66189,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 698751459)",
+   "nome_gtfs": "Aeroporto De Congonhas",
+   "conferencia": {
+    "gtfs_sptrans_m": 9
+   }
+  },
+  {
+   "nome": "Brooklin Paulista",
+   "linhas": [
+    "17"
+   ],
+   "lat": -23.629539,
+   "lng": -46.673607,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 1494475327)",
+   "nome_gtfs": "Brooklin Paulista",
+   "conferencia": {
+    "gtfs_sptrans_m": 12
+   }
+  },
+  {
+   "nome": "Chucri Zaidan",
+   "linhas": [
+    "17"
+   ],
+   "lat": -23.613984,
+   "lng": -46.695561,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 1494656556)",
+   "nome_gtfs": "Chucri Zaidan",
+   "conferencia": {
+    "gtfs_sptrans_m": 7
+   }
+  },
+  {
+   "nome": "Vereador José Diniz",
+   "linhas": [
+    "17"
+   ],
+   "lat": -23.622025,
+   "lng": -46.678934,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 671909899)",
+   "nome_gtfs": "Vereador José Diniz",
+   "conferencia": {
+    "gtfs_sptrans_m": 11
+   }
+  },
+  {
+   "nome": "Vila Cordeiro",
+   "linhas": [
+    "17"
+   ],
+   "lat": -23.615565,
+   "lng": -46.688656,
+   "fonte": "OpenStreetMap",
+   "metodo": "railway=station (way 506475778)",
+   "nome_gtfs": "Vila Cordeiro",
+   "conferencia": {
+    "gtfs_sptrans_m": 10
+   }
+  },
+  {
+   "nome": "Washington Luís",
+   "linhas": [
+    "17"
+   ],
+   "lat": -23.634483,
+   "lng": -46.668348,
+   "fonte": "GTFS SPTrans",
+   "metodo": "stops.txt",
+   "conferencia": {}
+  }
+ ]
+}
