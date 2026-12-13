@@ -3653,7 +3653,8 @@
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2011/12/04/a-volta-dos-trens-regionais-um-sonho-que-pode-virar-realidade/"
               },
-              "nota": "Estimativa condicionada ('se não houver atrasos…, aditivos ou problemas de licença') para o trecho São Paulo (Água Branca)–Jundiaí, com obras a partir do fim de 2012."
+              "nota": "Estimativa condicionada ('se não houver atrasos…, aditivos ou problemas de licença') para o trecho São Paulo (Água Branca)–Jundiaí, com obras a partir do fim de 2012.",
+              "condicionada": true
             },
             {
               "feita_em": "2022-04-18",
@@ -3890,7 +3891,8 @@
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2011/12/04/a-volta-dos-trens-regionais-um-sonho-que-pode-virar-realidade/"
               },
-              "nota": "Estimativa condicionada ('se não houver atrasos…'): obras concluídas 'entre 2017 e 2018', com projeto funcional em 2012."
+              "nota": "Estimativa condicionada ('se não houver atrasos…'): obras concluídas 'entre 2017 e 2018', com projeto funcional em 2012.",
+              "condicionada": true
             },
             {
               "feita_em": "2026-01-16",

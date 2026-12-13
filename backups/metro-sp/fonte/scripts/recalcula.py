@@ -21,7 +21,7 @@ T = []
 for l in d["linhas"]:
     if MODO != "todos" and l["modo"] != MODO: continue
     for t in l["trechos"]:
-        ps = sorted(t["promessas"], key=lambda p: (ano(p["feita_em"]), (mes(p["feita_em"]) or 0)))
+        ps = sorted([p for p in t["promessas"] if not p.get("condicionada")], key=lambda p: (ano(p["feita_em"]), (mes(p["feita_em"]) or 0)))
         prim = ano(ps[0]["previsao"]) if ps else None
         alvo = t.get("entrega_real") or t.get("previsao_atual")
         ab = bool(t.get("abandonado"))

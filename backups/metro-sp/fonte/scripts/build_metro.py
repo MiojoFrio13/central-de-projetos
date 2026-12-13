@@ -851,6 +851,14 @@ for tid, extra in V2.items():
     assert tid in _trechos, tid
     _trechos[tid].update(extra)
 
+# Estimativas condicionadas ("se não houver atrasos...") não são promessas firmes:
+# ficam no histórico, marcadas, mas não contam para prazo vencido, atraso nem adiamentos.
+for _l in linhas:
+    for _t in _l["trechos"]:
+        for _p in _t.get("promessas", []):
+            if str(_p.get("nota") or "").startswith("Estimativa condicionada"):
+                _p["condicionada"] = True
+
 data = {"atualizado_em": "2026-12-13", "linhas": linhas, "estacoes": list(E.values())}
 for s in data["estacoes"]:
     if s["inauguracao"] is None:

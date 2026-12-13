@@ -538,6 +538,7 @@ dialog .fechar{margin-top:10px;min-height:44px;padding:6px 20px;border-radius:9p
     <li><strong>Km</strong>: somamos só km de via nova. Serviços que correm sobre vias já existentes ou já contadas em outro trecho (TIC Expresso sobre a Linha 7 e o TIM; parte do TIC Oeste junto da Linha 8) contam só a parte nova; a sobreposição está indicada na ficha do trecho. Projetos abandonados (como o Expresso Aeroporto dedicado) não entram como km devidos nem nas porcentagens; aparecem à parte, como "projeto abandonado".</li>
     <li><strong>Custos</strong>: valores nominais na ficha de cada trecho; nas comparações de "Quanto custava, quanto custa", corrigidos pelo IPCA (IBGE, tabela 1737) até o último mês disponível. Só comparamos valores com o mesmo escopo.</li>
     <li><strong>Seleção</strong>: trechos sem promessa datada com fonte não entram nas porcentagens nem no atraso médio; isso inclui as linhas mais antigas.</li>
+    <li><strong>Estimativas condicionadas</strong>: previsões anunciadas com ressalva explícita (por exemplo, "se não houver atrasos ou problemas de licença"), como as do Trem Intercidades em 2011, aparecem no histórico do trecho, mas não contam como promessa para prazo vencido, atraso ou adiamentos.</li>
     <li><strong>Traçado</strong>: as linhas ligam as estações em ordem e não seguem o trilho exato; a posição das estações planejadas ou em obras é aproximada.</li>
     <li>Toda promessa tem fonte com link. Promessas sem fonte confiável não entram. Quando fontes divergem sobre a mesma promessa, registramos a fonte da época e citamos a outra na nota.</li>
   </ul>
@@ -619,8 +620,10 @@ var TRECHOS = [];
 DADOS.linhas.forEach(function(l, li){
   l.cor = corValida(l.cor);
   (l.trechos || []).forEach(function(t){
-    var proms = (Array.isArray(t.promessas) ? t.promessas : []).filter(function(p){ return p && ano(p.previsao) != null || (p && p.feita_em); })
+    var todasProms = (Array.isArray(t.promessas) ? t.promessas : []).filter(function(p){ return p && ano(p.previsao) != null || (p && p.feita_em); })
       .slice().sort(function(a,b){ return (anoFrac(a.feita_em)||0) - (anoFrac(b.feita_em)||0); });
+    // estimativas condicionadas aparecem no histórico, mas não entram nas contas
+    var proms = todasProms.filter(function(p){ return !p.condicionada; });
     var primeira = null;
     for (var i=0;i<proms.length;i++){ if (ano(proms[i].previsao) != null){ primeira = proms[i]; break; } }
     var alvo = t.entrega_real || t.previsao_atual || null;
@@ -635,7 +638,7 @@ DADOS.linhas.forEach(function(l, li){
     var vencida = !abandonado && anoPrim != null && (t.entrega_real || anoPrim < ANO_ATUAL);
     TRECHOS.push({
       t:t, linha:l, ordemLinha:li, status: STATUS.indexOf(t.status) >= 0 ? t.status : "planejada",
-      proms:proms, primeira:primeira, anoPrim:anoPrim, atraso:atraso, reprog:reprog, adiam:adiam,
+      proms:proms, todasProms:todasProms, primeira:primeira, anoPrim:anoPrim, atraso:atraso, reprog:reprog, adiam:adiam,
       abandonado:abandonado, kmNovo:kmNovo,
       entregue: !!t.entrega_real, vencida: !!vencida,
       cumprida: !!(t.entrega_real && anoPrim != null && ano(t.entrega_real) <= anoPrim),
@@ -954,7 +957,16 @@ function desenharDetalhe(x){
   if (t.anuncio_original && (!primFeita || ano(t.anuncio_original) !== ano(primFeita) || String(t.anuncio_original) < String(primFeita)) && !(primFeita && String(t.anuncio_original) === String(primFeita)))
     h += '<li><span class="pt"></span><div class="quando">'+fmtData(t.anuncio_original)+'</div><div class="oque">Anúncio original do trecho</div></li>';
   var prev = null;
-  x.proms.forEach(function(p, i){
+  var iFirme = 0;
+  x.todasProms.forEach(function(p){
+    if (p.condicionada){
+      h += '<li><span class="pt losango"></span><div class="quando">'+fmtData(p.feita_em)+'</div>'+
+           '<div class="oque">Estimativa condicionada: '+fmtData(p.previsao)+' <span class="dif" style="color:var(--terra)">(não conta como promessa)</span></div>'+
+           (p.quem ? '<div class="quem">'+esc(p.quem)+'</div>' : '')+(p.nota ? '<div class="nota">'+esc(p.nota)+'</div>' : '')+
+           (p.fonte ? '<div class="fonte">Fonte: '+linkFonte(p.fonte)+'</div>' : '')+'</li>';
+      return;
+    }
+    var i = iFirme++;
     var dif = "";
     if (prev != null && ano(p.previsao) != null && ano(p.previsao) !== prev){ var d = ano(p.previsao) - prev; dif = ' <span class="dif">('+(d>0?"+":"−")+anos(d)+')</span>'; }
     if (ano(p.previsao) != null) prev = ano(p.previsao);
