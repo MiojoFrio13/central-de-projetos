@@ -7,11 +7,11 @@ Gerado por `scripts/build_metro.py`; validado por `scripts/validate.py`.
 - **Linha 6, Brasilândia e Itaberaba: NÃO inauguradas em 2026 (confirmado).** Matéria de 08/12/2026 (Revista Ferroviária, reproduzindo O Globo) diz que a abertura passou para janeiro (de 2027); 96,3% e 87,7% concluídas. `previsao_atual` = 2027-01. Maristela ficou para 2027.
 - **Linha 17:** opera sem cobrar tarifa, das 6h às 22h, desde 30/09/2026. Mesmo assim está como `operando`. A ligação em "Y" com o ramal Washington Luís saindo de Brooklin Paulista é uma inferência minha, e a posição da bifurcação é estimada.
 - **Linha 17, trechos Jabaquara e Morumbi (via Paraisópolis):** nunca tiveram obra, por isso estão como `planejada` e não `paralisada`. Nenhuma estação intermediária do trecho via Paraisópolis foi definida.
-- **Linha 5 até Jardim Ângela:** `planejada`, porque o aditivo com a concessionária não estava formalizado em abr/2026. A previsão de 2028 vem de estudo de 2025 e pode estar desatualizada.
+- **Linha 5 até Jardim Ângela:** `planejada`. Um termo aditivo de estudos e projetos foi assinado em 21/06/2024 (ABC do ABC; Câmara Municipal), mas o aditivo das obras não estava assinado até abr/2026. A previsão de 2028 vem de estudo de 2025 e pode estar desatualizada. Pendente: a promessa 2024-06-21 → 2028 (Tarcísio) não foi incluída porque a URL da fonte não foi aberta nesta rodada.
 - **Linha 1, extensão norte:** não achei projeto ativo, por isso não foi incluída.
 
 ## Promessas
-- Há 76 entradas de promessa, mas só 50 são distintas. As promessas da linha inteira se repetem nos trechos da L6 (3 trechos) e da L17 (fase 1 e ramal Washington Luís). Para métricas globais, o front deve deduplicar por (url, feita_em, previsao).
+- Metrô: 72 entradas de promessa, 49 distintas (trens: 23 e 23). As promessas da linha inteira se repetem nos trechos da L6 (3 trechos) e da L17 (fase 1 e ramal Washington Luís). Para métricas globais, o front deduplica por (url, feita_em, previsao); adiamentos por (linha, de, para, feita_em).
 - **Datas aproximadas de `feita_em`** (há uma nota em cada promessa):
   - L17, Copa 2014: registrei "2010", a matriz da Copa. A fonte não dá a data exata. A mesma fonte também cita uma previsão original de 2012 para a entrega total.
   - L5, "2014 previsão inicial": registrei "2009".
@@ -24,12 +24,13 @@ Gerado por `scripts/build_metro.py`; validado por `scripts/validate.py`.
   - L4, 2001 → 2009.
   - L4 Taboão, 2012 → 2016.
   - **Trocada:** L4 "2015 → 2018" agora é Gazeta do Povo/Estadão Conteúdo de 30/07/2015 (Pelissioni mantém 2018 após rescisão).
-  - **Adicionada:** L6 nov/2013 → 2020 (Estadão de 29/11/2013, via hemeroteca Unisanta), primeira fonte de imprensa da época do contrato. Diverge da Metrópoles (2018); mantive as duas.
+  - **Adicionada:** L6 nov/2013 → 2020 (Estadão de 29/11/2013, via hemeroteca Unisanta), primeira fonte de imprensa da época do contrato. **Checagem de 13/12/2026:** a promessa "2013 → 2018" (Metrópoles) foi retirada e citada na nota da de 2013-11-29, porque é o mesmo contrato e a divergência entre fontes virava um "adiamento".
 - **Sem promessa datada com fonte:**
   - L15 Ipiranga, que só tem a previsão de 2026–2027 do Metrô.
   - Trechos originais das L1, L2, L3 e o trecho original da L5.
 - **L2 Penha:** a promessa de Alckmin em 2012 era fase 1 até Vila Formosa em 2020 e fase 2, passando pela Penha, em 2025. Usei 2025.
-- **L6:** há fontes divergentes sobre o prazo do contrato de 2013. A Metrópoles diz 2018, e o Diário do Transporte (2017) diz "inauguração inicial prevista para 2020". Mantive as duas.
+- **L6:** há fontes divergentes sobre o prazo do contrato de 2013 (Metrópoles: 2018; Estadão 2013 e DT 2017: 2020). Fica só a do Estadão (contemporânea); a outra está na nota. A promessa "2017-06-13 → 2020 (Pelissioni)" foi removida: o DT de 16/06/2017 diz que não havia data firme e só cita a "previsão inicial" de 2020.
+- **L6 Brasilândia:** out/2026 foi dito por Tarcísio em 13/03/2026 (DT); em 02/07/2026 ele disse "até o final do ano" (2026-12). A promessa de 10/06/2024 ("Vila Brasilândia–Sesc-Pompeia em 2026") agora também está em `6-brasilandia`.
 - **Excluí** fontes de veículos claramente partidários (vermelho.org).
 
 ## Coordenadas
@@ -110,7 +111,7 @@ Dados em `scripts/trens_data.py`, incluído por `build_metro.py` via `exec`. Tod
 - **Estações planejadas dentro de trechos `operando`:** Bom Retiro, Penha e Lajeado (L11) e Cangaíba (L12) foram postas no traçado da linha principal. O front deve desenhar a estação conforme o status dela.
 - **Ordem das estações do TIC-oeste** (Água Branca → Carapicuíba → Amador Bueno → São Roque → Sorocaba): inferida, porque as fontes só listam as estações.
 - **Terminal do TIC Expresso:** o contrato fala em Barra Funda e o governador fala em transformar a Água Branca em hub. Usei `palmeiras-barra-funda`.
-- **`13-expresso-dedicado`** (Luz–Cumbica exclusivo): prometido desde 2002 e abandonado em 2011. Ficou como `planejada`, com o campo extra `"abandonado": true`, porque o schema não tem status para isso. Só tem as duas pontas, então o mapa desenha uma reta.
+- **`13-expresso-dedicado`** (Luz–Cumbica exclusivo): prometido desde 2002 e abandonado em 2011. Ficou como `planejada`, com `"abandonado": true` (schema v4). O front o mostra como "projeto abandonado" e o tira de km, atraso médio, % e dívidas. Só tem as duas pontas, então o mapa desenha uma reta.
 - **`9-parelheiros`:** só tem a estação Varginha, porque o ponto final não foi definido. `km` = null.
 - **`13-gabriela-mistral`:** `km` = null. O leilão dá 15,6 km de novas vias na L13 somando os dois lados, e os estudos da CPTM (2022) dão 9,5 km para Bonsucesso.
 - **`previsao_atual` = 2034 nas extensões da Trivia** (L11 César de Souza, L12 Suzano, L13 Bonsucesso e Gabriela Mistral): 2034 é o prazo geral dos investimentos de longo prazo no documento federal, não uma data por obra. Para César de Souza houve promessa de 2030 (audiência de 2024).
@@ -150,3 +151,19 @@ Dados em `scripts/trens_data.py`, incluído por `build_metro.py` via `exec`. Tod
   - Pesquisa de satisfação com nota 57 (mínimo 70): ficou só no texto da fonte.
 - **TIC Eixo Sul (SP–Santos):** não incluído. O projeto foi qualificado no PPI em jun/2024 (R$ 15 bi preliminares, 80–130 km, licitação "até 2028"), mas não tem traçado nem estações definidos (Gazeta SP, 28/01/2025).
 - **TIC Eixo Leste (Vale do Paraíba):** não incluído; não achei projeto com fonte.
+
+## Checagem de 13/12/2026 — decisões e pendências
+Ver a seção "Correções aplicadas" em `docs/checagem.md`. Decisões de dado que não estão em outra parte:
+- **km sobreposto (schema v4).** TIC Expresso: 101 km sobre o corredor da L7 (57 km) + o do TIM (44 km) → 0 km de via nova. TIC Oeste: 24 km **estimados** de compartilhamento com a L8 entre Água Branca e Barueri (Correio da Manhã, ago/2026, diz que o TIC "precisará compartilhar infraestrutura com a Linha 8-Diamante" nesse trecho; a distância foi medida pelas coordenadas das estações da L8 e escalada para os 42 km oficiais da linha). Não achei fonte com a quilometragem oficial de via nova do TIC Oeste.
+- **L2 2015–2020** saiu de `paralisacoes` e virou `problemas` (tipo `outro`): era início de obra congelado, não obra parada.
+- **L20:** `previsao_atual` = null. A data de 2033 vale só para a 1ª fase (8 estações) e não é comparável com a promessa de 2035 (linha inteira).
+- **Promessas de 2011 do TIC (Norte e Oeste):** mantidas, mas marcadas na nota como "estimativa condicionada". Pendente (decisão editorial): excluí-las de `vencida` mudaria o placar de trem para 2 trechos.
+
+### Pendências (não resolvidas com dados)
+- **A11 — L4 e L5 entregues em etapas.** Dividir `4-principal` (fase 1 Luz–Butantã 2010–2011; fase 2 2014–2021) e `5-extensao` (2014–2019) exige separar estações intercaladas, km por fase e datas de abertura com fonte. Não feito; o atraso desses trechos continua medido pela última estação.
+- **A3 — trechos que herdam a promessa da linha.** Mantida a contagem por trecho (22); a regra está explicada na metodologia. Sem fatiamento, seriam cerca de 12 histórias distintas (estimativa da checagem).
+- **A4/D59 — L11 César de Souza `previsao_atual` 2034** é prazo genérico da concessão. Não afeta mais o atraso médio (só conta trecho vencido), mas a ficha ainda mostra "previsão 2034".
+- **A14 — viés de seleção:** linhas antigas sem promessa datada continuam fora; explicado na metodologia.
+- **L17 Morumbi/Paraisópolis:** a fonte nova da L17 (Mercado & Eventos, 16/07/2026) diz que a meta é concluir a linha inteira (18 estações) até 2034 e nomeia Panamby, Paraisópolis, Américo Maurano e Vila Paulista. `17-morumbi` continua sem previsão e com "estações intermediárias não definidas" — revisar.
+- **URLs:** o portal de transparência do Metrô (relatório GPM jun/2026 e a alternativa de dez/2025) respondeu HTTP 503 em 13/12/2026; mantido o link de junho. O link da Investe SP (custo de 2008 do Expresso) não tem cópia no web.archive.org; mantido.
+- **E2/E4:** situação de tarifa e horário da L6 e da L17 em dez/2026 não verificável; o texto da L6 agora diz "inicialmente".

@@ -46,3 +46,34 @@ e marque `"escopo": "linha inteira"`.
 - Estações de trem entram no mesmo array global `estacoes`; estações de integração (ex.: Luz, Brás, Barra Funda,
   Tamanduateí, Pinheiros, Santo Amaro, Tatuapé) aparecem UMA vez, com `linhas` listando metrô e trem juntos.
 - Ids de estação novos não podem colidir com ids existentes de outra estação.
+
+## v4 — km sobrepostos e projetos abandonados (correções da checagem de 13/12/2026)
+Campos novos OPCIONAIS em cada trecho:
+
+```json
+"km_sobreposto": 101.0,                 // km do trecho que correm sobre via/corredor JÁ contado em outro trecho
+"km_sobreposto_nota": "explicação (obrigatória se houver km_sobreposto)",
+"km_sobreposto_fonte": { "titulo": "...", "veiculo": "...", "url": "https://..." },
+"abandonado": true                      // projeto abandonado oficialmente (booleano)
+```
+
+Regras:
+- `km` continua sendo a extensão do serviço/trecho (o que a fonte diz). **km de via nova** = `km − km_sobreposto` (mínimo 0).
+  Todo somatório de km no front (placar "Extensão por situação", gráfico prometido × entregue, "Obras que já deveriam
+  estar funcionando") usa o km de via nova. A ficha do trecho mostra os dois valores e a nota.
+- `0 ≤ km_sobreposto ≤ km`; exige `km_sobreposto_nota` e `km_sobreposto_fonte` com URL (o validador checa).
+- Exemplos: `TIC-norte-expresso` tem `km_sobreposto` = 101 (corredor da L7, 57 km, + corredor do TIM, 44 km);
+  `TIC-oeste-principal` tem `km_sobreposto` = 24 (estimativa do compartilhamento com a L8 entre Água Branca e Barueri).
+- Trecho com `"abandonado": true`: não entra em "trechos com prazo vencido", atraso médio, km (placar e balanço) nem
+  "dívidas"; aparece à parte como "projeto abandonado" (lista, ficha, linha do tempo e nota no balanço). Suas datas
+  prometidas continuam no "Cemitério de promessas" (são datas que passaram sem entrega) e seus adiamentos contam.
+  Não pode ter `entrega_real`.
+
+Regras de contagem do placar (front):
+- **Entregue até a primeira data prometida**: só trechos com prazo vencido (`vencida`), pela primeira promessa.
+- **Atraso médio**: só trechos com prazo vencido e com previsão/entrega (`vencida && atraso != null`).
+- **Adiamentos**: mudança para data POSTERIOR à da promessa anterior (ano maior, ou mesmo ano e mês maior quando as duas
+  têm mês); deduplicados por (linha, de, para, feita_em).
+- **Obra parada**: só paralisações de obra já iniciada. Início congelado de obra que não começou vai em `problemas`.
+- **Cemitério de promessas**: uma bolinha por (url, feita_em, previsao); situação do trecho mais atrasado
+  (quebrada > no prazo > cumprida).

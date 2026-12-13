@@ -439,8 +439,8 @@ dialog .fechar{margin-top:10px;min-height:44px;padding:6px 20px;border-radius:9p
           <div class="kmbar" id="kmbar" aria-hidden="true"></div>
           <div class="kmleg" id="kmleg"></div>
         </div>
-        <div><div class="num" id="p-prazo">—</div><div class="rot">das promessas vencidas foram cumpridas no prazo</div></div>
-        <div><div class="num" id="p-atraso">—</div><div class="rot">de atraso médio por trecho</div></div>
+        <div><div class="num" id="p-prazo">—</div><div class="rot">dos trechos com prazo vencido foram entregues até a primeira data prometida</div></div>
+        <div><div class="num" id="p-atraso">—</div><div class="rot">de atraso médio nos trechos com prazo vencido</div></div>
         <div><div class="num" id="p-reprog">—</div><div class="rot">vezes que a data de entrega foi adiada</div></div>
         <div><div class="num" id="p-parado">—</div><div class="rot">anos somados de obra parada</div></div>
         <div><div class="num" id="p-rescind">—</div><div class="rot">contratos rescindidos ou anulados registrados</div></div>
@@ -468,7 +468,7 @@ dialog .fechar{margin-top:10px;min-height:44px;padding:6px 20px;border-radius:9p
         <p class="bl-lead" id="bl-lead-km"></p>
         <div class="bl-leg"><span><i class="lp"></i>km prometidos (pela 1ª data anunciada)</span><span><i class="le"></i>km entregues</span><span><i class="lf"></i>previsão atual</span><span><i class="lg"></i>km devidos à população</span></div>
         <svg id="bl-km" class="bl-graf" role="img" aria-labelledby="bl-titulo-km bl-lead-km"></svg>
-        <p class="bl-nota">Considera só os trechos com promessa de data documentada. Linhas antigas sem promessa registrada ficam fora da conta.</p>
+        <p class="bl-nota">Considera só os trechos com promessa de data documentada. Linhas antigas sem promessa registrada ficam fora da conta. Conta só km de via nova: projetos abandonados e serviços que correm sobre vias já existentes (como o TIC Expresso sobre a Linha 7) não somam km.</p>
       </section>
       <section class="bl-sec">
         <h2>Cemitério de promessas: datas anunciadas que venceram</h2>
@@ -528,15 +528,18 @@ dialog .fechar{margin-top:10px;min-height:44px;padding:6px 20px;border-radius:9p
   <h2 id="metodo-t">Como o atraso é calculado</h2>
   <ul>
     <li><strong>Atraso</strong> = ano da entrega real (ou, se ainda não entregue, da previsão oficial atual) menos o ano prometido na <em>primeira</em> promessa com fonte. Contamos apenas anos, não meses.</li>
-    <li>Trechos sem previsão oficial (por exemplo, obras paralisadas sem nova data) aparecem como <strong>sem data</strong> e ficam fora da média. Para eles mostramos há quantos anos o prazo original venceu.</li>
-    <li><strong>Cumprida no prazo</strong>: o trecho foi entregue no mesmo ano ou antes do ano da primeira promessa. A porcentagem considera só trechos com promessa cujo prazo original já venceu ou que já foram entregues.</li>
-    <li><strong>Adiamentos</strong>: cada nova promessa com data diferente da anterior conta como uma reprogramação; históricos repetidos em vários trechos da mesma linha contam uma vez só.</li>
-    <li><strong>Obra parada</strong>: soma da duração das paralisações registradas com fonte (as que continuam contam até hoje).</li>
+    <li><strong>Atraso médio</strong>: média só dos trechos com prazo vencido (primeiro prazo já passou ou trecho já entregue). Trechos ainda dentro do primeiro prazo não entram. Trechos sem previsão oficial (por exemplo, obras paralisadas sem nova data) aparecem como <strong>sem data</strong> e também ficam fora da média; para eles mostramos há quantos anos o prazo original venceu.</li>
+    <li><strong>Entregue até a primeira data prometida</strong>: o trecho foi entregue no mesmo ano ou antes do ano da primeira promessa. A porcentagem considera só trechos com promessa cujo prazo original já venceu ou que já foram entregues. Um trecho entregue dentro de uma data prometida <em>depois</em> (uma promessa refeita) não conta como entregue no primeiro prazo; no "Cemitério de promessas" essas datas aparecem como cumpridas.</li>
+    <li><strong>Trechos</strong>: quando uma linha é dividida em trechos, cada trecho herda as promessas da linha inteira e conta separadamente no placar.</li>
+    <li><strong>Adiamentos</strong>: conta só quando uma nova promessa marca uma data <em>posterior</em> à anterior (ano maior, ou mesmo ano com mês maior quando as duas datas têm mês). Antecipações e ajustes que só acrescentam o mês ao mesmo ano não contam. A mesma mudança repetida em vários trechos de uma linha conta uma vez só.</li>
+    <li><strong>Cemitério de promessas</strong>: cada data anunciada aparece uma vez; se ela vale para vários trechos, mostramos a situação do trecho mais atrasado.</li>
+    <li><strong>Obra parada</strong>: soma da duração das paralisações registradas com fonte de obras que já tinham começado (as que continuam contam até hoje). Períodos em que a obra ainda não havia começado (por exemplo, o início congelado da expansão da Linha 2 entre 2015 e 2020) não contam e aparecem como problema registrado.</li>
     <li><strong>Contratos rescindidos</strong>: rescisões, caducidades e anulações de contrato registradas com fonte; não é uma contagem oficial completa.</li>
-    <li><strong>Custos</strong>: valores nominais em R$ bilhões, como divulgados na época, sem correção pela inflação.</li>
+    <li><strong>Km</strong>: somamos só km de via nova. Serviços que correm sobre vias já existentes ou já contadas em outro trecho (TIC Expresso sobre a Linha 7 e o TIM; parte do TIC Oeste junto da Linha 8) contam só a parte nova; a sobreposição está indicada na ficha do trecho. Projetos abandonados (como o Expresso Aeroporto dedicado) não entram como km devidos nem nas porcentagens; aparecem à parte, como "projeto abandonado".</li>
+    <li><strong>Custos</strong>: valores nominais na ficha de cada trecho; nas comparações de "Quanto custava, quanto custa", corrigidos pelo IPCA (IBGE, tabela 1737) até o último mês disponível. Só comparamos valores com o mesmo escopo.</li>
+    <li><strong>Seleção</strong>: trechos sem promessa datada com fonte não entram nas porcentagens nem no atraso médio; isso inclui as linhas mais antigas.</li>
     <li><strong>Traçado</strong>: as linhas ligam as estações em ordem e não seguem o trilho exato; a posição das estações planejadas ou em obras é aproximada.</li>
-    <li>Toda promessa tem fonte com link. Promessas sem fonte confiável não entram.</li>
-    <li>O traçado no mapa liga as estações em ordem; não representa o caminho exato dos trilhos.</li>
+    <li>Toda promessa tem fonte com link. Promessas sem fonte confiável não entram. Quando fontes divergem sobre a mesma promessa, registramos a fonte da época e citamos a outra na nota.</li>
   </ul>
   <form method="dialog"><button class="fechar">Fechar</button></form>
 </dialog>
@@ -603,6 +606,14 @@ var EST = {};
 (DADOS.estacoes || []).forEach(function(e){ if (e && e.id) EST[e.id] = e; });
 function semAcento(t){ return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
 
+function mesDe(s){ var m = /^\d{4}-(\d{2})/.exec(String(s||"")); return m ? +m[1] : null; }
+/* b é adiamento de a? ano maior, ou mesmo ano com mês maior quando as duas datas têm mês */
+function adiou(a, b){
+  var ya = ano(a), yb = ano(b); if (ya == null || yb == null) return false;
+  if (yb !== ya) return yb > ya;
+  var ma = mesDe(a), mb = mesDe(b); return ma != null && mb != null && mb > ma;
+}
+function rotStatus(x){ return x.abandonado ? "Projeto abandonado" : ROTULO[x.status]; }
 /* Achata trechos com métricas derivadas */
 var TRECHOS = [];
 DADOS.linhas.forEach(function(l, li){
@@ -615,12 +626,17 @@ DADOS.linhas.forEach(function(l, li){
     var alvo = t.entrega_real || t.previsao_atual || null;
     var anoPrim = primeira ? ano(primeira.previsao) : null;
     var atraso = (anoPrim != null && ano(alvo) != null) ? ano(alvo) - anoPrim : null;
-    var reprog = 0, ult = null;
-    proms.forEach(function(p){ var a = p.previsao ? String(p.previsao) : null; if (a == null) return; if (ult != null && a !== ult) reprog++; ult = a; });
-    var vencida = anoPrim != null && (t.entrega_real || anoPrim < ANO_ATUAL);
+    // adiamento = nova data POSTERIOR à anterior (antecipações e ajustes de precisão não contam)
+    var adiam = [], ult = null;
+    proms.forEach(function(p){ var a = p.previsao ? String(p.previsao) : null; if (a == null || ano(a) == null) return; if (ult != null && adiou(ult, a)) adiam.push({de:ult, para:a, feita_em:p.feita_em}); ult = a; });
+    var reprog = adiam.length;
+    var abandonado = t.abandonado === true;
+    var kmT = +t.km, kmNovo = (t.km != null && isFinite(kmT) && kmT > 0) ? Math.max(0, kmT - (+t.km_sobreposto > 0 ? +t.km_sobreposto : 0)) : 0;
+    var vencida = !abandonado && anoPrim != null && (t.entrega_real || anoPrim < ANO_ATUAL);
     TRECHOS.push({
       t:t, linha:l, ordemLinha:li, status: STATUS.indexOf(t.status) >= 0 ? t.status : "planejada",
-      proms:proms, primeira:primeira, anoPrim:anoPrim, atraso:atraso, reprog:reprog,
+      proms:proms, primeira:primeira, anoPrim:anoPrim, atraso:atraso, reprog:reprog, adiam:adiam,
+      abandonado:abandonado, kmNovo:kmNovo,
       entregue: !!t.entrega_real, vencida: !!vencida,
       cumprida: !!(t.entrega_real && anoPrim != null && ano(t.entrega_real) <= anoPrim),
       key: l.id + "::" + (t.id || t.nome)
@@ -644,7 +660,8 @@ document.getElementById("atualizado").textContent = "Dados atualizados em " + (D
 function placar(){
   var TR = TRECHOS.filter(noModo);
   var km = {operando:0, obras:0, paralisada:0, planejada:0}, total = 0;
-  TR.forEach(function(x){ var k = +x.t.km; if (isFinite(k) && k > 0){ km[x.status] += k; total += k; } });
+  // km de via nova: sem projetos abandonados e sem a parte que corre sobre via já contada (km_sobreposto)
+  TR.forEach(function(x){ if (x.abandonado) return; var k = x.kmNovo; if (k > 0){ km[x.status] += k; total += k; } });
   var cores = {operando:"#1D2733", obras:"#B87A00", paralisada:"#B42318", planejada:"#8E8573"};
   var barra = "", leg = "";
   STATUS.forEach(function(s){
@@ -664,7 +681,7 @@ function placar(){
   var ok = venc.filter(function(x){ return x.cumprida; }).length;
   document.getElementById("p-prazo").textContent = venc.length ? Math.round(100*ok/venc.length) + "%" : "sem dados";
   document.getElementById("p-prazo").title = ok + " de " + venc.length + " trechos";
-  var com = TR.filter(function(x){ return x.atraso != null; });
+  var com = venc.filter(function(x){ return x.atraso != null; });
   var media = com.length ? com.reduce(function(s,x){ return s + Math.max(0,x.atraso); },0)/com.length : null;
   document.getElementById("p-atraso").textContent = media == null ? "sem dados" : num(media,1) + (Math.abs(media-1) < .05 ? " ano" : " anos");
   // promessas da linha inteira se repetem em vários trechos: conta cada histórico uma vez só
@@ -681,12 +698,13 @@ function placar(){
   var temT = DADOS.linhas.some(function(l){ return modoDe(l) === "trem"; });
   var onde = temT ? {todos:"Metrô e trem: ", metro:"Metrô: ", trem:"Trens: "}[estado.modo] : "";
   document.getElementById("manchete").textContent = venc.length
-    ? onde + (ok === 0 ? "Nenhum dos "+venc.length+" trechos com prazo vencido foi entregue na data prometida." : ok+" de "+venc.length+" trechos com prazo vencido foram entregues na data prometida.")
-      + (media != null ? " Atraso médio: "+num(media,1)+" anos." : "")
+    ? onde + (ok === 0 ? "Nenhum dos "+venc.length+" trechos com prazo vencido foi entregue na primeira data prometida." : ok+" de "+venc.length+" trechos com prazo vencido "+(ok === 1 ? "foi entregue" : "foram entregues")+" na primeira data prometida.")
+      + (media != null ? " Atraso médio desses trechos: "+num(media,1)+(Math.abs(media-1) < .05 ? " ano." : " anos.") : "")
     : "";
-  document.getElementById("p-reprog").textContent = num(TR.reduce(function(s,x){
-    var ch = x.proms.map(function(p){ return (p.fonte && p.fonte.url)+"|"+p.feita_em+"|"+p.previsao; }).join("~");
-    if (!ch || vistos[ch]) return s; vistos[ch] = 1; return s + x.reprog; },0));
+  // a mesma mudança de data repetida em vários trechos de uma linha conta uma vez: chave (linha, de, para, feita_em)
+  var nAd = 0;
+  TR.forEach(function(x){ x.adiam.forEach(function(a){ var k = x.linha.id+"|"+a.de+"|"+a.para+"|"+a.feita_em; if (vistos[k]) return; vistos[k] = 1; nAd++; }); });
+  document.getElementById("p-reprog").textContent = num(nAd);
 }
 placar();
 
@@ -855,6 +873,8 @@ function desenharMapa(){
 /* ---------- textos de atraso ---------- */
 function resumoAtraso(x){
   var t = x.t;
+  if (x.abandonado)
+    return {curto:"projeto abandonado", cinza:true, grande:"Projeto abandonado", sub:(x.anoPrim != null ? "O primeiro prazo prometido era "+x.anoPrim+". " : "")+"O projeto foi abandonado e não há previsão de entrega; por isso fica fora das contas de atraso e de km devidos.", atrasado:false};
   if (x.atraso == null){
     if (x.anoPrim != null && !t.entrega_real && x.anoPrim < ANO_ATUAL)
       return {curto:"venceu em "+x.anoPrim, grande:"Sem nova data", sub:"O primeiro prazo prometido ("+x.anoPrim+") venceu há "+anos(ANO_ATUAL-x.anoPrim)+" e não há previsão oficial de entrega.", atrasado:true};
@@ -908,7 +928,7 @@ function desenharLista(){
       h += '<section class="grupo"><button type="button" class="grupo-cab" data-linha="'+esc(g.l.id)+'">'+lnum(g.l)+'<span><b>'+esc(g.l.nome || "Linha "+g.l.id)+'</b><small>'+esc(res)+(pior > 0 ? ' · pior atraso: '+anos(pior) : '')+(g.l.operador ? ' · '+esc(g.l.operador) : '')+'</small></span><span class="zoom">ver no mapa</span></button><ul class="lista">';
       g.itens.forEach(function(x){
         var r = resumoAtraso(x);
-        h += '<li><button type="button" data-k="'+esc(x.key)+'">'+lnum(x.linha)+'<span class="tn">'+esc(x.t.nome || "Trecho sem nome")+'<small>'+(ROTULO[x.status])+(isFinite(+x.t.km) && x.t.km ? " · "+num(+x.t.km,1)+" km" : "")+'</small></span><span class="at'+(r.cinza ? ' cinza' : '')+'" style="color:'+(r.atrasado ? "var(--alerta)" : "var(--cinza)")+'">'+esc(r.curto)+'</span></button></li>';
+        h += '<li><button type="button" data-k="'+esc(x.key)+'">'+lnum(x.linha)+'<span class="tn">'+esc(x.t.nome || "Trecho sem nome")+'<small>'+rotStatus(x)+(isFinite(+x.t.km) && x.t.km ? " · "+num(+x.t.km,1)+" km"+(+x.t.km_sobreposto > 0 ? " ("+num(x.kmNovo,1)+" de via nova)" : "") : "")+'</small></span><span class="at'+(r.cinza ? ' cinza' : '')+'" style="color:'+(r.atrasado ? "var(--alerta)" : "var(--cinza)")+'">'+esc(r.curto)+'</span></button></li>';
       });
       h += '</ul></section>';
     });
@@ -924,7 +944,8 @@ function desenharDetalhe(x){
   var h = '<button type="button" class="voltar" id="voltar">Voltar à lista de trechos</button>';
   h += '<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+lnum(l)+'<span class="sub">'+esc(l.nome || "Linha "+l.id)+(l.operador ? " · "+esc(l.operador) : "")+'</span></div>';
   h += '<h2 id="det-titulo" tabindex="-1">'+esc(t.nome || "Trecho sem nome")+'</h2>';
-  h += '<div class="fatos">'+badge(x.status)+'<span>'+(isFinite(+t.km) && t.km != null && t.km !== "" ? num(+t.km,1)+" km" : "extensão não informada")+'</span>'+((x.t.estacoes||[]).length ? '<span>'+(x.t.estacoes.length)+' estações</span>' : '')+'</div>';
+  h += '<div class="fatos">'+badge(x.status)+(x.abandonado ? '<span><b>Projeto abandonado</b></span>' : '')+'<span>'+(isFinite(+t.km) && t.km != null && t.km !== "" ? num(+t.km,1)+" km"+(+t.km_sobreposto > 0 ? " ("+num(x.kmNovo,1)+" km de via nova)" : "") : "extensão não informada")+'</span>'+((x.t.estacoes||[]).length ? '<span>'+(x.t.estacoes.length)+' estações</span>' : '')+'</div>';
+  if (+t.km_sobreposto > 0) h += '<p class="nota-nominal">'+esc(t.km_sobreposto_nota || "")+' '+(t.km_sobreposto_fonte ? linkFonte(t.km_sobreposto_fonte) : '')+'</p>';
   if (x.pts && x.pts.length < 2 && mapa) h += '<p class="vazio">Traçado indisponível no mapa (estações sem coordenadas).</p>';
   h += '<div class="veredito'+(r.atrasado ? " atrasado" : "")+'"><div class="grande">'+esc(r.grande)+'</div><p>'+esc(r.sub)+'</p></div>';
 
@@ -1029,8 +1050,8 @@ function desenharGantt(){
 
   var ord = vis.slice();
   if (estado.ordem === "atraso") ord.sort(function(a,b){
-    var va = a.atraso != null ? a.atraso : (a.anoPrim != null && !a.entregue && a.anoPrim < ANO_ATUAL ? ANO_ATUAL - a.anoPrim - 0.01 : -999);
-    var vb = b.atraso != null ? b.atraso : (b.anoPrim != null && !b.entregue && b.anoPrim < ANO_ATUAL ? ANO_ATUAL - b.anoPrim - 0.01 : -999);
+    var va = a.abandonado ? -998 : a.atraso != null ? a.atraso : (a.anoPrim != null && !a.entregue && a.anoPrim < ANO_ATUAL ? ANO_ATUAL - a.anoPrim - 0.01 : -999);
+    var vb = b.abandonado ? -998 : b.atraso != null ? b.atraso : (b.anoPrim != null && !b.entregue && b.anoPrim < ANO_ATUAL ? ANO_ATUAL - b.anoPrim - 0.01 : -999);
     return vb - va || a.ordemLinha - b.ordemLinha;
   });
   else if (estado.ordem === "anuncio") ord.sort(function(a,b){
@@ -1053,7 +1074,7 @@ function desenharGantt(){
     var fim = t.entrega_real ? anoFrac(t.entrega_real) : (t.previsao_atual ? anoFrac(t.previsao_atual) : null);
     if (p1 != null){
       if (fim != null && fim > p1) barras += '<span class="g-atraso'+(t.entrega_real ? "" : " previsto")+'" style="left:'+pos(p1)+';width:calc('+pos(fim)+' - '+pos(p1)+')"></span>';
-      else if (fim == null && !t.entrega_real && p1 < ANO_ATUAL + HOJE.getMonth()/12) barras += '<span class="g-atraso aberto" style="left:'+pos(p1)+';width:calc('+pos(ANO_ATUAL + HOJE.getMonth()/12 + 1)+' - '+pos(p1)+')"></span>';
+      else if (fim == null && !t.entrega_real && !x.abandonado && p1 < ANO_ATUAL + HOJE.getMonth()/12) barras += '<span class="g-atraso aberto" style="left:'+pos(p1)+';width:calc('+pos(ANO_ATUAL + HOJE.getMonth()/12 + 1)+' - '+pos(p1)+')"></span>';
     }
     var prevF = null, marcas = "";
     x.proms.forEach(function(p, i){
@@ -1065,7 +1086,7 @@ function desenharGantt(){
     if (fim != null) marcas += '<span class="g-fim'+(t.entrega_real ? " real" : "")+'" style="left:'+pos(fim)+'" title="'+esc(t.entrega_real ? "Entregue em "+fmtData(t.entrega_real) : "Previsão atual: "+fmtData(t.previsao_atual))+'"></span>';
     var desc = (x.linha.nome || "Linha "+x.linha.id)+", "+(t.nome||"")+": "+r.grande+". "+r.sub;
     h += '<button type="button" role="listitem" class="g-linha'+(estado.sel === x.key ? " ativo" : "")+'" data-k="'+esc(x.key)+'" aria-label="'+esc(desc)+'">'+
-         '<span class="g-rot">'+lnum(x.linha)+'<span>'+esc(t.nome || "Trecho sem nome")+'<small>'+ROTULO[x.status]+'</small></span></span>'+
+         '<span class="g-rot">'+lnum(x.linha)+'<span>'+esc(t.nome || "Trecho sem nome")+'<small>'+rotStatus(x)+'</small></span></span>'+
          '<span class="g-trilha" style="height:44px">'+grade+hoje+barras+marcas+'</span>'+
          '<span class="g-val'+(r.atrasado ? " atrasado" : "")+'">'+esc(r.curto)+(x.reprog ? '<small>'+x.reprog+(x.reprog===1?" adiamento":" adiamentos")+'</small>' : '')+'</span></button>';
   });
@@ -1094,11 +1115,12 @@ function porId(id){ for (var i = 0; i < TRECHOS.length; i++) if (TRECHOS[i].t.id
 function graficoKm(TR){
   var svg = document.getElementById("bl-km"); if (!svg) return;
   var W = svg.clientWidth || 800, H = svg.clientHeight || 320, m = {l:44, r:16, t:14, b:28};
-  var base = TR.filter(function(x){ return x.anoPrim != null && +x.t.km > 0; });
+  // só km de via nova; projetos abandonados ficam fora
+  var base = TR.filter(function(x){ return x.anoPrim != null && !x.abandonado && x.kmNovo > 0; });
   if (!base.length){ svg.innerHTML = ""; return; }
   var a0 = Math.min.apply(null, base.map(function(x){ return x.anoPrim; })) - 1;
   var a1 = Math.max(ANO_ATUAL + 3, Math.min(2036, Math.max.apply(null, base.map(function(x){ return ano(x.t.entrega_real || x.t.previsao_atual) || ANO_ATUAL; })) + 1));
-  function soma(f, Y){ return base.reduce(function(s,x){ var v = f(x); return s + (v != null && v <= Y ? +x.t.km : 0); }, 0); }
+  function soma(f, Y, B){ return (B || base).reduce(function(s,x){ var v = f(x); return s + (v != null && v <= Y ? x.kmNovo : 0); }, 0); }
   var prom = function(x){ return x.anoPrim; }, ent = function(x){ return x.t.entrega_real ? fracA(x.t.entrega_real) : null; };
   var fut = function(x){ return x.t.entrega_real ? fracA(x.t.entrega_real) : (x.t.previsao_atual ? fracA(x.t.previsao_atual) : null); };
   var maxK = soma(prom, a1); maxK = Math.max(maxK, soma(fut, a1)) || 1;
@@ -1128,21 +1150,26 @@ function graficoKm(TR){
   h += '<text x="'+(X(AGORA)-6)+'" y="'+(Y(hojeE)+24)+'" text-anchor="end" font-weight="750" font-size="14" fill="#24694B" stroke="#FCFBF7" stroke-width="5" paint-order="stroke" style="fill:#24694B">'+num(hojeE,1)+' km entregues</text>';
   svg.setAttribute("viewBox", "0 0 "+W+" "+H); svg.innerHTML = h;
   var dev = hojeP - hojeE;
+  function devModo(m){ var B = base.filter(function(x){ return modoDe(x.linha) === m; }); return soma(prom, AGORA, B) - soma(ent, AGORA, B); }
+  var dM = devModo("metro"), dT = devModo("trem");
+  var partes = (estado.modo === "todos" && dM > .05 && dT > .05) ? ' — <b>'+esc(num(dM,1))+' km</b> no metrô e <b>'+esc(num(dT,1))+' km</b> nos trens —' : '';
   document.getElementById("bl-lead-km").innerHTML = dev > .05
-    ? 'Se as primeiras promessas tivessem sido cumpridas, hoje haveria <b>'+esc(num(hojeP,1))+' km</b> desses trechos funcionando. Existem <b>'+esc(num(hojeE,1))+' km</b>. Faltam <b>'+esc(num(dev,1))+' km</b> que já deveriam estar servindo a população.'
+    ? 'Se as primeiras promessas tivessem sido cumpridas, hoje haveria <b>'+esc(num(hojeP,1))+' km</b> desses trechos funcionando. Existem <b>'+esc(num(hojeE,1))+' km</b>. Faltam <b>'+esc(num(dev,1))+' km</b>'+partes+' que já deveriam estar servindo a população.'
     : 'Os trechos com promessa documentada estão em dia com a primeira data anunciada.';
 }
 
 function promessasQuebradas(TR){
-  var vistos = {}, porLinha = {}, ordem = [], tot = {q:0, c:0, p:0};
+  // uma promessa repetida em vários trechos aparece uma vez, com a situação do trecho mais atrasado (quebrada > no prazo > cumprida)
+  var vistos = {}, porLinha = {}, ordem = [], tot = {q:0, c:0, p:0}, PESO = {q:3, p:2, c:1};
   TR.forEach(function(x){
     var fim = x.t.entrega_real ? fracA(x.t.entrega_real) : null;
     x.proms.forEach(function(p){
-      var k = (p.fonte && p.fonte.url)+"|"+p.feita_em+"|"+p.previsao; if (vistos[k]) return; vistos[k] = 1;
       var pv = fracA(p.previsao); if (pv == null) return;
       var st = fim != null ? (fim <= pv + 1e-6 ? "c" : "q") : (pv < AGORA ? "q" : "p");
+      var k = (p.fonte && p.fonte.url)+"|"+p.feita_em+"|"+p.previsao, it = vistos[k];
+      if (it){ if (PESO[st] > PESO[it.st]){ tot[it.st]--; it.st = st; it.x = x; tot[st]++; } return; }
       if (!porLinha[x.linha.id]){ porLinha[x.linha.id] = {linha:x.linha, itens:[]}; ordem.push(x.linha.id); }
-      porLinha[x.linha.id].itens.push({p:p, st:st, x:x}); tot[st]++;
+      it = vistos[k] = {p:p, st:st, x:x}; porLinha[x.linha.id].itens.push(it); tot[st]++;
     });
   });
   var el = document.getElementById("bl-prom"), h = "";
@@ -1151,7 +1178,8 @@ function promessasQuebradas(TR){
     h += '<div class="bl-pl"><div class="nm">'+lnum(g.linha)+'<span>'+esc(String(g.linha.nome||"").replace(/^Linha\s+\S+?-/,""))+'</span></div><div class="dots">' +
       g.itens.map(function(it, i){
         var txt = (it.p.quem ? it.p.quem+" prometeu " : "Promessa de ") + "entrega para "+fmtData(it.p.previsao)+(it.p.feita_em ? " (anúncio de "+fmtData(it.p.feita_em)+")" : "")+" — "+it.x.t.nome+". "+
-          (it.st === "q" ? (it.x.t.entrega_real ? "Entregue só em "+fmtData(it.x.t.entrega_real)+"." : "A data passou e o trecho não foi entregue.") : it.st === "c" ? "Cumprida." : "Ainda dentro do prazo.");
+          (it.st === "q" ? (it.x.t.entrega_real ? "Entregue só em "+fmtData(it.x.t.entrega_real)+"." : "A data passou e o trecho não foi entregue."+(it.x.abandonado ? " O projeto foi abandonado." : "")) : it.st === "c" ? "Cumprida." :
+            "Ainda dentro do prazo."+(it.x.t.previsao_atual && fracA(it.x.t.previsao_atual) > fracA(it.p.previsao) + 1e-6 ? " Mas a previsão oficial atual ("+fmtData(it.x.t.previsao_atual)+") já é posterior." : ""));
         return '<button type="button" class="'+it.st+'" data-k="'+esc(it.x.key)+'" title="'+esc(txt)+'" aria-label="'+esc(txt)+'"></button>';
       }).join("") + '</div></div>';
   });
@@ -1168,17 +1196,23 @@ function promessasQuebradas(TR){
 }
 
 function dividas(TR){
-  var dev = TR.filter(function(x){ return !x.t.entrega_real && x.anoPrim != null && x.anoPrim < AGORA; })
+  var atrasados = TR.filter(function(x){ return !x.t.entrega_real && x.anoPrim != null && x.anoPrim < AGORA; });
+  var aband = atrasados.filter(function(x){ return x.abandonado; });
+  var dev = atrasados.filter(function(x){ return !x.abandonado; })
     .map(function(x){ return {x:x, anos: AGORA - x.anoPrim}; }).sort(function(a,b){ return b.anos - a.anos; });
-  var mx = dev.length ? dev[0].anos : 1, km = dev.reduce(function(s,d){ return s + (+d.x.t.km || 0); }, 0);
+  var mx = dev.length ? dev[0].anos : 1;
+  function kmDe(L, m){ return L.reduce(function(s,d){ return s + (!m || modoDe(d.x.linha) === m ? d.x.kmNovo : 0); }, 0); }
+  var km = kmDe(dev), kM = kmDe(dev, "metro"), kT = kmDe(dev, "trem");
   document.getElementById("bl-lead-div").innerHTML = dev.length
-    ? '<b>'+dev.length+'</b> trechos, somando <b>'+esc(num(km,1))+' km</b>, já deveriam estar funcionando e ainda não estão. A barra mostra há quantos anos venceu o primeiro prazo prometido.'
+    ? '<b>'+dev.length+'</b> trechos, somando <b>'+esc(num(km,1))+' km</b> de via nova'+(estado.modo === "todos" && kM > .05 && kT > .05 ? ' ('+esc(num(kM,1))+' km no metrô e '+esc(num(kT,1))+' km nos trens)' : '')+', já deveriam estar funcionando e ainda não estão. A barra mostra há quantos anos venceu o primeiro prazo prometido.'
     : 'Nenhum trecho com prazo vencido e sem entrega nesta seleção.';
   document.getElementById("bl-div").innerHTML = dev.map(function(d){
     var x = d.x;
     return '<button type="button" class="bl-dr" data-k="'+esc(x.key)+'"><span class="t">'+lnum(x.linha)+'<span>'+esc(x.t.nome)+
-      '<small>prometido para '+esc(String(x.anoPrim))+' · '+(x.t.previsao_atual ? 'agora: '+esc(fmtData(x.t.previsao_atual)) : 'sem nova data')+' · '+ROTULO[x.status].toLowerCase()+'</small></span></span>'+
+      '<small>prometido para '+esc(String(x.anoPrim))+' · '+(x.t.previsao_atual ? 'agora: '+esc(fmtData(x.t.previsao_atual)) : 'sem nova data')+' · '+ROTULO[x.status].toLowerCase()+(+x.t.km_sobreposto > 0 ? ' · '+esc(num(x.kmNovo,1))+' de '+esc(num(+x.t.km,1))+' km são via nova' : '')+'</small></span></span>'+
       '<span class="barra" style="width:'+Math.max(2,100*d.anos/mx).toFixed(1)+'%"></span><span class="a">'+esc(num(d.anos,0))+' anos</span></button>';
+  }).join("") + aband.map(function(x){
+    return '<p class="bl-nota">Fora da conta, por ser projeto abandonado: '+esc(x.linha.nome ? x.linha.nome+", " : "")+esc(x.t.nome)+' — '+esc(num(+x.t.km||0,1))+' km; primeiro prazo prometido: '+esc(String(x.anoPrim))+'.</p>';
   }).join("");
 }
 

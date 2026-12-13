@@ -43,8 +43,8 @@ f_l17_garcia = F("Vice de Doria promete monotrilho da Linha 17 até 2020", DT,
     "https://diariodotransporte.com.br/2019/01/15/vice-de-doria-promete-monotrilho-da-linha-17-ate-2020/amp/")
 f_l17_gazeta24 = F("Conclusão da Linha 17-Ouro do Monotrilho em SP é adiada", "Gazeta de S.Paulo",
     "https://www.gazetasp.com.br/estado/conclusao-da-linha-17-ouro-do-monotrilho-e-adiada-saiba-prazo/")
-f_l17_ext = F("A verdade sobre a Linha 17-Ouro: quando o monotrilho finalmente chegará ao Jabaquara e ao Morumbi", "Mercado & Eventos",
-    "https://www.mercadoeeventos.com.br/uncategorized/a-verdade-sobre-a-linha-17-ouro-quando-o-monotrilho-finalmente-chegara-ao-jabaquara-e-ao-morumbi/")
+f_l17_ext = F("Metrô de São Paulo recebe quatro propostas para ampliar Linha 17-Ouro até 2034", "Mercado & Eventos",
+    "https://www.mercadoeeventos.com.br/transportes-terrestres/metro-de-sao-paulo-recebe-quatro-propostas-para-ampliar-linha-17-ouro-ate-2034/")
 f_l17_paraisopolis = F("Linha 17-Ouro é entregue pelo Governo de SP e terá expansão em Paraisópolis", "ABC do ABC",
     "https://abcdoabc.com.br/linha-17-ouro-entregue-expansao-paraisopolis/")
 
@@ -371,7 +371,7 @@ linhas.append({"modo":"metro","id":"1","nome":"Linha 1-Azul","cor":"#0455A1","op
 # L2
 p_l2_penha = [
   P("2012-10-15","2025",f"{GOV} (gestão Geraldo Alckmin)",f_l2_2012,"Previa fase 1 (Vila Prudente–Vila Formosa) em 2020 e fase 2 (Vila Formosa–Dutra, passando pela Penha) em 2025."),
-  P("2019-04-01","2025",f"{GOV} (gestão João Doria – STM)",f_l2_stm2019,"Apresentação da STM: extensão 'a partir de 2025'."),
+  P("2019-04-01","2025","Apresentação atribuída à STM (a secretaria disse desconhecer o relatório)",f_l2_stm2019,"Apresentação atribuída à STM: extensão 'a partir de 2025'."),
   P("2020-01-17","2026",f"{GOV} (gestão João Doria; secretário Alexandre Baldy)",f_l2_2020,"Prazo de seis anos a partir da ordem de serviço."),
   P("2021-08-19","2026",f"{GOV} (gestão João Doria; secretário Alexandre Baldy)",f_l2_2021),
   P("2024-08-06","2027",f"{GOV} (gestão Tarcísio de Freitas)",f_l2_2024,"Vila Formosa em 2026 e Penha em 2027."),
@@ -412,14 +412,14 @@ linhas.append({"modo":"metro","id":"3","nome":"Linha 3-Vermelha","cor":"#EE372F"
 # L4
 p_l4 = [
   P("2001","2009",f"{GOV} (gestão Geraldo Alckmin)",f_l4_wikipt,"Previsão de 2001: fase 1 em 2006 e fase 2 (até Vila Sônia) em 2009."),
-  P("2010","2014",f"{GOV} (gestão Geraldo Alckmin)",f_l4_cb,"Entrega da linha completa prometida para 2014."),
+  P("2011","2014",f"{GOV} (gestão Geraldo Alckmin)",f_l4_cb,"Data aproximada: a fonte diz só que a linha foi 'prometida pela gestão Geraldo Alckmin para 2014', sem informar quando; Alckmin voltou ao governo em jan/2011."),
   P("2015-07-30","2018",f"{GOV} (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",f_l4_gp2015,"Após rescindir o contrato com o consórcio Isolux Corsán, o secretário manteve 2018 para concluir a fase 2 (Higienópolis-Mackenzie no começo de 2017, Vila Sônia no início de 2018)."),
   P("2017-06-13","2019",f"{GOV} (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",f_stm2017,"Vila Sônia para o fim de 2019; demais estações ao longo de 2018."),
   P("2021-04-19","2021-12",f"{GOV} (gestão João Doria; secretário Alexandre Baldy)",f_l4_gazeta21,"Vila Sônia para dezembro de 2021, após promessa anterior de fim de 2020."),
 ]
 p_l4_tab = [
-  P("2010","2014",f"{GOV} (gestão Geraldo Alckmin)",f_l4_gazeta21,"Primeiras notícias da extensão, com chegada a Taboão prevista para 2014."),
-  P("2012","2016",f"{GOV} (gestão Geraldo Alckmin)",f_l4_wikipt),
+  P("2010","2014",GOV,f_l4_gazeta21,"Primeiras notícias da extensão, com chegada a Taboão prevista para 2014; data aproximada (a fonte só diz 'em 2010')."),
+  P("2012-05","2016",f"{GOV} (gestão Geraldo Alckmin)",f_l4_wikipt,"Anúncio do governador em maio de 2012."),
   P("2026-04-17","2031","Motiva Trilhos (concessionária)",f_l4_cnn,"CEO da Motiva: entregas parciais a partir de 2028 e conclusão até 2031."),
 ]
 linhas.append({"modo":"metro","id":"4","nome":"Linha 4-Amarela","cor":"#FFD400","operador":"ViaQuatro (Motiva)","trechos":[
@@ -439,7 +439,7 @@ linhas.append({"modo":"metro","id":"4","nome":"Linha 4-Amarela","cor":"#FFD400",
 p_l5_ext = [
   P("2009","2014",GOV,f_stm2017,"Data aproximada da promessa (início da expansão, 2009). A matéria de 2017 diz que 'a previsão inicial para o trecho completo era 2014'; a Wikipédia cita 2013."),
   P("2017-06-13","2017-12",f"{GOV} (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",f_stm2017,"Eucaliptos a Chácara Klabin em dez/2017; Campo Belo em 2018."),
-  P("2017-11","2018-04",f"{GOV} (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",f_l5_2018,"Eucaliptos em jan/2018 e integrações em abr/2018; Campo Belo até dez/2018."),
+  P("2018-01","2018-04",f"{GOV} (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",f_l5_2018,"Cronograma definido em jan/2018: Santa Cruz e Chácara Klabin em abr/2018."),
   P("2018-07","2018-08",f"{GOV} (gestão Márcio França)",f_l5_2018),
 ]
 p_l5_ja = [
@@ -460,7 +460,7 @@ linhas.append({"modo":"metro","id":"5","nome":"Linha 5-Lilás","cor":"#9B3894","
   T("5-jardim-angela","Capão Redondo – Jardim Ângela (extensão)","planejada",4.9,
     ["capao-redondo","comendador-santana","jardim-angela"],
     p_l5_ja, None, "2028",
-    "Projeto aprovado pela Prefeitura em 2025, mas o aditivo com a concessionária ainda não havia sido formalizado em abr/2026. Não há obras em andamento.",
+    "Termo aditivo para estudos e projetos assinado em jun/2024; o aditivo das obras ainda não tinha sido assinado até abr/2026 (pendente de financiamento). Projeto aprovado pela Prefeitura em 2025. Não há obras.",
     [f_l5_metropoles, f_l4_cnn, f_l5_tarc23], "2019"),
 ]})
 
@@ -483,7 +483,7 @@ linhas.append({"modo":"metro","id":"15","nome":"Linha 15-Prata","cor":"#9E9E9E",
   T("15-sao-mateus-jd-colonial","São Mateus – Jardim Colonial","operando",2.3,
     ["sao-mateus","jardim-colonial"],
     [P("2009-06-03","2012","Metrô (diretoria de engenharia e construção)",f_l15_camara,"Trecho São Mateus–Cidade Tiradentes prometido para 2012."),
-     P("2019-12-16","2021",f"{GOV} (gestão João Doria)",f_l15_doria19)],
+     P("2019-12-16","2021","Metrô / Governo do Estado (quadro de previsões, gestão Doria)",f_l15_doria19,"Quadro de previsões publicado na matéria: 'Jardim Colonial – Exercício de 2021'.")],
     "2021-12-29", None,
     "Jardim Colonial, atual terminal leste, foi inaugurada em 29/12/2021.",
     [f_l15_jc], "2009"),
@@ -510,24 +510,24 @@ linhas.append({"modo":"metro","id":"15","nome":"Linha 15-Prata","cor":"#9E9E9E",
 
 # L6
 p_l6 = [
-  P("2008-03","2012","Governo do Estado (José Serra) e Prefeitura de SP (Gilberto Kassab)",f_l6_wiki,"Fonte: Wikipédia (último recurso)."),
-  P("2013","2018",f"{GOV} (gestão Geraldo Alckmin)",f_l6_metropoles,"Contrato da PPP assinado em 2013 previa concluir as 15 estações em 2018."),
-  P("2013-11-29","2020",f"{GOV} (gestão Geraldo Alckmin)",f_l6_estadao2013,"Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. Diverge da previsão de 2018 citada pela Metrópoles."),
-  P("2017-06-13","2020",f"{GOV} (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",f_stm2017,"Inauguração inicial prevista para 2020, já considerada incerta após a paralisação de 2016."),
+  P("2008-03-25","2012","Governo do Estado (José Serra) e Prefeitura de SP (Gilberto Kassab)",f_l6_wiki,"Fonte: Wikipédia (último recurso)."),
+  P("2013-11-29","2020",f"{GOV} (gestão Geraldo Alckmin)",f_l6_estadao2013,"Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. A Metrópoles (2026) diz que o contrato de 2013 previa 2018; registramos só a fonte contemporânea, para não contar a divergência entre fontes como adiamento."),
   P("2020-10-05","2025-10",f"{GOV} (gestão João Doria)",f_l6_doria,"Retomada com a Acciona após paralisação desde set/2016."),
   P("2022-02-01","2027",f"{GOV} (gestão João Doria)",f_l6_wiki,"Operação parcial em 2026 e total em 2027. Fonte: Wikipédia (último recurso)."),
 ]
 linhas.append({"modo":"metro","id":"6","nome":"Linha 6-Laranja","cor":"#F68B1F","operador":"Linha Uni (Acciona)","trechos":[
   T("6-jp-perdizes","João Paulo I – Perdizes","operando",6.5,
     ["joao-paulo-i","freguesia-do-o","santa-marina","agua-branca","sesc-pompeia","perdizes"],
-    p_l6 + [P("2024-06-10","2026",f"{GOV} (gestão Tarcísio de Freitas)",f_promessas2024,"Primeiro trecho em 2026.")],
+    p_l6 + [P("2024-06-10","2026",f"{GOV} (gestão Tarcísio de Freitas)",f_promessas2024,"Primeiro trecho (Vila Brasilândia–Sesc-Pompeia) em 2026.")],
     "2026-07-02", None,
-    "Seis estações abertas em 2/7/2026 em operação assistida, sem tarifa e com horário reduzido. As obras haviam ficado paralisadas de 2016 a 2020.",
+    "Seis estações inauguradas em 2/7/2026 (passageiros a partir de 3/7), inicialmente em operação assistida, sem tarifa e com horário reduzido. As obras haviam ficado paralisadas de 2016 a 2020.",
     [f_l6_inaug, f_l6_pref, f_l6_metropoles], "2008"),
   T("6-brasilandia","Brasilândia – João Paulo I","obras",3.0,
     ["brasilandia","maristela","itaberaba","joao-paulo-i"],
-    p_l6 + [P("2026-07-02","2026-10",f"{GOV} (gestão Tarcísio de Freitas)",f_l6_adiadas,"Brasilândia e Itaberaba previstas para out/2026 (segundo a matéria de nov/2026 sobre o adiamento)."),
-            P("2026-11-02","2026-12",f"{GOV} (gestão Tarcísio de Freitas)",f_l6_adiadas,"Entrega adiada para o fim de 2026.")],
+    p_l6 + [P("2024-06-10","2026",f"{GOV} (gestão Tarcísio de Freitas)",f_promessas2024,"Primeiro trecho (Vila Brasilândia–Sesc-Pompeia) em 2026."),
+            P("2026-03-13","2026-10",f"{GOV} (gestão Tarcísio de Freitas)",f_tarc_mar26,"'Operação comercial… em outubro desse ano, Brasilândia-Perdizes'."),
+            P("2026-07-02","2026-12","Tarcísio de Freitas (governador)",f_l6_inaug,"Brasilândia e Itaberaba 'até o final do ano'."),
+            P("2026-11-02","2026-12",GOV,f_l6_adiadas,"Matéria sobre o adiamento: entrega no fim de 2026.")],
     None, "2027-01",
     "Brasilândia e Itaberaba-Hospital Vila Penteado não foram abertas em 2026: em dez/2026 a previsão passou a ser janeiro de 2027 (96,3% e 87,7% concluídas, segundo a concessionária). Maristela está prevista para 2027.",
     [f_l6_janeiro, f_l6_adiadas, f_l6_inaug], "2008"),
@@ -577,11 +577,11 @@ linhas.append({"modo":"metro","id":"17","nome":"Linha 17-Ouro","cor":"#F4C430","
 
 # L16
 linhas.append({"modo":"metro","id":"16","nome":"Linha 16-Violeta","cor":"#A35DB5","operador":"PPP (a licitar)","trechos":[
-  T("16-fase1","Oscar Freire – Anália Franco (fase 1)","planejada",19.0,
+  T("16-fase1","Teodoro Sampaio – Abel Ferreira (fase 1)","planejada",19.0,
     ["teodoro-sampaio","oscar-freire","nove-de-julho","jardim-paulista","parque-ibirapuera","dante-pazzanese","ana-rosa","parque-aclimacao","parque-independencia","sao-carlos","paes-de-barros","vila-bertioga","alvaro-ramos","regente-feijo","analia-franco","abel-ferreira"],
-    [P("2025-10-09","2035",GOV,f_l16_infomoney,"Primeira fase; leilão previsto para o 1º semestre de 2026.")],
+    [P("2025-10-09","2035",GOV,f_l16_infomoney,"Primeira fase; edital previsto para o 1º semestre de 2026.")],
     None, "2035",
-    "Em licenciamento: em set/2026 a Cetesb exigiu EIA/Rima. Leilão da PPP previsto para 2026 não havia ocorrido segundo as fontes consultadas. Extensão até Cidade Tiradentes em estudo, sem data.",
+    "Em licenciamento: em set/2026 a Cetesb exigiu EIA/Rima. Edital da PPP previsto para 2026 não havia sido publicado, segundo as fontes consultadas. Extensão até Cidade Tiradentes em estudo, sem data.",
     [f_l16_cetesb, f_l16_infomoney], "2025"),
 ]})
 
@@ -601,9 +601,9 @@ linhas.append({"modo":"metro","id":"20","nome":"Linha 20-Rosa","cor":"#F49AC1","
   T("20-principal","Santa Marina – Santo André","planejada",33.0,
     ["santa-marina","lapa","vila-romana","cerro-cora","girassol","cardeal-arcoverde","fradique-coutinho","tabapua","jk","vila-nova-conceicao","moema","rubem-berta","indianopolis","saude","abraao-de-morais","cursino","jardim-climax","liviero","taboao-pauliceia","rudge-ramos","afonsina","principe-de-gales","portugal","celso-daniel-santo-andre"],
     [P("2024-01-22","2035","Metrô (departamento de planejamento de engenharia)",f_l20_dgabc,"'Se tudo ocorrer bem, a linha estará funcionando em 2035.'"),
-     P("2026-11-05","2033","Metrô (diretoria) em reunião no Consórcio Grande ABC",f_l20_nov26,"Primeira fase de oito estações (Santo André–Moema) até 2033; obras a partir de 2028.")],
-    None, "2033",
-    "Em projeto básico, prorrogado até jun/2027. O Metrô prevê início das obras em 2028 por Santo André e primeira fase até 2033.",
+     P("2026-11-05","2033","Metrô (diretoria) em reunião no Consórcio Grande ABC",f_l20_nov26,"Só a 1ª fase, de oito estações (Santo André–Moema), até 2033; obras a partir de 2028. Escopo diferente da promessa de 2035 (linha inteira), por isso não é usada como previsão da linha inteira.")],
+    None, None,
+    "Em projeto básico, prorrogado até jun/2027. O Metrô prevê início das obras em 2028 por Santo André e a 1ª fase (oito estações) até 2033; não há data atualizada para a linha inteira.",
     [f_l20_nov26, f_l20_wiki], "2019"),
 ]})
 
@@ -625,8 +625,8 @@ f6_caduc = F("Declarada oficialmente a caducidade da PPP da linha 6 Laranja do M
     "https://diariodotransporte.com.br/2018/12/13/declarada-oficialmente-a-caducidade-da-ppp-da-linha-6-laranja-do-metro/")
 f6_acciona = F("Acciona finalmente assina contrato para assumir linha 6-Laranja do Metrô de São Paulo", DT,
     "https://diariodotransporte.com.br/2020/07/05/acciona-finalmente-assina-contrato-para-assumir-linha-6-laranja-do-metro-de-sao-paulo/")
-f6_19bi = F("Linha 6-Laranja inicia operação assistida nesta semana com viagens gratuitas; investimento total é de R$ 19 bilhões", DT,
-    "https://diariodotransporte.com.br/2026/06/30/linha-6-laranja-inicia-operacao-assistida-nesta-semana-com-viagens-gratuitas-investimento-total-e-de-r-19-bilhoes/")
+f6_19bi = F("Tarcísio entrega Linha 6-Laranja de metrô nesta quinta-feira (02), marcando início da operação assistida em seis estações (investimento total de R$ 19 bilhões)", DT,
+    "https://diariodotransporte.com.br/2026/06/30/tarcisio-entrega-linha-6-laranja-de-metro-nesta-quinta-feira-02-marcando-inicio-da-operacao-assistida-em-seis-estacoes/")
 f6_aporte = F("Governo injeta R$ 3,7 bilhões extras para acelerar entrega da Linha 6-Laranja", "Gazeta de S.Paulo",
     "https://www.gazetasp.com.br/politica/governo-injeta-r-37-bilhoes-extras-para-acelerar-linha-6-laranja/")
 f6_cratera = F("Obra do metrô desmorona em São Paulo e interdita Marginal Tietê", "CNN Brasil",
@@ -699,7 +699,7 @@ f2_lote3 = F("Linha 2-Verde do Metrô de SP: aditivo eleva contrato em R$ 62,7 m
 f2_lote2 = F("Metrô de São Paulo acrescenta R$ 55,97 milhões a contrato da Linha 2-Verde e prorroga execução até 2032", DT,
     "https://diariodotransporte.com.br/2026/10/07/metro-de-sao-paulo-acrescenta-r-5597-milhoes-a-contrato-da-linha-2-verde-e-prorroga-execucao-ate-2032/")
 
-f19_jp = F("Metrô de São Paulo inicia obras da linha Celeste até Guarulhos", "Jovem Pan", "https://jovempan.com.br/?p=32780")
+f19_jp = F("Metrô de São Paulo inicia obras da linha Celeste até Guarulhos", "Jovem Pan", "https://jovempan.com.br/brasil/metro-de-sao-paulo-inicia-obras-da-linha-celeste-ate-guarulhos/")
 f19_dutra = F("Cetesb autoriza obras da Estação Dutra da Linha 19-Celeste com investimento de R$ 671 mi", "Gazeta de S.Paulo",
     "https://www.gazetasp.com.br/mobilidade/cetesb-autoriza-obras-da-estacao-dutra-da-linha-19-celeste-com/")
 
@@ -708,7 +708,7 @@ V2 = {
  "6-jp-perdizes": {
   "custos": [
    C("2013-11","orcamento_inicial",9.6,"linha inteira (PPP; R$ 8,9 bi divididos entre governo e consórcio)",f_l6_estadao2013),
-   C("2025-12","aditivo",3.69,"aporte extra do Estado à concessionária Linha Uni, reconhecido pela Artesp (valores de mar/2025)",f6_aporte,"O item tinha orçamento original de R$ 230 milhões. O Estado repassou R$ 5,6 bi à concessionária entre 2020 e set/2025."),
+   C("2025-12","aditivo",3.69,"aporte extra do Estado à concessionária Linha Uni, reconhecido pela Artesp (valores de mar/2025)",f6_aporte,"Valor cerca de 15 vezes maior que os R$ 230 milhões previstos originalmente para esse reforço. O Estado repassou R$ 5,6 bi à concessionária entre 2020 e set/2024."),
    C("2026-06","estimativa_atualizada",19.0,"linha inteira (15,3 km, 15 estações), investimento total informado",f6_19bi),
   ],
   "paralisacoes": [
@@ -740,11 +740,11 @@ V2 = {
   ],
   "problemas": [
    PB("2016","contrato_rescindido","Metrô rescindiu contratos de dois lotes de estações por descumprimento de cronograma.",f17_retomada23),
-   PB("2019-03","contrato_rescindido","Gestão Doria rescindiu o contrato do Consórcio Monotrilho Integração (Andrade Gutierrez, CR Almeida, Scomi, MPE) por lentidão; a fabricante dos trens, Scomi, faliu.",f17_resc19),
+   PB("2019-03","contrato_rescindido","Gestão Doria rescindiu o contrato do Consórcio Monotrilho Integração (Andrade Gutierrez, CR Almeida, Scomi, MPE) por lentidão; a fábrica de trens da Scomi faliu.",f17_resc19),
    PB("2020-05","outro","Por decisão judicial, o Metrô retirou multa de R$ 88 milhões e a suspensão de licitar aplicadas ao Consórcio Monotrilho Integração.",f17_multa88),
    PB("2020-08","contrato_rescindido","Contrato com a Constran para concluir as obras foi anulado após o TJ-SP invalidar a habilitação da empresa; a licitação voltou ao início.",f17_constran),
    PB("2022-08","contrato_rescindido","Metrô rescindiu o contrato do sistema de alimentação elétrica com o consórcio TSEA–Ferreira Guedes–Adtranz, que não retomou os trabalhos; antes, a Isolux Corsán também não cumprira esse escopo.",f17_tsea),
-   PB("2023-01","outro","Até jan/2023, 62,6% dos contratos da linha estavam rescindidos ou anulados, segundo nota do Metrô à imprensa.",f17_gazeta23),
+   PB("2023-01","outro","Até jan/2023, 62,6% dos contratos da linha estavam rescindidos ou anulados, segundo levantamento do SP2/TV Globo citado pela Gazeta de S.Paulo.",f17_gazeta23),
    PB("2023-05","contrato_rescindido","Metrô rescindiu o contrato do Consórcio Monotrilho Ouro, com 80% das obras civis prontas, e aplicou multa de R$ 118 milhões.",f17_cnn23),
    PB("2023-08","troca_empreiteira","Agis Construção, licitante remanescente de 2019, foi contratada para as obras civis restantes de sete estações, via e pátio (extrato de R$ 595,9 mi; R$ 847 mi corrigidos).",f17_agis),
   ],
@@ -755,7 +755,7 @@ V2 = {
    C("2010-09","contrato",2.46,"contrato do Consórcio Expresso Monotrilho Leste (projetos, material rodante, sistemas e infraestrutura do monotrilho), proposta vencedora",f15_adit32),
   ],
   "paralisacoes": [
-   PAR("2020-02","2020-06","Monotrilho inteiro parado 94 dias após estouro de pneu do trem M20 (quebra de peça interna, o 'runflat'); só ônibus PAESE, ao custo de R$ 28,7 milhões.",f15_pneu,
+   PAR("2020-02","2020-06","Monotrilho inteiro parado 94 dias após estouro de pneu do trem M20 (quebra de peça interna, o 'runflat'); só ônibus PAESE, ao custo de R$ 28,7 milhões (R$ 28.675.099,89; a manchete da fonte arredonda para R$ 28,6 milhões).",f15_pneu,
        "Vila Prudente–Oratório voltou em 1/6/2020 e o restante em 18/6/2020."),
   ],
   "problemas": [
@@ -783,7 +783,7 @@ V2 = {
   ],
   "problemas": [
    PB("2007-01","acidente","Desabamento no canteiro da Estação Pinheiros abriu cratera e matou sete pessoas; em 2024 a Justiça condenou seis pessoas e sete empresas por improbidade (cabe recurso).",f4_tjsp24),
-   PB("2015-07","contrato_rescindido","Gestão Alckmin rescindiu o contrato do consórcio Isolux Corsán–Corviam por atrasos e abandono; R$ 201 milhões já haviam sido pagos.",f_l4_gp2015),
+   PB("2015-07","contrato_rescindido","Gestão Alckmin rescindiu o contrato do consórcio Isolux Corsán–Corviam alegando descumprimento de prazos e abandono das obras, segundo o Metrô (a Corsán disse ter pedido a rescisão); R$ 201 milhões já haviam sido pagos.",f_l4_gp2015),
    PB("2016-06","troca_empreiteira","Consórcio TC-Linha 4 Amarela (Comsa e Tiisa) venceu a licitação para concluir as quatro estações por R$ 858,7 milhões.",f4_rj16),
   ],
  },
@@ -801,11 +801,11 @@ V2 = {
    C("2015-11","estimativa_atualizada",9.0,"investimento total da extensão (obras civis + sinalização + trens)",f5_1bi),
   ],
   "problemas": [
-   PB("2010-11","investigacao","Reportagem da Folha apontou que o resultado da licitação da extensão era conhecido antes da abertura das propostas; contratos foram assinados em 20/10/2010.",f5_exame10),
+   PB("2010-11","investigacao","Reportagem da Folha levantou suspeita de fraude porque o resultado da licitação da extensão foi conhecido com antecedência; contratos assinados em 20/10/2010.",f5_exame10),
    PB("2011-11","investigacao","Liminar afastou o presidente do Metrô e suspendeu contratos e pagamentos da obra; o MP estimou prejuízo de R$ 327 milhões, valor contestado pelo governo.",f5_exame11),
    PB("2016-06","investigacao","TCE-SP deu 60 dias ao Metrô para explicar diferenças de preços e quantidades entre orçamentos, contratos e aditivos dos 8 lotes.",f5_tce16),
    PB("2016-10","aditivo","Contrato de obras civis subiu de R$ 400,3 milhões para R$ 499,8 milhões, no teto de 25% de acréscimo da Lei de Licitações.",f5_istoe16),
-   PB("2023-05","investigacao","TJ-SP manteve condenação de ex-diretor do Metrô por improbidade no direcionamento da licitação de 2010 (multa de R$ 2,5 milhões e ressarcimento de 17% do contrato).",f5_tjsp23),
+   PB("2023-05","investigacao","TJ-SP manteve condenação de ex-diretor do Metrô (e de um sócio de consultoria) por improbidade no direcionamento da licitação de 2010 (multa de R$ 2,5 milhões e ressarcimento de 17% do contrato).",f5_tjsp23),
   ],
  },
  # ---------- Linha 2 ----------
@@ -815,11 +815,8 @@ V2 = {
    C("2024-07","contrato",1.98,"sistemas de alimentação elétrica e telecomunicações da expansão Vila Prudente–Penha (Ágis Construção)",f2_sist),
    C("2025-02","estimativa_atualizada",7.8,"obras civis da expansão (fonte não deixa claro se só a fase 1 Vila Prudente–Penha)",f2_bndes),
   ],
-  "paralisacoes": [
-   PAR("2015","2020-01","Expansão congelada por falta de verbas; a União retirou o trecho Vila Prudente–Vila Formosa do PAC e o Estado adiou o início das obras.",f2_paralisada,
-       "Ordem de serviço para os lotes 1, 3 e 4 assinada em 17/01/2020 (Diário do Transporte, 17/01/2020)."),
-  ],
   "problemas": [
+   PB("2015","outro","Início das obras congelado de 2015 até a ordem de serviço de 17/01/2020; a União retirou o trecho Vila Prudente–Vila Formosa do PAC, alegando que o Estado não cumpriu as etapas para contratar. (Não conta como obra parada: a obra ainda não tinha começado.)",f2_paralisada),
    PB("2016-01","outro","Gestão Alckmin adiou por um ano o início da expansão até Guarulhos, que tinha contratos com oito consórcios, citando falta de repasses federais.",f2_adia16),
    PB("2025-09","aditivo","8º aditivo elevou o contrato do lote 3 (Orfanato–Santa Clara) de R$ 625,1 milhões para R$ 687,9 milhões; o consórcio inclui a Mendes Júnior, em recuperação judicial.",f2_lote3),
    PB("2026-10","aditivo","10º aditivo do lote 2 (Penha) acrescentou R$ 56 milhões (data-base 2014) e prorrogou a execução até mar/2032.",f2_lote2),

@@ -126,13 +126,13 @@
             {
               "feita_em": "2019-04-01",
               "previsao": "2025",
-              "quem": "Governo do Estado de SP (gestão João Doria – STM)",
+              "quem": "Apresentação atribuída à STM (a secretaria disse desconhecer o relatório)",
               "fonte": {
                 "titulo": "Extensão Vila Prudente-Penha da Linha 2-Verde é prevista para a partir de 2025 com R$ 6,3 bilhões, segundo apresentação da STM",
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2019/04/01/extensao-vila-prudente-penha-da-linha-2-verde-e-prevista-para-a-partir-de-2025-com-r-63-bilhoes-segundo-apresentacao-da-stm/"
               },
-              "nota": "Apresentação da STM: extensão 'a partir de 2025'."
+              "nota": "Apresentação atribuída à STM: extensão 'a partir de 2025'."
             },
             {
               "feita_em": "2020-01-17",
@@ -238,20 +238,17 @@
               }
             }
           ],
-          "paralisacoes": [
+          "problemas": [
             {
-              "inicio": "2015",
-              "fim": "2020-01",
-              "motivo": "Expansão congelada por falta de verbas; a União retirou o trecho Vila Prudente–Vila Formosa do PAC e o Estado adiou o início das obras.",
+              "data": "2015",
+              "tipo": "outro",
+              "descricao": "Início das obras congelado de 2015 até a ordem de serviço de 17/01/2020; a União retirou o trecho Vila Prudente–Vila Formosa do PAC, alegando que o Estado não cumpriu as etapas para contratar. (Não conta como obra parada: a obra ainda não tinha começado.)",
               "fonte": {
                 "titulo": "Expansão da Linha 2-Verde segue paralisada por mais um ano",
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2017/01/17/expansao-da-linha-2-verde-segue-paralisada-por-mais-um-ano/"
-              },
-              "nota": "Ordem de serviço para os lotes 1, 3 e 4 assinada em 17/01/2020 (Diário do Transporte, 17/01/2020)."
-            }
-          ],
-          "problemas": [
+              }
+            },
             {
               "data": "2016-01",
               "tipo": "outro",
@@ -458,7 +455,7 @@
               "nota": "Previsão de 2001: fase 1 em 2006 e fase 2 (até Vila Sônia) em 2009."
             },
             {
-              "feita_em": "2010",
+              "feita_em": "2011",
               "previsao": "2014",
               "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
               "fonte": {
@@ -466,7 +463,7 @@
                 "veiculo": "Correio Braziliense",
                 "url": "https://www.correiobraziliense.com.br/brasil/2021/12/4971683-apos-17-anos-de-obras-sao-paulo-conclui-entrega-da-linha-amarela-do-metro.html"
               },
-              "nota": "Entrega da linha completa prometida para 2014."
+              "nota": "Data aproximada: a fonte diz só que a linha foi 'prometida pela gestão Geraldo Alckmin para 2014', sem informar quando; Alckmin voltou ao governo em jan/2011."
             },
             {
               "feita_em": "2015-07-30",
@@ -569,7 +566,7 @@
             {
               "data": "2015-07",
               "tipo": "contrato_rescindido",
-              "descricao": "Gestão Alckmin rescindiu o contrato do consórcio Isolux Corsán–Corviam por atrasos e abandono; R$ 201 milhões já haviam sido pagos.",
+              "descricao": "Gestão Alckmin rescindiu o contrato do consórcio Isolux Corsán–Corviam alegando descumprimento de prazos e abandono das obras, segundo o Metrô (a Corsán disse ter pedido a rescisão); R$ 201 milhões já haviam sido pagos.",
               "fonte": {
                 "titulo": "Rescisão de contrato da Linha 4 do Metrô de SP vai atrasar obras em um ano",
                 "veiculo": "Gazeta do Povo (Estadão Conteúdo)",
@@ -603,23 +600,24 @@
             {
               "feita_em": "2010",
               "previsao": "2014",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
+              "quem": "Governo do Estado de SP",
               "fonte": {
                 "titulo": "Linha 4-Amarela deve ser concluída este ano, mas extensão até Taboão da Serra ainda é dúvida",
                 "veiculo": "Gazeta de S.Paulo",
                 "url": "https://www.gazetasp.com.br/cotidiano/linha-4-amarela-deve-ser-concluida-este-ano-mas-extensao-ate-taboao-da/"
               },
-              "nota": "Primeiras notícias da extensão, com chegada a Taboão prevista para 2014."
+              "nota": "Primeiras notícias da extensão, com chegada a Taboão prevista para 2014; data aproximada (a fonte só diz 'em 2010')."
             },
             {
-              "feita_em": "2012",
+              "feita_em": "2012-05",
               "previsao": "2016",
               "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
               "fonte": {
                 "titulo": "Linha 4 do Metrô de São Paulo",
                 "veiculo": "Wikipédia",
                 "url": "https://pt.wikipedia.org/wiki/Linha_4_do_Metr%C3%B4_de_S%C3%A3o_Paulo"
-              }
+              },
+              "nota": "Anúncio do governador em maio de 2012."
             },
             {
               "feita_em": "2026-04-17",
@@ -741,7 +739,7 @@
               "nota": "Eucaliptos a Chácara Klabin em dez/2017; Campo Belo em 2018."
             },
             {
-              "feita_em": "2017-11",
+              "feita_em": "2018-01",
               "previsao": "2018-04",
               "quem": "Governo do Estado de SP (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",
               "fonte": {
@@ -749,7 +747,7 @@
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2018/07/12/apos-novo-atraso-estacoes-da-linha-5-do-metro-de-sao-paulo-estao-previstas-para-agosto/"
               },
-              "nota": "Eucaliptos em jan/2018 e integrações em abr/2018; Campo Belo até dez/2018."
+              "nota": "Cronograma definido em jan/2018: Santa Cruz e Chácara Klabin em abr/2018."
             },
             {
               "feita_em": "2018-07",
@@ -828,7 +826,7 @@
             {
               "data": "2010-11",
               "tipo": "investigacao",
-              "descricao": "Reportagem da Folha apontou que o resultado da licitação da extensão era conhecido antes da abertura das propostas; contratos foram assinados em 20/10/2010.",
+              "descricao": "Reportagem da Folha levantou suspeita de fraude porque o resultado da licitação da extensão foi conhecido com antecedência; contratos assinados em 20/10/2010.",
               "fonte": {
                 "titulo": "Metrô-SP publica homologação de obra sob suspeita",
                 "veiculo": "Exame",
@@ -868,7 +866,7 @@
             {
               "data": "2023-05",
               "tipo": "investigacao",
-              "descricao": "TJ-SP manteve condenação de ex-diretor do Metrô por improbidade no direcionamento da licitação de 2010 (multa de R$ 2,5 milhões e ressarcimento de 17% do contrato).",
+              "descricao": "TJ-SP manteve condenação de ex-diretor do Metrô (e de um sócio de consultoria) por improbidade no direcionamento da licitação de 2010 (multa de R$ 2,5 milhões e ressarcimento de 17% do contrato).",
               "fonte": {
                 "titulo": "Mantida condenação de ex-diretor do Metrô e terceiro por fraude em licitação para obras de expansão da Linha Lilás",
                 "veiculo": "Tribunal de Justiça de SP",
@@ -914,7 +912,7 @@
           ],
           "entrega_real": null,
           "previsao_atual": "2028",
-          "situacao_texto": "Projeto aprovado pela Prefeitura em 2025, mas o aditivo com a concessionária ainda não havia sido formalizado em abr/2026. Não há obras em andamento.",
+          "situacao_texto": "Termo aditivo para estudos e projetos assinado em jun/2024; o aditivo das obras ainda não tinha sido assinado até abr/2026 (pendente de financiamento). Projeto aprovado pela Prefeitura em 2025. Não há obras.",
           "fontes_situacao": [
             {
               "titulo": "Prefeitura aprova projeto de expansão da Linha 5-Lilás até o Jardim Ângela",
@@ -1063,7 +1061,7 @@
             {
               "inicio": "2020-02",
               "fim": "2020-06",
-              "motivo": "Monotrilho inteiro parado 94 dias após estouro de pneu do trem M20 (quebra de peça interna, o 'runflat'); só ônibus PAESE, ao custo de R$ 28,7 milhões.",
+              "motivo": "Monotrilho inteiro parado 94 dias após estouro de pneu do trem M20 (quebra de peça interna, o 'runflat'); só ônibus PAESE, ao custo de R$ 28,7 milhões (R$ 28.675.099,89; a manchete da fonte arredonda para R$ 28,6 milhões).",
               "fonte": {
                 "titulo": "EXCLUSIVO: Paralisação de três meses do monotrilho da linha 15-Prata custou R$ 28,6 milhões só em PAESE",
                 "veiculo": "Diário do Transporte",
@@ -1150,12 +1148,13 @@
             {
               "feita_em": "2019-12-16",
               "previsao": "2021",
-              "quem": "Governo do Estado de SP (gestão João Doria)",
+              "quem": "Metrô / Governo do Estado (quadro de previsões, gestão Doria)",
               "fonte": {
                 "titulo": "João Doria promete prolongamento do monotrilho até Cidade Tiradentes no ano de 2022",
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2019/12/16/joao-doria-promete-prolongamento-do-monotrilho-ate-cidade-tiradentes-no-ano-de-2022/"
-              }
+              },
+              "nota": "Quadro de previsões publicado na matéria: 'Jardim Colonial – Exercício de 2021'."
             }
           ],
           "entrega_real": "2021-12-29",
@@ -1330,7 +1329,7 @@
           "anuncio_original": "2008",
           "promessas": [
             {
-              "feita_em": "2008-03",
+              "feita_em": "2008-03-25",
               "previsao": "2012",
               "quem": "Governo do Estado (José Serra) e Prefeitura de SP (Gilberto Kassab)",
               "fonte": {
@@ -1341,17 +1340,6 @@
               "nota": "Fonte: Wikipédia (último recurso)."
             },
             {
-              "feita_em": "2013",
-              "previsao": "2018",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
-              "fonte": {
-                "titulo": "Tarcísio inaugura Linha 6 do metrô com atraso",
-                "veiculo": "Metrópoles",
-                "url": "https://metropoles.com/sao-paulo/tarcisio-linha-6-metro-atrasada"
-              },
-              "nota": "Contrato da PPP assinado em 2013 previa concluir as 15 estações em 2018."
-            },
-            {
               "feita_em": "2013-11-29",
               "previsao": "2020",
               "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
@@ -1360,18 +1348,7 @@
                 "veiculo": "O Estado de S. Paulo (acervo Hemeroteca Unisanta)",
                 "url": "https://sites.unisanta.br/hemeroteca/arquivos/a1008.pdf"
               },
-              "nota": "Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. Diverge da previsão de 2018 citada pela Metrópoles."
-            },
-            {
-              "feita_em": "2017-06-13",
-              "previsao": "2020",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",
-              "fonte": {
-                "titulo": "Confira as promessas e previsões da Secretaria de Transportes Metropolitanos para a Grande São Paulo",
-                "veiculo": "Diário do Transporte",
-                "url": "https://diariodotransporte.com.br/2017/06/16/confira-as-promessas-e-previsoes-da-secretaria-de-transportes-metropolitanos-para-a-grande-sao-paulo/"
-              },
-              "nota": "Inauguração inicial prevista para 2020, já considerada incerta após a paralisação de 2016."
+              "nota": "Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. A Metrópoles (2026) diz que o contrato de 2013 previa 2018; registramos só a fonte contemporânea, para não contar a divergência entre fontes como adiamento."
             },
             {
               "feita_em": "2020-10-05",
@@ -1404,12 +1381,12 @@
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2024/06/10/ouca-promessas-para-trilhos-em-sp-1-monotrilho-da-linha-17-em-junho-com-operacao-em-2026-trecho-da-linha-6-em-2026-e-aditivo-para-linha-5-em-jd-angela-em-breve/"
               },
-              "nota": "Primeiro trecho em 2026."
+              "nota": "Primeiro trecho (Vila Brasilândia–Sesc-Pompeia) em 2026."
             }
           ],
           "entrega_real": "2026-07-02",
           "previsao_atual": null,
-          "situacao_texto": "Seis estações abertas em 2/7/2026 em operação assistida, sem tarifa e com horário reduzido. As obras haviam ficado paralisadas de 2016 a 2020.",
+          "situacao_texto": "Seis estações inauguradas em 2/7/2026 (passageiros a partir de 3/7), inicialmente em operação assistida, sem tarifa e com horário reduzido. As obras haviam ficado paralisadas de 2016 a 2020.",
           "fontes_situacao": [
             {
               "titulo": "Estações Brasilândia e Itaberaba-Hospital Vila Penteado da nova Linha 6-Laranja serão entregues ainda em 2026, diz Tarcísio",
@@ -1449,7 +1426,7 @@
                 "veiculo": "Gazeta de S.Paulo",
                 "url": "https://www.gazetasp.com.br/politica/governo-injeta-r-37-bilhoes-extras-para-acelerar-linha-6-laranja/"
               },
-              "nota": "O item tinha orçamento original de R$ 230 milhões. O Estado repassou R$ 5,6 bi à concessionária entre 2020 e set/2025."
+              "nota": "Valor cerca de 15 vezes maior que os R$ 230 milhões previstos originalmente para esse reforço. O Estado repassou R$ 5,6 bi à concessionária entre 2020 e set/2024."
             },
             {
               "data": "2026-06",
@@ -1457,9 +1434,9 @@
               "valor_bi": 19.0,
               "escopo": "linha inteira (15,3 km, 15 estações), investimento total informado",
               "fonte": {
-                "titulo": "Linha 6-Laranja inicia operação assistida nesta semana com viagens gratuitas; investimento total é de R$ 19 bilhões",
+                "titulo": "Tarcísio entrega Linha 6-Laranja de metrô nesta quinta-feira (02), marcando início da operação assistida em seis estações (investimento total de R$ 19 bilhões)",
                 "veiculo": "Diário do Transporte",
-                "url": "https://diariodotransporte.com.br/2026/06/30/linha-6-laranja-inicia-operacao-assistida-nesta-semana-com-viagens-gratuitas-investimento-total-e-de-r-19-bilhoes/"
+                "url": "https://diariodotransporte.com.br/2026/06/30/tarcisio-entrega-linha-6-laranja-de-metro-nesta-quinta-feira-02-marcando-inicio-da-operacao-assistida-em-seis-estacoes/"
               }
             }
           ],
@@ -1533,7 +1510,7 @@
           "anuncio_original": "2008",
           "promessas": [
             {
-              "feita_em": "2008-03",
+              "feita_em": "2008-03-25",
               "previsao": "2012",
               "quem": "Governo do Estado (José Serra) e Prefeitura de SP (Gilberto Kassab)",
               "fonte": {
@@ -1544,17 +1521,6 @@
               "nota": "Fonte: Wikipédia (último recurso)."
             },
             {
-              "feita_em": "2013",
-              "previsao": "2018",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
-              "fonte": {
-                "titulo": "Tarcísio inaugura Linha 6 do metrô com atraso",
-                "veiculo": "Metrópoles",
-                "url": "https://metropoles.com/sao-paulo/tarcisio-linha-6-metro-atrasada"
-              },
-              "nota": "Contrato da PPP assinado em 2013 previa concluir as 15 estações em 2018."
-            },
-            {
               "feita_em": "2013-11-29",
               "previsao": "2020",
               "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
@@ -1563,18 +1529,7 @@
                 "veiculo": "O Estado de S. Paulo (acervo Hemeroteca Unisanta)",
                 "url": "https://sites.unisanta.br/hemeroteca/arquivos/a1008.pdf"
               },
-              "nota": "Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. Diverge da previsão de 2018 citada pela Metrópoles."
-            },
-            {
-              "feita_em": "2017-06-13",
-              "previsao": "2020",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",
-              "fonte": {
-                "titulo": "Confira as promessas e previsões da Secretaria de Transportes Metropolitanos para a Grande São Paulo",
-                "veiculo": "Diário do Transporte",
-                "url": "https://diariodotransporte.com.br/2017/06/16/confira-as-promessas-e-previsoes-da-secretaria-de-transportes-metropolitanos-para-a-grande-sao-paulo/"
-              },
-              "nota": "Inauguração inicial prevista para 2020, já considerada incerta após a paralisação de 2016."
+              "nota": "Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. A Metrópoles (2026) diz que o contrato de 2013 previa 2018; registramos só a fonte contemporânea, para não contar a divergência entre fontes como adiamento."
             },
             {
               "feita_em": "2020-10-05",
@@ -1599,26 +1554,48 @@
               "nota": "Operação parcial em 2026 e total em 2027. Fonte: Wikipédia (último recurso)."
             },
             {
-              "feita_em": "2026-07-02",
+              "feita_em": "2024-06-10",
+              "previsao": "2026",
+              "quem": "Governo do Estado de SP (gestão Tarcísio de Freitas)",
+              "fonte": {
+                "titulo": "Promessas para trilhos em SP: monotrilho da Linha 17 com operação em 2026, trecho da Linha 6 em 2026 e aditivo para Linha 5 em Jd. Ângela em breve",
+                "veiculo": "Diário do Transporte",
+                "url": "https://diariodotransporte.com.br/2024/06/10/ouca-promessas-para-trilhos-em-sp-1-monotrilho-da-linha-17-em-junho-com-operacao-em-2026-trecho-da-linha-6-em-2026-e-aditivo-para-linha-5-em-jd-angela-em-breve/"
+              },
+              "nota": "Primeiro trecho (Vila Brasilândia–Sesc-Pompeia) em 2026."
+            },
+            {
+              "feita_em": "2026-03-13",
               "previsao": "2026-10",
               "quem": "Governo do Estado de SP (gestão Tarcísio de Freitas)",
               "fonte": {
-                "titulo": "Estações Brasilândia e Itaberaba-Hospital Vila Penteado, da Linha 6-Laranja, têm entregas adiadas para fim de 2026",
+                "titulo": "Tarcísio diz que estratégia de expansão do metrô será fechar arco metropolitano; Linha 6 opera em outubro",
                 "veiculo": "Diário do Transporte",
-                "url": "https://diariodotransporte.com.br/2026/11/02/estacoes-brasilandia-e-itaberaba-hospital-vila-penteado-da-linha-6-laranja-tem-entregas-adiadas-para-fim-de-2026/"
+                "url": "https://diariodotransporte.com.br/2026/03/13/audio-tarcisio-diz-que-estrategia-de-expansao-do-metro-em-sao-paulo-agora-sera-fechar-arco-metropolitano-com-trilhos-fora-da-capital-linha-6-opera-em-outubro/amp/"
               },
-              "nota": "Brasilândia e Itaberaba previstas para out/2026 (segundo a matéria de nov/2026 sobre o adiamento)."
+              "nota": "'Operação comercial… em outubro desse ano, Brasilândia-Perdizes'."
+            },
+            {
+              "feita_em": "2026-07-02",
+              "previsao": "2026-12",
+              "quem": "Tarcísio de Freitas (governador)",
+              "fonte": {
+                "titulo": "Estações Brasilândia e Itaberaba-Hospital Vila Penteado da nova Linha 6-Laranja serão entregues ainda em 2026, diz Tarcísio",
+                "veiculo": "Diário do Transporte",
+                "url": "https://diariodotransporte.com.br/2026/07/02/estacoes-brasilandia-e-itaberaba-hospital-vila-penteado-da-nova-linha-6-laranja-serao-entregues-ainda-em-2026-diz-governador-tarcisio-de-freitas/?noamp=mobile"
+              },
+              "nota": "Brasilândia e Itaberaba 'até o final do ano'."
             },
             {
               "feita_em": "2026-11-02",
               "previsao": "2026-12",
-              "quem": "Governo do Estado de SP (gestão Tarcísio de Freitas)",
+              "quem": "Governo do Estado de SP",
               "fonte": {
                 "titulo": "Estações Brasilândia e Itaberaba-Hospital Vila Penteado, da Linha 6-Laranja, têm entregas adiadas para fim de 2026",
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2026/11/02/estacoes-brasilandia-e-itaberaba-hospital-vila-penteado-da-linha-6-laranja-tem-entregas-adiadas-para-fim-de-2026/"
               },
-              "nota": "Entrega adiada para o fim de 2026."
+              "nota": "Matéria sobre o adiamento: entrega no fim de 2026."
             }
           ],
           "entrega_real": null,
@@ -1671,7 +1648,7 @@
           "anuncio_original": "2008",
           "promessas": [
             {
-              "feita_em": "2008-03",
+              "feita_em": "2008-03-25",
               "previsao": "2012",
               "quem": "Governo do Estado (José Serra) e Prefeitura de SP (Gilberto Kassab)",
               "fonte": {
@@ -1682,17 +1659,6 @@
               "nota": "Fonte: Wikipédia (último recurso)."
             },
             {
-              "feita_em": "2013",
-              "previsao": "2018",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
-              "fonte": {
-                "titulo": "Tarcísio inaugura Linha 6 do metrô com atraso",
-                "veiculo": "Metrópoles",
-                "url": "https://metropoles.com/sao-paulo/tarcisio-linha-6-metro-atrasada"
-              },
-              "nota": "Contrato da PPP assinado em 2013 previa concluir as 15 estações em 2018."
-            },
-            {
               "feita_em": "2013-11-29",
               "previsao": "2020",
               "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
@@ -1701,18 +1667,7 @@
                 "veiculo": "O Estado de S. Paulo (acervo Hemeroteca Unisanta)",
                 "url": "https://sites.unisanta.br/hemeroteca/arquivos/a1008.pdf"
               },
-              "nota": "Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. Diverge da previsão de 2018 citada pela Metrópoles."
-            },
-            {
-              "feita_em": "2017-06-13",
-              "previsao": "2020",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin; secretário Clodoaldo Pelissioni)",
-              "fonte": {
-                "titulo": "Confira as promessas e previsões da Secretaria de Transportes Metropolitanos para a Grande São Paulo",
-                "veiculo": "Diário do Transporte",
-                "url": "https://diariodotransporte.com.br/2017/06/16/confira-as-promessas-e-previsoes-da-secretaria-de-transportes-metropolitanos-para-a-grande-sao-paulo/"
-              },
-              "nota": "Inauguração inicial prevista para 2020, já considerada incerta após a paralisação de 2016."
+              "nota": "Na escolha do consórcio da PPP (nov/2013), as 15 estações estavam previstas para 2020 e o primeiro trecho (Brasilândia–Água Branca) para quatro anos após o início das obras. A Metrópoles (2026) diz que o contrato de 2013 previa 2018; registramos só a fonte contemporânea, para não contar a divergência entre fontes como adiamento."
             },
             {
               "feita_em": "2020-10-05",
@@ -1947,7 +1902,7 @@
             {
               "data": "2019-03",
               "tipo": "contrato_rescindido",
-              "descricao": "Gestão Doria rescindiu o contrato do Consórcio Monotrilho Integração (Andrade Gutierrez, CR Almeida, Scomi, MPE) por lentidão; a fabricante dos trens, Scomi, faliu.",
+              "descricao": "Gestão Doria rescindiu o contrato do Consórcio Monotrilho Integração (Andrade Gutierrez, CR Almeida, Scomi, MPE) por lentidão; a fábrica de trens da Scomi faliu.",
               "fonte": {
                 "titulo": "Governo de SP rescinde contrato de construção do monotrilho da Linha 17-Ouro",
                 "veiculo": "Diário do Transporte",
@@ -1987,7 +1942,7 @@
             {
               "data": "2023-01",
               "tipo": "outro",
-              "descricao": "Até jan/2023, 62,6% dos contratos da linha estavam rescindidos ou anulados, segundo nota do Metrô à imprensa.",
+              "descricao": "Até jan/2023, 62,6% dos contratos da linha estavam rescindidos ou anulados, segundo levantamento do SP2/TV Globo citado pela Gazeta de S.Paulo.",
               "fonte": {
                 "titulo": "SP gastou R$ 270 milhões para concluir apenas 5% das obras da Linha 17-Ouro",
                 "veiculo": "Gazeta de S.Paulo",
@@ -2145,9 +2100,9 @@
           "situacao_texto": "Trecho do projeto original congelado; o planejamento do Metrô aponta conclusão em 2034, sem obras iniciadas.",
           "fontes_situacao": [
             {
-              "titulo": "A verdade sobre a Linha 17-Ouro: quando o monotrilho finalmente chegará ao Jabaquara e ao Morumbi",
+              "titulo": "Metrô de São Paulo recebe quatro propostas para ampliar Linha 17-Ouro até 2034",
               "veiculo": "Mercado & Eventos",
-              "url": "https://www.mercadoeeventos.com.br/uncategorized/a-verdade-sobre-a-linha-17-ouro-quando-o-monotrilho-finalmente-chegara-ao-jabaquara-e-ao-morumbi/"
+              "url": "https://www.mercadoeeventos.com.br/transportes-terrestres/metro-de-sao-paulo-recebe-quatro-propostas-para-ampliar-linha-17-ouro-ate-2034/"
             }
           ]
         },
@@ -2184,9 +2139,9 @@
               "url": "https://abcdoabc.com.br/linha-17-ouro-entregue-expansao-paraisopolis/"
             },
             {
-              "titulo": "A verdade sobre a Linha 17-Ouro: quando o monotrilho finalmente chegará ao Jabaquara e ao Morumbi",
+              "titulo": "Metrô de São Paulo recebe quatro propostas para ampliar Linha 17-Ouro até 2034",
               "veiculo": "Mercado & Eventos",
-              "url": "https://www.mercadoeeventos.com.br/uncategorized/a-verdade-sobre-a-linha-17-ouro-quando-o-monotrilho-finalmente-chegara-ao-jabaquara-e-ao-morumbi/"
+              "url": "https://www.mercadoeeventos.com.br/transportes-terrestres/metro-de-sao-paulo-recebe-quatro-propostas-para-ampliar-linha-17-ouro-ate-2034/"
             }
           ]
         }
@@ -2201,7 +2156,7 @@
       "trechos": [
         {
           "id": "16-fase1",
-          "nome": "Oscar Freire – Anália Franco (fase 1)",
+          "nome": "Teodoro Sampaio – Abel Ferreira (fase 1)",
           "status": "planejada",
           "km": 19.0,
           "estacoes": [
@@ -2233,12 +2188,12 @@
                 "veiculo": "InfoMoney",
                 "url": "https://www.infomoney.com.br/?p=3056797"
               },
-              "nota": "Primeira fase; leilão previsto para o 1º semestre de 2026."
+              "nota": "Primeira fase; edital previsto para o 1º semestre de 2026."
             }
           ],
           "entrega_real": null,
           "previsao_atual": "2035",
-          "situacao_texto": "Em licenciamento: em set/2026 a Cetesb exigiu EIA/Rima. Leilão da PPP previsto para 2026 não havia ocorrido segundo as fontes consultadas. Extensão até Cidade Tiradentes em estudo, sem data.",
+          "situacao_texto": "Em licenciamento: em set/2026 a Cetesb exigiu EIA/Rima. Edital da PPP previsto para 2026 não havia sido publicado, segundo as fontes consultadas. Extensão até Cidade Tiradentes em estudo, sem data.",
           "fontes_situacao": [
             {
               "titulo": "Linha 16-Violeta do Metrô de São Paulo terá de apresentar estudo de impacto ambiental para avançar no licenciamento, determina Cetesb",
@@ -2355,7 +2310,7 @@
               "fonte": {
                 "titulo": "Metrô de São Paulo inicia obras da linha Celeste até Guarulhos",
                 "veiculo": "Jovem Pan",
-                "url": "https://jovempan.com.br/?p=32780"
+                "url": "https://jovempan.com.br/brasil/metro-de-sao-paulo-inicia-obras-da-linha-celeste-ate-guarulhos/"
               }
             }
           ],
@@ -2434,12 +2389,12 @@
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2026/11/05/video-abc-tera-segunda-linha-de-metro-em-estudo-consorcio-confirma-avanco-da-linha-21-vinho-e-obras-da-linha-20-rosa-a-partir-de-santo-andre-em-2028/"
               },
-              "nota": "Primeira fase de oito estações (Santo André–Moema) até 2033; obras a partir de 2028."
+              "nota": "Só a 1ª fase, de oito estações (Santo André–Moema), até 2033; obras a partir de 2028. Escopo diferente da promessa de 2035 (linha inteira), por isso não é usada como previsão da linha inteira."
             }
           ],
           "entrega_real": null,
-          "previsao_atual": "2033",
-          "situacao_texto": "Em projeto básico, prorrogado até jun/2027. O Metrô prevê início das obras em 2028 por Santo André e primeira fase até 2033.",
+          "previsao_atual": null,
+          "situacao_texto": "Em projeto básico, prorrogado até jun/2027. O Metrô prevê início das obras em 2028 por Santo André e a 1ª fase (oito estações) até 2033; não há data atualizada para a linha inteira.",
           "fontes_situacao": [
             {
               "titulo": "ABC terá segunda linha de metrô em estudo; consórcio confirma avanço da Linha 21-Vinho e obras da Linha 20-Rosa a partir de Santo André em 2028",
@@ -2615,7 +2570,7 @@
             {
               "data": "2022-03",
               "tipo": "acidente",
-              "descricao": "Em 10/03/2022 um trem bateu no para-choque da estação Júlio Prestes (L8) e um trabalhador foi eletrocutado em Pinheiros (L9).",
+              "descricao": "Em 10/03/2022 um trem bateu contra a plataforma da estação Júlio Prestes (L8) e um trabalhador morreu eletrocutado em Pinheiros (L9).",
               "fonte": {
                 "titulo": "MP decide pedir extinção de contrato da ViaMobilidade pelas linhas 8 e 9 de trens",
                 "veiculo": "Diário do Transporte",
@@ -2635,7 +2590,7 @@
             {
               "data": "2023",
               "tipo": "outro",
-              "descricao": "TAC com o Estado e o MP-SP previu R$ 786 milhões entre indenização (R$ 150 mi) e investimentos antecipados (~R$ 636 mi) nas linhas 8 e 9.",
+              "descricao": "TAC com o Estado e o MP-SP previu R$ 150 milhões de indenização e cerca de R$ 636 milhões em investimentos antecipados nas linhas 8 e 9.",
               "fonte": {
                 "titulo": "MP-SP abre novo inquérito para apurar falhas da ViaMobilidade nas linhas 8 e 9",
                 "veiculo": "IstoÉ",
@@ -3170,7 +3125,7 @@
             {
               "data": "2026-11",
               "tipo": "outro",
-              "descricao": "Trivia reassumiu as linhas 11 e 12 em 26/11/2026, após retreinamento exigido pela Artesp, que contratou o IPT (R$ 745 mil) para perícia.",
+              "descricao": "Trivia reassumiu as linhas 11 e 12 em 26/11/2026, após retreinamento exigido pela Artesp, que contratou o IPT (R$ 745 mil) para investigação complementar.",
               "fonte": {
                 "titulo": "Trivia reassume linhas 11 e 12 da CPTM 4 meses após incêndio",
                 "veiculo": "SBT News",
@@ -3279,7 +3234,7 @@
             {
               "data": "2026-07",
               "tipo": "acidente",
-              "descricao": "Curto-circuito em trem da Linha 12 causou incêndio na região do Brás em 23/07/2026; passageiros andaram pelos trilhos e o governador ameaçou declarar a caducidade da concessão.",
+              "descricao": "Falha em um trem provocou incêndio na madrugada de 23/07/2026 e parou as linhas 11, 12 e 13 entre Tatuapé e Brás; passageiros andaram pelos trilhos. A causa estava sob investigação. O governador disse que a concessão poderia sofrer caducidade se o contrato não fosse cumprido.",
               "fonte": {
                 "titulo": "Tarcísio ameaça encerrar contrato da Trivia Trens após incêndio em trem",
                 "veiculo": "CNN Brasil",
@@ -3692,13 +3647,13 @@
             {
               "feita_em": "2011-12-04",
               "previsao": "2014",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin; secretário Jurandir Fernandes)",
+              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
               "fonte": {
                 "titulo": "A volta dos trens regionais: um sonho que pode virar realidade",
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2011/12/04/a-volta-dos-trens-regionais-um-sonho-que-pode-virar-realidade/"
               },
-              "nota": "Trecho São Paulo (Água Branca)–Jundiaí, obras a partir do fim de 2012."
+              "nota": "Estimativa condicionada ('se não houver atrasos…, aditivos ou problemas de licença') para o trecho São Paulo (Água Branca)–Jundiaí, com obras a partir do fim de 2012."
             },
             {
               "feita_em": "2022-04-18",
@@ -3758,6 +3713,13 @@
               "url": "https://exame.com/brasil/linha-7-rubi-deixa-cptm-e-passa-a-ser-operada-pela-tic-trens-nesta-quarta"
             }
           ],
+          "km_sobreposto": 101.0,
+          "km_sobreposto_nota": "Serviço expresso sobre corredores já contados: Palmeiras-Barra Funda–Jundiaí é o corredor da Linha 7 (57 km, em operação) e Jundiaí–Campinas é o do TIM (44 km, trecho TIC-norte-tim). Por isso conta 0 km de via nova.",
+          "km_sobreposto_fonte": {
+            "titulo": "Entrega do Trem Intercidades é mantida para 2031 apesar da Linha 7",
+            "veiculo": "Correio da Manhã",
+            "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/correio-de-campinas/2026/11/334937-entrega-do-trem-intercidades-e-mantida-para-2031-apesar-da-linha-7.html"
+          },
           "custos": [
             {
               "data": "2011-12",
@@ -3922,13 +3884,13 @@
             {
               "feita_em": "2011-12-04",
               "previsao": "2018",
-              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin; secretário Jurandir Fernandes)",
+              "quem": "Governo do Estado de SP (gestão Geraldo Alckmin)",
               "fonte": {
                 "titulo": "A volta dos trens regionais: um sonho que pode virar realidade",
                 "veiculo": "Diário do Transporte",
                 "url": "https://diariodotransporte.com.br/2011/12/04/a-volta-dos-trens-regionais-um-sonho-que-pode-virar-realidade/"
               },
-              "nota": "Obras concluídas 'entre 2017 e 2018'."
+              "nota": "Estimativa condicionada ('se não houver atrasos…'): obras concluídas 'entre 2017 e 2018', com projeto funcional em 2012."
             },
             {
               "feita_em": "2026-01-16",
@@ -3978,6 +3940,13 @@
               "url": "https://exame.com/brasil/governo-tarcisio-abre-consulta-publica-para-trem-intercidades-sao-paulo-e-sorocaba"
             }
           ],
+          "km_sobreposto": 24.0,
+          "km_sobreposto_nota": "Estimativa: entre Água Branca e Barueri o TIC vai compartilhar infraestrutura com a Linha 8-Diamante (Correio da Manhã, ago/2026). A distância (~24 km) foi medida pelas estações da Linha 8, sem fonte oficial; os outros ~65,6 km contam como via nova.",
+          "km_sobreposto_fonte": {
+            "titulo": "TIC Sorocaba avança, mas há entraves antes do leilão em SP",
+            "veiculo": "Correio da Manhã",
+            "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/interior-de-sao-paulo/2026/08/314426-tic-sorocaba-avanca-mas-ha-entraves-antes-do-leilao-em-sp.html"
+          },
           "custos": [
             {
               "data": "2025-04",

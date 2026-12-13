@@ -365,7 +365,7 @@ linhas.append({"id":"13","nome":"Linha 13-Jade","cor":"#00B352","operador":"Triv
 linhas[-1]["trechos"][-1]["abandonado"] = True
 
 p_tic = [
-  P("2011-12-04","2014",f"{GOV} (gestão Geraldo Alckmin; secretário Jurandir Fernandes)",ft_tic_2011,"Trecho São Paulo (Água Branca)–Jundiaí, obras a partir do fim de 2012."),
+  P("2011-12-04","2014",f"{GOV} (gestão Geraldo Alckmin)",ft_tic_2011,"Estimativa condicionada ('se não houver atrasos…, aditivos ou problemas de licença') para o trecho São Paulo (Água Branca)–Jundiaí, com obras a partir do fim de 2012."),
   P("2022-04-18","2027",f"{GOV} (gestão Rodrigo Garcia)",ft_tic_2022,"'Em cinco anos', podendo ser estendido 'se necessário'."),
   P("2024-02-29","2031",TARC,ft_tic_leilao,"Leilão: conclusão total prevista para 2031."),
   P("2026-11-12","2031","Tarcísio de Freitas (governador)",ft_tic_2031),
@@ -388,10 +388,17 @@ linhas.append({"id":"TIC-norte","nome":"Trem Intercidades Eixo Norte (São Paulo
 ]})
 
 p_tico = [
-  P("2011-12-04","2018",f"{GOV} (gestão Geraldo Alckmin; secretário Jurandir Fernandes)",ft_tic_2011,"Obras concluídas 'entre 2017 e 2018'."),
+  P("2011-12-04","2018",f"{GOV} (gestão Geraldo Alckmin)",ft_tic_2011,"Estimativa condicionada ('se não houver atrasos…'): obras concluídas 'entre 2017 e 2018', com projeto funcional em 2012."),
   P("2026-01-16","2031",TARC,ft_tico_gazeta,"Operação comercial prevista para 2031."),
   P("2026-07-20","2031",f"{TARC} – SPI",ft_tico_adia,"Mantida após adiamento do edital."),
 ]
+# km sobrepostos (schema v4): serviços que correm em corredor já contado em outro trecho
+_tn = linhas[-1]["trechos"][0]; assert _tn["id"] == "TIC-norte-expresso"
+_tn["km_sobreposto"] = 101.0
+_tn["km_sobreposto_nota"] = ("Serviço expresso sobre corredores já contados: Palmeiras-Barra Funda–Jundiaí é o corredor da Linha 7 "
+    "(57 km, em operação) e Jundiaí–Campinas é o do TIM (44 km, trecho TIC-norte-tim). Por isso conta 0 km de via nova.")
+_tn["km_sobreposto_fonte"] = ft_tic_2031
+
 linhas.append({"id":"TIC-oeste","nome":"Trem Intercidades Eixo Oeste (São Paulo–Sorocaba)","cor":"#A0522D","operador":"A licitar (PPP)","modo":"trem","trechos":[
   T("TIC-oeste-principal","Água Branca – Sorocaba","planejada",89.6,
     ["agua-branca","carapicuiba","amador-bueno","sao-roque","sorocaba"],
@@ -399,6 +406,13 @@ linhas.append({"id":"TIC-oeste","nome":"Trem Intercidades Eixo Oeste (São Paulo
     "PPP de 30 anos ainda sem edital: o leilão era esperado até o fim de 2025, o projeto foi retirado de pauta em mai/2026 e o edital adiado para o 1º semestre de 2027. Operação prevista para 2031. A ordem das estações é inferida do traçado.",
     [ft_tico_adia, ft_tico_gazeta, ft_tico_cnn, ft_tico_exame], "2011"),
 ]})
+_to = linhas[-1]["trechos"][0]; assert _to["id"] == "TIC-oeste-principal"
+_to["km_sobreposto"] = 24.0
+_to["km_sobreposto_nota"] = ("Estimativa: entre Água Branca e Barueri o TIC vai compartilhar infraestrutura com a Linha 8-Diamante "
+    "(Correio da Manhã, ago/2026). A distância (~24 km) foi medida pelas estações da Linha 8, sem fonte oficial; "
+    "os outros ~65,6 km contam como via nova.")
+_to["km_sobreposto_fonte"] = F("TIC Sorocaba avança, mas há entraves antes do leilão em SP", "Correio da Manhã",
+    "https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/interior-de-sao-paulo/2026/08/314426-tic-sorocaba-avanca-mas-ha-entraves-antes-do-leilao-em-sp.html")
 
 # ---------- v2 para trens ----------
 V2_TRENS = {
@@ -413,9 +427,9 @@ V2_TRENS = {
      "Em 2021 o Diário do Transporte citava ~R$ 3,35 bi previstos (ft. outorga de 30/06/2021)."),
   ],
   "problemas": [
-   PB("2022-03","acidente","Em 10/03/2022 um trem bateu no para-choque da estação Júlio Prestes (L8) e um trabalhador foi eletrocutado em Pinheiros (L9).",ft_vm_mp23),
+   PB("2022-03","acidente","Em 10/03/2022 um trem bateu contra a plataforma da estação Júlio Prestes (L8) e um trabalhador morreu eletrocutado em Pinheiros (L9).",ft_vm_mp23),
    PB("2023-03","investigacao","MP-SP decidiu pedir a extinção do contrato da ViaMobilidade após ao menos sete descarrilamentos desde jan/2022 (seis na L8 e um na L9).",ft_vm_mp23),
-   PB("2023","outro","TAC com o Estado e o MP-SP previu R$ 786 milhões entre indenização (R$ 150 mi) e investimentos antecipados (~R$ 636 mi) nas linhas 8 e 9.",ft_vm_mp26),
+   PB("2023","outro","TAC com o Estado e o MP-SP previu R$ 150 milhões de indenização e cerca de R$ 636 milhões em investimentos antecipados nas linhas 8 e 9.",ft_vm_mp26),
    PB("2026-08","acidente","Descarrilamento entre Comandante Sampaio e Osasco em 14/08/2026, o segundo em dois dias; Artesp apurou com multa possível de R$ 40 mil a R$ 4 milhões.",ft_vm_desc),
    PB("2026-10","outro","Técnicos da Artesp recomendaram em 20/10/2026 abrir processo de pré-caducidade, citando oito descarrilamentos e quase 100 acidentes com passageiros no ano; a diretoria não aprovou.",ft_vm_nov),
    PB("2026-10","outro","Artesp arquivou processo sancionador de 2023 sobre manutenção e segurança, deixando de aplicar multa de R$ 200 mil.",ft_vm_arq),
@@ -462,12 +476,12 @@ V2_TRENS = {
   "problemas": [
    PB("2026-07","outro","Dois dias após a Trivia Trens assumir, Artesp e governo devolveram as linhas 11, 12 e 13 e o Expresso Aeroporto à CPTM por até 90 dias, intervenção inédita em SP.",ft_trivia_caos),
    PB("2026-07","investigacao","TCE-SP deu cinco dias ao governo e à Trivia para explicar as falhas e informar quem autorizou a operação independente.",ft_trivia_tce),
-   PB("2026-11","outro","Trivia reassumiu as linhas 11 e 12 em 26/11/2026, após retreinamento exigido pela Artesp, que contratou o IPT (R$ 745 mil) para perícia.",ft_trivia_volta),
+   PB("2026-11","outro","Trivia reassumiu as linhas 11 e 12 em 26/11/2026, após retreinamento exigido pela Artesp, que contratou o IPT (R$ 745 mil) para investigação complementar.",ft_trivia_volta),
   ],
  },
  "12-principal": {
   "problemas": [
-   PB("2026-07","acidente","Curto-circuito em trem da Linha 12 causou incêndio na região do Brás em 23/07/2026; passageiros andaram pelos trilhos e o governador ameaçou declarar a caducidade da concessão.",ft_trivia_tarc),
+   PB("2026-07","acidente","Falha em um trem provocou incêndio na madrugada de 23/07/2026 e parou as linhas 11, 12 e 13 entre Tatuapé e Brás; passageiros andaram pelos trilhos. A causa estava sob investigação. O governador disse que a concessão poderia sofrer caducidade se o contrato não fosse cumprido.",ft_trivia_tarc),
   ],
  },
  "13-principal": {

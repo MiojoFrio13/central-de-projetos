@@ -37,6 +37,15 @@ for l in d["linhas"]:
             else:
                 st = next(s for s in d["estacoes"] if s["id"] == e)
                 if l["id"] not in st["linhas"]: err.append(f"{e} sem linha {l['id']}")
+        # ---- schema v4: km sobreposto e projeto abandonado ----
+        if "km_sobreposto" in t:
+            ks = t["km_sobreposto"]
+            if isinstance(ks, bool) or not isinstance(ks, (int, float)) or ks < 0: err.append(f"{t['id']} km_sobreposto={ks}")
+            elif not isinstance(t.get("km"), (int, float)) or ks > t["km"]: err.append(f"{t['id']} km_sobreposto > km")
+            if not str(t.get("km_sobreposto_nota", "")).strip(): err.append(f"{t['id']} km_sobreposto sem nota")
+            if not str(t.get("km_sobreposto_fonte", {}).get("url", "")).startswith("http"): err.append(f"{t['id']} km_sobreposto sem fonte")
+        if "abandonado" in t and not isinstance(t["abandonado"], bool): err.append(f"{t['id']} abandonado não booleano")
+        if t.get("abandonado") and t.get("entrega_real"): err.append(f"{t['id']} abandonado com entrega_real")
         for k in ("entrega_real","previsao_atual","anuncio_original"):
             if t.get(k) and not DATE.match(t[k]): err.append(f"{t['id']} {k}={t[k]}")
         for p in t["promessas"]:
