@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de projetos</title>
+<meta name="claude:search" content="Um fichário de projetos pessoais: cada site ou app aparece como uma pasta com aba colorida, um pequeno desenho do que ele faz, um resumo curto, o status e os botões de acesso. As abas do topo filtram por área e há busca e um botão para adicionar novos projetos. Funciona como portfólio ou índice de links.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Fichário: papel frio, tinta azul de caneta, cada projeto com a cor da sua pasta */
+:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#12161f);--paper:light-dark(#fbfcf9,#1b2130);--ink:light-dark(#1a2233,#e8eaf0);--mut:light-dark(#5a6273,#9aa3b5);--rule:light-dark(#d5d9d2,#2c3446);--red:#d7263d;--blue:#2e5bff;--teal:#0f9d8a;--gold:#e0a100;--grey:#8a8f99}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 0 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+header h1{font-size:clamp(38px,6.4vw,60px)}
+header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input{width:220px;height:46px;border:1.5px solid var(--rule);border-radius:12px;padding:0 14px;background:var(--paper)}
+.btn{height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-top:34px;overflow-x:auto;padding-top:4px}
+.tab{flex:none;height:46px;padding:0 18px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--ink);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;border-top:4px solid var(--c)}
+.tab b{font-weight:400;color:var(--mut)}
+.tab[aria-pressed=true]{background:var(--paper)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Central de projetos</h1>
+        <p>Os sites e apps que estou construindo, cada um na sua pasta: o que faz, em que pé está e onde abrir.</p>
+      </div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto">
+        <button class="btn" id="openAdd">Adicionar projeto</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Filtrar por área"></nav>
+  </div>
+</header>
+
+<style>
+.sheet{background:var(--paper);border-radius:0 16px 16px 16px;padding:26px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 22px;padding:14px 26px 0}
+@media(max-width:600px){.grid{padding:14px 14px 0}}
+.f{position:relative;display:flex;flex-direction:column;padding-top:30px}
+.f .lip{position:absolute;top:0;left:0;height:34px;padding:0 16px;border-radius:12px 12px 0 0;background:var(--c);color:var(--on,#fff);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;max-width:80%}
+.in{flex:1;display:flex;flex-direction:column;border:2px solid var(--c);border-radius:0 14px 14px 14px;background:var(--paper);overflow:hidden}
+.art{height:150px;background:color-mix(in srgb,var(--c) 11%,var(--paper));color:var(--c);display:grid;place-items:center;border-bottom:2px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.art svg{width:min(78%,260px);height:120px}
+.txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.txt h2{font-size:27px}
+.st{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--s)}
+.txt p{margin:0}
+.feat{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}
+.feat li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--c);margin-right:7px;vertical-align:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--c);color:var(--on,#fff)}
+.links a.sec{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.links a:hover{filter:brightness(1.08)}
+.pend{font-size:15px;border:1.5px dashed var(--grey);border-radius:10px;padding:10px 12px;color:var(--mut)}
+.del{align-self:flex-start;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+@media(min-width:980px){.f.wide{grid-column:span 2}.f.wide .in{flex-direction:row}.f.wide .art{width:44%;height:auto;min-height:250px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 30%,transparent)}.f.wide .art svg{height:180px}.f.wide .txt{width:56%;padding:26px}.f.wide h2{font-size:34px}}
+.empty{color:var(--mut);padding:20px 26px}
+</style>
+<main class="wrap">
+  <div class="sheet"><div class="grid" id="grid"></div></div>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,22,.55)}
+dialog form{padding:26px;display:grid;gap:12px}
+dialog label{display:grid;gap:5px;font-weight:700;font-size:14px}
+dialog input,dialog textarea,dialog select{border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.note{font-size:14px;color:var(--mut);margin:0}
+footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
+</style>
+<dialog id="dlg">
+  <form id="f">
+    <h3 style="font-size:26px">Nova pasta</h3>
+    <label>Nome<input name="name" required></label>
+    <label>Resumo<textarea name="sum" rows="3" required></textarea></label>
+    <label>Link<input name="url" type="url" placeholder="https://"></label>
+    <label>Área<select name="area" id="areaSel"></select></label>
+    <label>Status<select name="status"><option>No ar</option><option>Em construção</option><option>Ideia</option></select></label>
+    <p class="note">Fica salvo só neste navegador. Para entrar de vez na central, me peça no chat.</p>
+    <div class="row"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Criar pasta</button></div>
+  </form>
+</dialog>
+
+<footer><div class="wrap">Atualizado em dezembro de 2026. Central FUVEST e Radar Medicina ficam no GitHub Pages; o código do Revisão em Dia é privado.</div></footer>
+
+<script>
+{
+const C={red:'var(--red)',blue:'var(--blue)',teal:'var(--teal)',gold:'var(--gold)',grey:'var(--grey)'};
+const S={'No ar':'#16a34a','Público':'#16a34a','Pronto':'#16a34a','Em construção':'#e0a100','Ideia':'#8a8f99','Falta o link':'#d7263d'};
+const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Outros',c:'teal'}];
+const ART={
+ gabarito:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5">${[0,1,2,3].map(r=>[0,1,2,3,4].map(k=>`<circle cx="${22+k*24}" cy="${20+r*26}" r="8" ${(k===(r*2+1)%5)?'fill="currentColor"':''}/>`).join('')).join('')}<path d="M160 100V70M184 100V48M208 100V58M232 100V26" stroke-width="14" stroke-linecap="round"/><path d="M150 18h96" stroke-dasharray="5 6"/></svg>`,
+ agenda:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="20" y="10" width="220" height="100" rx="10"/><path d="M20 34h220"/>${[0,1,2,3,4,5,6].map(i=>[0,1,2].map(j=>{const d=j*7+i+1,on=[1,5,10,17].includes(d);return `<circle cx="${40+i*30}" cy="${50+j*22}" r="${on?8:3.5}" ${on?'fill="currentColor"':''}/>`}).join('')).join('')}</svg>`,
+ radar:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="130" cy="60" r="52"/><circle cx="130" cy="60" r="34" opacity=".6"/><circle cx="130" cy="60" r="16" opacity=".4"/><path d="M130 60L172 29" stroke-width="4" stroke-linecap="round"/><path d="M130 8v104M78 60h104" opacity=".3"/><circle cx="158" cy="40" r="7" fill="currentColor"/><circle cx="104" cy="78" r="4" fill="currentColor" opacity=".5"/></svg>`,
+ banco:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M60 40L130 10l70 30z"/><path d="M60 40h140M74 46v48M102 46v48M130 46v48M158 46v48M186 46v48M52 100h156" stroke-width="4" stroke-linecap="round"/><path d="M218 90l16-16 10 8 14-22" stroke-linecap="round"/></svg>`,
+ vazio:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 7"><rect x="70" y="14" width="120" height="92" rx="12"/><path d="M118 48a12 12 0 1 1 16 11c-4 2-4 5-4 9" stroke-dasharray="none" stroke-linecap="round"/><circle cx="130" cy="82" r="2.5" fill="currentColor" stroke="none"/></svg>`,
+ pasta:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M60 24h46l12 14h82v70H60z"/><path d="M60 50h140" opacity=".5"/></svg>`
+};
+const BASE=[
+ {id:'central-fuvest',name:'Central FUVEST',area:'Vestibular',status:'Público',color:'red',art:'gabarito',wide:true,
+  sum:'Site aberto para vestibulandos: calcula a nota da FUVEST, compara com as notas de corte de cada carreira e explica o que muda na prova de 2028.',
+  feat:['Calculadora','Notas de corte','Guia 2028','Comparativo 2027 e 2028'],
+  links:[{t:'Abrir site',u:'https://miojofrio13.github.io/central-fuvest/'},{t:'Código',u:'https://github.com/MiojoFrio13/central-fuvest'}]},
+ {id:'revisao-em-dia',name:'Revisão em Dia',area:'Estudos',status:'No ar',color:'blue',art:'agenda',
+  sum:'Agenda as revisões em intervalos, organiza disciplinas e cards e guarda um caderno de erros. Dados e backup no seu Google Drive.',
+  feat:['Revisões do dia','Cards','Caderno de erros','Backup diário'],
+  links:[{t:'Abrir app',u:'https://script.google.com/macros/s/AKfycbw9mKu_A_63ozpygTugwBT7d-49k7Og9POTbqRQGZXsLSqKQaH-COR_5Yr244Ow__Cmqg/exec'},{t:'Código',u:'https://github.com/MiojoFrio13/revisao-em-dia'}]},
+ {id:'radar-medicina',name:'Radar Medicina',area:'Vestibular',status:'No ar',color:'teal',art:'radar',
+  sum:'Simula a seleção mista de Medicina da Unifesp: entram as notas do ENEM e da 2ª fase, sai a estimativa de colocação. É a versão melhorada do antigo analisador de cartilha.',
+  feat:['ENEM','2ª fase','Colocação'],
+  links:[{t:'Abrir simulador',u:'https://miojofrio13.github.io/radar-medicina/'},{t:'Código',u:'https://github.com/MiojoFrio13/radar-medicina'}]},
+ {id:'carreira-banco',name:'Carreira em banco',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
+  sum:'Guia visual com as trilhas de carreira em banco, o que estudar a cada semestre, certificações e fontes.',
+  feat:['Trilhas','Semestres','Certificações'],
+  links:[{t:'Abrir guia',u:'https://claude.ai/artifact/G1Sxv7bAdowDtk4pe5vo2D'}]}
+];
+const KEY='central-projetos-extra';
+let extra=[];try{extra=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(extra))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
+let area='Todos',q='';
+const all=()=>BASE.concat(extra);
+const folder=p=>{const c=C[p.color]||C.grey,L=(p.links||[]).filter(l=>safe(l.u));return `<article class="f${p.wide&&area==='Todos'&&!q?' wide':''}" id="${esc(p.id)}" style="--c:${c};--on:${p.on||'#fff'}">
+ <span class="lip">${esc(p.area)}</span>
+ <div class="in"><div class="art" aria-hidden="true">${ART[p.art]||ART.pasta}</div>
+ <div class="txt"><h2>${esc(p.name)}</h2><span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}</span>
+ <p>${esc(p.sum)}</p>
+ ${p.feat&&p.feat.length?`<ul class="feat">${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+ ${L.length?`<div class="links">${L.map((l,i)=>`<a href="${esc(safe(l.u))}" target="_blank" rel="noopener" class="${i?'sec':''}">${esc(l.t)}</a>`).join('')}</div>`:'<div class="pend">Me mande o link no chat que eu completo esta pasta.</div>'}
+ ${p.mine?`<button class="del" data-del="${esc(p.id)}">Remover deste navegador</button>`:''}
+ </div></div></article>`};
+const render=()=>{
+ const list=all().filter(p=>(area==='Todos'||p.area===area)&&(p.name+' '+p.sum).toLowerCase().includes(q));
+ document.getElementById('grid').innerHTML=list.length?list.map(folder).join(''):'<p class="empty">Nenhuma pasta com esse nome nesta aba.</p>';
+ const tabs=[{a:'Todos',c:'grey'}].concat(AREAS.filter(x=>all().some(p=>p.area===x.a)));
+ document.getElementById('tabs').innerHTML=tabs.map(t=>{const n=t.a==='Todos'?all().length:all().filter(p=>p.area===t.a).length;return `<button class="tab" data-a="${t.a}" style="--c:${C[t.c]}" aria-pressed="${t.a===area}">${t.a} <b>${n}</b></button>`}).join('');
+};
+document.getElementById('areaSel').innerHTML=AREAS.map(x=>`<option>${x.a}</option>`).join('');
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();render()});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){area=b.dataset.a;render()}});
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){extra=extra.filter(p=>p.id!==b.dataset.del);save();render()}});
+const dlg=document.getElementById('dlg'),f=document.getElementById('f');
+document.getElementById('openAdd').onclick=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+document.getElementById('cancel').onclick=()=>dlg.close();
+f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+ const col=(AREAS.find(x=>x.a===d.area)||{}).c||'teal';
+ extra.push({id:'p'+Date.now(),name:d.name,sum:d.sum,area:d.area,status:d.status,color:col,on:col==='gold'?'#1a2233':'',art:'pasta',feat:[],links:d.url?[{t:'Abrir',u:d.url}]:[],mine:true});
+ save();f.reset();dlg.close();render()});
+render();
+}
+</script>
+</body>
+</html>
