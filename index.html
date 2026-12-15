@@ -64,6 +64,7 @@ header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
 .txt h2{font-size:27px}
 .st{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}
 .st i{width:9px;height:9px;border-radius:50%;background:var(--s)}
+.host{margin:0;font-size:14px;color:var(--mut)}.host b{color:var(--ink);font-weight:700}
 .txt p{margin:0}
 .feat{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}
 .feat li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--c);margin-right:7px;vertical-align:2px}
@@ -123,31 +124,31 @@ const ART={
  pasta:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M60 24h46l12 14h82v70H60z"/><path d="M60 50h140" opacity=".5"/></svg>`
 };
 const BASE=[
- {id:'central-fuvest',name:'Central FUVEST',area:'Vestibular',status:'Público',color:'red',art:'gabarito',wide:true,
+ {id:'central-fuvest',name:'Central FUVEST',host:'GitHub Pages',area:'Vestibular',status:'Público',color:'red',art:'gabarito',wide:true,
   sum:'Site aberto para vestibulandos: calcula a nota da FUVEST, compara com as notas de corte de cada carreira e explica o que muda na prova de 2028.',
   feat:['Calculadora','Notas de corte','Guia 2028','Comparativo 2027 e 2028'],
   links:[{t:'Abrir site',u:'https://miojofrio13.github.io/central-fuvest/'},{t:'Código',u:'https://github.com/MiojoFrio13/central-fuvest'}]},
- {id:'revisao-em-dia',name:'Revisão em Dia',area:'Estudos',status:'No ar',color:'blue',art:'agenda',
+ {id:'revisao-em-dia',name:'Revisão em Dia',host:'Google Apps Script (código no GitHub, repositório privado)',area:'Estudos',status:'No ar',color:'blue',art:'agenda',
   sum:'Agenda as revisões em intervalos, organiza disciplinas e cards e guarda um caderno de erros. Dados e backup no seu Google Drive.',
   feat:['Revisões do dia','Cards','Caderno de erros','Backup diário'],
   links:[{t:'Abrir app',u:'https://script.google.com/macros/s/AKfycbw9mKu_A_63ozpygTugwBT7d-49k7Og9POTbqRQGZXsLSqKQaH-COR_5Yr244Ow__Cmqg/exec'},{t:'Código',u:'https://github.com/MiojoFrio13/revisao-em-dia'}]},
- {id:'laboratorio-calculo',name:'Laboratório Visual de Cálculo',area:'Estudos',status:'Público',color:'blue',art:'calculo',
+ {id:'laboratorio-calculo',name:'Laboratório Visual de Cálculo',host:'Google Apps Script (código guardado no GitHub)',area:'Estudos',status:'Público',color:'blue',art:'calculo',
   sum:'Visualize limites, derivadas e integrais com 74 experiências interativas, controles animados e um mapa por capítulo.',
   feat:['74 experiências','Gráficos interativos','Mapa de cobertura'],
   links:[{t:'Abrir laboratório',u:'https://script.google.com/macros/s/AKfycbyioR-BcBgI7yLbtsDtAp7ImqwI3JMTKd9zxiOg_lVgjLaw1janFLHG7qljiluvTs05/exec'},{t:'Código',u:'https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/laboratorio-calculo'}]},
- {id:'radar-medicina',name:'Radar Medicina',area:'Vestibular',status:'No ar',color:'teal',art:'radar',
+ {id:'radar-medicina',name:'Radar Medicina',host:'GitHub Pages (também tem versão no Claude)',area:'Vestibular',status:'No ar',color:'teal',art:'radar',
   sum:'Simula a nota de Medicina em 13 faculdades e compara com as cartilhas de aprovados. A aba ENEM/SISU traz mapa, lista de cursos e simulador de pesos.',
   feat:['Aba ENEM/SISU','Mapa e pesos','2ª fase','Colocação','13 faculdades'],
   links:[{t:'Abrir simulador',u:'https://miojofrio13.github.io/radar-medicina/'},{t:'Versão no Claude',u:'https://claude.ai/artifact/GHcUscFnp3vNiyWcckLwNT'},{t:'Código',u:'https://github.com/MiojoFrio13/radar-medicina'}]},
- {id:'metro-sp',name:'Metrô e trens de SP: promessa vs realidade',area:'Outros',status:'Público',color:'teal',art:'metro',wide:true,
+ {id:'metro-sp',name:'Metrô e trens de SP: promessa vs realidade',host:'Claude, como artifact público (cópia no GitHub Pages)',area:'Outros',status:'Público',color:'teal',art:'metro',wide:true,
   sum:'Mapa interativo que compara o que foi prometido para cada linha de metrô e trem de São Paulo com o que foi entregue: atrasos, adiamentos, obras paradas e custos corrigidos pela inflação, tudo com fonte.',
   feat:['Prometido × entregue','Mapa de metrô e trem','Linha do tempo','Custos com IPCA','Busca de estação'],
   links:[{t:'Abrir mapa',u:'https://claude.ai/artifact/E55DLgYvQ4TA3hK7xyPR51'},{t:'Cópia no GitHub',u:'https://miojofrio13.github.io/central-de-projetos/backups/metro-sp/'},{t:'Código',u:'https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/metro-sp'}]},
- {id:'meridiano',name:'Meridiano — Atlas Interativo de Geopolítica',icon:'🌍',area:'Geopolítica e Estudos',status:'No ar',color:'plum',art:'globo',
+ {id:'meridiano',name:'Meridiano — Atlas Interativo de Geopolítica',host:'ChatGPT (site chatgpt.site)',icon:'🌍',area:'Geopolítica e Estudos',status:'No ar',color:'plum',art:'globo',
   sum:'Atlas interativo de conflitos internacionais com Countryballs, mapas mundiais, alianças militares, cronologias históricas e desafios de conhecimento.',
   feat:['Countryballs','Mapas mundiais','Alianças militares','Cronologias','Desafios'],
   links:[{t:'Abrir projeto',u:'https://meridiano.fragrantchord17.chatgpt.site/'}]},
- {id:'carreira-banco',name:'Carreira em banco',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
+ {id:'carreira-banco',name:'Carreira em banco',host:'Claude, como artifact (só abre na sua conta)',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
   sum:'Guia visual com as trilhas de carreira em banco, o que estudar a cada semestre, certificações e fontes.',
   feat:['Trilhas','Semestres','Certificações'],
   links:[{t:'Abrir guia',u:'https://claude.ai/artifact/G1Sxv7bAdowDtk4pe5vo2D'}]}
@@ -163,6 +164,7 @@ const folder=p=>{const c=C[p.color]||C.grey,L=(p.links||[]).filter(l=>safe(l.u))
  <span class="lip">${p.icon?`<span aria-hidden="true">${esc(p.icon)}</span>`:''}${esc(p.area)}</span>
  <div class="in"><div class="art" aria-hidden="true">${ART[p.art]||ART.pasta}</div>
  <div class="txt"><h2>${esc(p.name)}</h2><span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}</span>
+ ${p.host?`<p class="host">Hospedado em: <b>${esc(p.host)}</b></p>`:''}
  <p>${esc(p.sum)}</p>
  ${p.feat&&p.feat.length?`<ul class="feat">${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
  ${L.length?`<div class="links">${L.map((l,i)=>`<a href="${esc(safe(l.u))}" target="_blank" rel="noopener" class="${i?'sec':''}">${esc(l.t)}</a>`).join('')}</div>`:'<div class="pend">Me mande o link no chat que eu completo esta pasta.</div>'}
