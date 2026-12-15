@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Fichário: papel frio, tinta azul de caneta, cada projeto com a cor da sua pasta */
-:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#12161f);--paper:light-dark(#fbfcf9,#1b2130);--ink:light-dark(#1a2233,#e8eaf0);--mut:light-dark(#5a6273,#9aa3b5);--rule:light-dark(#d5d9d2,#2c3446);--red:#d7263d;--blue:#2e5bff;--teal:#0f9d8a;--gold:#e0a100;--grey:#8a8f99}
+:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#12161f);--paper:light-dark(#fbfcf9,#1b2130);--ink:light-dark(#1a2233,#e8eaf0);--mut:light-dark(#5a6273,#9aa3b5);--rule:light-dark(#d5d9d2,#2c3446);--red:#d7263d;--blue:#2e5bff;--teal:#0f9d8a;--gold:#e0a100;--grey:#8a8f99;--plum:#7b3fc4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -104,13 +104,13 @@ footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
   </form>
 </dialog>
 
-<footer><div class="wrap">Atualizado em 13 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
+<footer><div class="wrap">Atualizado em 15 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
 
 <script>
 {
-const C={red:'var(--red)',blue:'var(--blue)',teal:'var(--teal)',gold:'var(--gold)',grey:'var(--grey)'};
+const C={red:'var(--red)',blue:'var(--blue)',teal:'var(--teal)',gold:'var(--gold)',grey:'var(--grey)',plum:'var(--plum)'};
 const S={'No ar':'#16a34a','Público':'#16a34a','Pronto':'#16a34a','Em construção':'#e0a100','Ideia':'#8a8f99','Falta o link':'#d7263d'};
-const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Outros',c:'teal'}];
+const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Geopolítica e Estudos',c:'plum'},{a:'Outros',c:'teal'}];
 const ART={
  gabarito:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5">${[0,1,2,3].map(r=>[0,1,2,3,4].map(k=>`<circle cx="${22+k*24}" cy="${20+r*26}" r="8" ${(k===(r*2+1)%5)?'fill="currentColor"':''}/>`).join('')).join('')}<path d="M160 100V70M184 100V48M208 100V58M232 100V26" stroke-width="14" stroke-linecap="round"/><path d="M150 18h96" stroke-dasharray="5 6"/></svg>`,
  agenda:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="20" y="10" width="220" height="100" rx="10"/><path d="M20 34h220"/>${[0,1,2,3,4,5,6].map(i=>[0,1,2].map(j=>{const d=j*7+i+1,on=[1,5,10,17].includes(d);return `<circle cx="${40+i*30}" cy="${50+j*22}" r="${on?8:3.5}" ${on?'fill="currentColor"':''}/>`}).join('')).join('')}</svg>`,
@@ -119,6 +119,7 @@ const ART={
  vazio:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 7"><rect x="70" y="14" width="120" height="92" rx="12"/><path d="M118 48a12 12 0 1 1 16 11c-4 2-4 5-4 9" stroke-dasharray="none" stroke-linecap="round"/><circle cx="130" cy="82" r="2.5" fill="currentColor" stroke="none"/></svg>`,
  calculo:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M40 106h190M40 106V10" opacity=".55"/><g fill="currentColor" stroke="none" opacity=".22"><rect x="62" y="88" width="22" height="18"/><rect x="88" y="74" width="22" height="32"/><rect x="114" y="58" width="22" height="48"/><rect x="140" y="44" width="22" height="62"/><rect x="166" y="34" width="22" height="72"/></g><path d="M48 100C90 96 120 60 150 46S200 26 222 22" stroke-width="3.5"/><path d="M104 96L196 22" stroke="var(--red)" stroke-width="2.5"/><circle cx="150" cy="47" r="7" fill="currentColor" stroke="none"/><text x="200" y="98" font-size="22" font-style="italic" fill="currentColor" stroke="none" font-family="Georgia,serif">f(x)</text></svg>`,
  metro:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92C70 92 80 40 130 40S200 20 240 20" stroke-width="6"/><path d="M20 30h70l40 50h110" stroke-width="6" opacity=".45"/><path d="M130 40C150 70 170 92 240 96" stroke-width="6" stroke-dasharray="10 8" opacity=".75"/>${[[20,92],[78,70],[130,40],[190,26],[240,20]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--paper,#fff)"/>`).join('')}<g transform="rotate(-10 196 86)"><rect x="160" y="70" width="76" height="30" rx="4" stroke="var(--red)" stroke-width="2.5"/><text x="198" y="90" text-anchor="middle" font-size="13" font-weight="800" fill="var(--red)" stroke="none" font-family="Arial,sans-serif">VENCIDO</text></g></svg>`,
+ globo:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="96" cy="60" r="50"/><ellipse cx="96" cy="60" rx="22" ry="50" opacity=".55"/><path d="M46 60h100M56 32h80M56 88h80" opacity=".55"/><path d="M80 40c10 4 18 2 24 10s-4 14 4 20" stroke-width="3.5"/><path d="M178 24h62v26h-62z" opacity=".9"/><path d="M178 37h62" opacity=".5"/><circle cx="196" cy="88" r="16" fill="currentColor" opacity=".25" stroke="none"/><circle cx="226" cy="88" r="16"/><circle cx="191" cy="85" r="2.5" fill="currentColor" stroke="none"/><circle cx="201" cy="85" r="2.5" fill="currentColor" stroke="none"/><path d="M150 70l26 14" opacity=".6"/></svg>`,
  pasta:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M60 24h46l12 14h82v70H60z"/><path d="M60 50h140" opacity=".5"/></svg>`
 };
 const BASE=[
@@ -142,6 +143,10 @@ const BASE=[
   sum:'Mapa interativo que compara o que foi prometido para cada linha de metrô e trem de São Paulo com o que foi entregue: atrasos, adiamentos, obras paradas e custos corrigidos pela inflação, tudo com fonte.',
   feat:['Prometido × entregue','Mapa de metrô e trem','Linha do tempo','Custos com IPCA','Busca de estação'],
   links:[{t:'Abrir mapa',u:'https://claude.ai/artifact/E55DLgYvQ4TA3hK7xyPR51'},{t:'Cópia no GitHub',u:'https://miojofrio13.github.io/central-de-projetos/backups/metro-sp/'},{t:'Código',u:'https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/metro-sp'}]},
+ {id:'meridiano',name:'Meridiano — Atlas Interativo de Geopolítica',icon:'🌍',area:'Geopolítica e Estudos',status:'No ar',color:'plum',art:'globo',
+  sum:'Atlas interativo de conflitos internacionais com Countryballs, mapas mundiais, alianças militares, cronologias históricas e desafios de conhecimento.',
+  feat:['Countryballs','Mapas mundiais','Alianças militares','Cronologias','Desafios'],
+  links:[{t:'Abrir projeto',u:'https://meridiano.fragrantchord17.chatgpt.site/'}]},
  {id:'carreira-banco',name:'Carreira em banco',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
   sum:'Guia visual com as trilhas de carreira em banco, o que estudar a cada semestre, certificações e fontes.',
   feat:['Trilhas','Semestres','Certificações'],
@@ -155,7 +160,7 @@ const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
 let area='Todos',q='';
 const all=()=>BASE.concat(extra);
 const folder=p=>{const c=C[p.color]||C.grey,L=(p.links||[]).filter(l=>safe(l.u));return `<article class="f${p.wide&&area==='Todos'&&!q?' wide':''}" id="${esc(p.id)}" style="--c:${c};--on:${p.on||'#fff'}">
- <span class="lip">${esc(p.area)}</span>
+ <span class="lip">${p.icon?`<span aria-hidden="true">${esc(p.icon)}</span>`:''}${esc(p.area)}</span>
  <div class="in"><div class="art" aria-hidden="true">${ART[p.art]||ART.pasta}</div>
  <div class="txt"><h2>${esc(p.name)}</h2><span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}</span>
  <p>${esc(p.sum)}</p>
