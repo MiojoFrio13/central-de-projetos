@@ -110,13 +110,13 @@ footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
   </form>
 </dialog>
 
-<footer><div class="wrap">Atualizado em 19 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
+<footer><div class="wrap">Atualizado em 20 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
 
 <script>
 {
 const C={red:'var(--red)',blue:'var(--blue)',teal:'var(--teal)',gold:'var(--gold)',grey:'var(--grey)',plum:'var(--plum)'};
 const S={'No ar':'#16a34a','Público':'#16a34a','Pronto':'#16a34a','Em construção':'#e0a100','Ideia':'#8a8f99','Falta o link':'#d7263d'};
-const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Geopolítica e Estudos',c:'plum'},{a:'Outros',c:'teal'}];
+const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Finanças',c:'blue'},{a:'Geopolítica e Estudos',c:'plum'},{a:'Outros',c:'teal'}];
 const ART={
  gabarito:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5">${[0,1,2,3].map(r=>[0,1,2,3,4].map(k=>`<circle cx="${22+k*24}" cy="${20+r*26}" r="8" ${(k===(r*2+1)%5)?'fill="currentColor"':''}/>`).join('')).join('')}<path d="M160 100V70M184 100V48M208 100V58M232 100V26" stroke-width="14" stroke-linecap="round"/><path d="M150 18h96" stroke-dasharray="5 6"/></svg>`,
  agenda:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="20" y="10" width="220" height="100" rx="10"/><path d="M20 34h220"/>${[0,1,2,3,4,5,6].map(i=>[0,1,2].map(j=>{const d=j*7+i+1,on=[1,5,10,17].includes(d);return `<circle cx="${40+i*30}" cy="${50+j*22}" r="${on?8:3.5}" ${on?'fill="currentColor"':''}/>`}).join('')).join('')}</svg>`,
@@ -178,6 +178,10 @@ const BASE=[
   sum:'Jogo de damas no navegador, no PC ou no celular: contra o computador em 3 níveis, de brancas ou de pretas, ou em 2 jogadores no mesmo aparelho. Segue as regras brasileiras, com captura obrigatória pela maioria e dama voadora, e tem partículas nas capturas, coroa dourada ao virar dama e confete na vitória.',
   feat:['Computador em 3 níveis','2 jogadores','Regras brasileiras','Partículas, coroa e confete','Desfazer, dica e som'],
   links:[{t:'Jogar',u:'https://miojofrio13.github.io/jogo-de-damas/'},{t:'Jogar no Claude',u:'https://claude.ai/artifact/MidrUxkcjzmCx6f3uXRPq9'},{t:'Código',u:'https://github.com/MiojoFrio13/jogo-de-damas'}]},
+ {id:'painel-de-gastos',name:'Meu Saldo',host:'ChatGPT Sites (acesso privado)',area:'Finanças',status:'No ar',color:'blue',art:'banco',
+  sum:'Painel pessoal para registrar gastos, acompanhar vencimentos e ver o saldo do dia a dia, das caixinhas e dos investimentos.',
+  feat:['Gráficos de gastos','Limites por categoria','Calendário','Transferências e backup'],
+  links:[{t:'Abrir painel',u:'https://meu-saldo.fragrantchord17.chatgpt.site/'},{t:'Código (privado)',u:'https://github.com/MiojoFrio13/painel-de-gastos'}]},
  {id:'carreira-banco',name:'Carreira em banco',host:'Claude, como artifact (só abre na sua conta)',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
   sum:'Guia visual com as trilhas de carreira em banco, o que estudar a cada semestre, certificações e fontes.',
   feat:['Trilhas','Semestres','Certificações'],
