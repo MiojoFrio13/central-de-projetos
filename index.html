@@ -312,10 +312,10 @@ const BASE=[
   sum:'Simula a nota de Medicina em 13 faculdades e compara com as cartilhas de aprovados. A aba ENEM/SISU traz mapa, lista de cursos e simulador de pesos.',
   feat:['Aba ENEM/SISU','Mapa e pesos','2ª fase','Colocação','13 faculdades'],
   links:[{t:'Abrir simulador',u:'https://miojofrio13.github.io/radar-medicina/'},{t:'Versão no Claude',u:'https://claude.ai/artifact/GHcUscFnp3vNiyWcckLwNT'},{t:'Código',u:'https://github.com/MiojoFrio13/radar-medicina'}]},
- {id:'metro-sp',name:'Metrô e trens de SP: promessa vs realidade',host:'Claude, como artifact público (cópia no GitHub Pages)',area:'Outros',status:'Público',color:'teal',art:'metro',wide:true,
+ {id:'metro-sp',name:'Metrô e trens de SP: promessa vs realidade',host:'GitHub Pages (também tem versão no Claude)',area:'Outros',status:'Público',color:'teal',art:'metro',wide:true,
   sum:'Mapa interativo que compara o que foi prometido para cada linha de metrô e trem de São Paulo com o que foi entregue: atrasos, adiamentos, obras paradas e custos corrigidos pela inflação, tudo com fonte.',
   feat:['Prometido × entregue','Mapa de metrô e trem','Linha do tempo','Custos com IPCA','Busca de estação'],
-  links:[{t:'Abrir mapa',u:'https://claude.ai/artifact/E55DLgYvQ4TA3hK7xyPR51'},{t:'Cópia no GitHub',u:'https://miojofrio13.github.io/central-de-projetos/backups/metro-sp/'},{t:'Código',u:'https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/metro-sp'}]},
+  links:[{t:'Abrir mapa',u:'https://miojofrio13.github.io/central-de-projetos/backups/metro-sp/'},{t:'Versão no Claude',u:'https://claude.ai/artifact/E55DLgYvQ4TA3hK7xyPR51'},{t:'Código',u:'https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/metro-sp'}]},
  {id:'meridiano',name:'Meridiano — Atlas Interativo de Geopolítica',host:'GitHub Pages',icon:'🌍',area:'Geopolítica e Estudos',status:'No ar',color:'plum',art:'globo',
   sum:'Atlas interativo de conflitos internacionais com Countryballs, mapas mundiais, alianças militares, cronologias históricas e desafios de conhecimento.',
   feat:['Countryballs','Mapas mundiais','Alianças militares','Cronologias','Desafios'],
@@ -364,10 +364,10 @@ const BASE=[
   sum:'Experiência 3D que faz sentir o tamanho dos números grandes. Você enche um tanque em que cada bola vale 1 milhão, vê pilhas de dinheiro em tamanho real, sobe uma torre de notas até o espaço e volta 1 bilhão de segundos no tempo: quase 32 anos.',
   feat:['5 cenas: Bolas, Dinheiro, Torre, Tempo e Gastar','Mil bolas para chegar a 1 bilhão','Viagem guiada por marcos, do penta ao ChatGPT','Quanto dura 1 milhão gastando todo dia','Funciona com mouse, toque e teclado'],
   links:[{t:'Abrir experiência',u:'https://miojofrio13.github.io/milhao-bilhao-trilhao/'},{t:'Código',u:'https://github.com/MiojoFrio13/milhao-bilhao-trilhao'}]},
- {id:'carreira-banco',name:'Carreira em banco',host:'Claude, como artifact (só abre na sua conta)',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
-  sum:'Guia visual com as trilhas de carreira em banco, o que estudar a cada semestre, certificações e fontes.',
-  feat:['Trilhas','Semestres','Certificações'],
-  links:[{t:'Abrir guia',u:'https://claude.ai/artifact/G1Sxv7bAdowDtk4pe5vo2D'}]}
+ {id:'carreira-banco',name:'Carreira em banco',host:'GitHub Pages (também tem versão no Claude)',area:'Carreira',status:'Público',color:'gold',on:'#1a2233',art:'banco',
+  sum:'Guia visual em 8 páginas para quem estuda Economia e quer trabalhar em banco: seis trilhas de carreira, o que estudar a cada semestre, as certificações da ANBIMA de 2026 e quando os bancos abrem vaga.',
+  feat:['6 trilhas','5 fases, do 1º ao 8º semestre','Certificações de 2026','Processos seletivos','Salva em PDF'],
+  links:[{t:'Abrir guia',u:'https://miojofrio13.github.io/carreira-banco/'},{t:'Versão no Claude',u:'https://claude.ai/artifact/G1Sxv7bAdowDtk4pe5vo2D'},{t:'Código',u:'https://github.com/MiojoFrio13/carreira-banco'}]}
 ];
 
 /* Projetos que conversam entre si: [id, id, como se ligam]. Aparece nos detalhes e no mapa. */
@@ -379,12 +379,12 @@ const LIGA=[
  ['jogo-da-velha-5x5','jogo-de-damas','Jogos de tabuleiro no navegador']
 ];
 /* Prints em prints/<id>.jpg. Sem print, a pasta mostra só o desenho. */
-const PRINTS=['business-do-marcelo-youtube','central-fuvest','cozinha-de-curriculos','jogo-da-velha-5x5','jogo-de-damas','kanji-do-dia-a-dia','laboratorio-calculo','meridiano','metro-sp','milhao-bilhao-trilhao','mural','painel-de-gastos','radar-medicina','tecla-magica','teia-coreanos-cblol'];
+const PRINTS=['carreira-banco','business-do-marcelo-youtube','central-fuvest','cozinha-de-curriculos','jogo-da-velha-5x5','jogo-de-damas','kanji-do-dia-a-dia','laboratorio-calculo','meridiano','metro-sp','milhao-bilhao-trilhao','mural','painel-de-gastos','radar-medicina','tecla-magica','teia-coreanos-cblol'];
 
 /* Onde cada projeto guarda dados no navegador: [começo da chave, nome]. Tudo mora em miojofrio13.github.io, por isso a Central enxerga. */
 const GUARDA=[['meu-saldo','Meu Saldo'],['cozinha-curriculos','Cozinha de currículos'],['kanji-','Kanji do Dia a Dia'],['radar-','Radar Medicina'],['bacca-','Business do Marcelo YouTube'],['central-','Central de projetos']];
 /* Pasta no PC: igual ao nome do repositório, menos nestes casos. '' = ainda não está no PC. */
-const PASTA={'laboratorio-calculo':'laboratorio-visual-calculo','central-de-calculo':'','teia-coreanos-cblol':'','business-do-marcelo-youtube':'','jogo-de-damas':'','carreira-banco':''};
+const PASTA={'laboratorio-calculo':'laboratorio-visual-calculo','central-de-calculo':'','teia-coreanos-cblol':'','business-do-marcelo-youtube':'','jogo-de-damas':''};
 
 const $=i=>document.getElementById(i);
 const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};

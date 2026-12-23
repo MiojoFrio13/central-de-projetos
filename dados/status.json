@@ -1,5 +1,5 @@
 {
- "em": "2026-12-23T20:19:51.405Z",
+ "em": "2026-12-23T20:28:46.329Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -256,6 +256,16 @@
     }
    ],
    "readme": true
+  },
+  "carreira-banco": {
+   "data": "2026-12-23T20:27:11Z",
+   "commits": [
+    {
+     "d": "2026-12-23T20:27:11Z",
+     "m": "Carreira em banco: guia visual em 8 paginas"
+    }
+   ],
+   "readme": true
   }
  },
  "links": {
@@ -280,7 +290,7 @@
   "https://github.com/MiojoFrio13/estante": true,
   "https://miojofrio13.github.io/jogo-da-velha-5x5/": true,
   "https://github.com/MiojoFrio13/jogo-da-velha-5x5": true,
-  "https://miojofrio13.github.io/jogo-de-damas/": false,
+  "https://miojofrio13.github.io/jogo-de-damas/": true,
   "https://github.com/MiojoFrio13/jogo-de-damas": true,
   "https://miojofrio13.github.io/painel-de-gastos/": true,
   "https://github.com/MiojoFrio13/painel-de-gastos": true,
@@ -291,6 +301,8 @@
   "https://miojofrio13.github.io/cozinha-de-curriculos/": true,
   "https://github.com/MiojoFrio13/cozinha-de-curriculos": true,
   "https://miojofrio13.github.io/milhao-bilhao-trilhao/": true,
-  "https://github.com/MiojoFrio13/milhao-bilhao-trilhao": true
+  "https://github.com/MiojoFrio13/milhao-bilhao-trilhao": true,
+  "https://miojofrio13.github.io/carreira-banco/": true,
+  "https://github.com/MiojoFrio13/carreira-banco": true
  }
 }
