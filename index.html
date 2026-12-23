@@ -110,7 +110,7 @@ footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
   </form>
 </dialog>
 
-<footer><div class="wrap">Atualizado em 20 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
+<footer><div class="wrap">Atualizado em 22 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
 
 <script>
 {
@@ -134,6 +134,7 @@ const ART={
  kanji:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="58" y="16" width="84" height="96" rx="10" transform="rotate(-6 100 64)" opacity=".35"/><rect x="62" y="10" width="88" height="100" rx="10"/><rect x="84" y="34" width="44" height="54" rx="2" stroke-width="3"/><path d="M84 61h44" stroke-width="3"/><path d="M165 94c-14-4-20-16-14-30 3-8 10-12 12-24 10 8 22 20 20 34-1 12-8 20-18 20z" stroke="var(--red)" stroke-width="3"/><path d="M168 94c-6-2-8-8-5-14 2-4 5-6 6-11 5 4 9 10 8 16-1 5-4 9-9 9z" stroke="var(--red)" opacity=".6"/><path d="M196 30l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" stroke-width="2"/><path d="M212 78h28M212 90h20" opacity=".5"/></svg>`,
  mural:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="34" y="8" width="192" height="94" rx="6"/><path d="M112 102v10M148 102v10M96 113h68"/><rect x="48" y="22" width="66" height="68" rx="2"/><path d="M48 38h66M57 17v9M69 17v9M81 17v9M93 17v9M105 17v9M57 50h6M73 50h6M89 50h6M57 63h6M89 63h6M57 76h6M73 76h6"/><circle cx="76" cy="63" r="7.5" stroke="var(--red)" stroke-width="3"/><path d="M130 42l2-15 12 9h12l12-9 2 15v14q0 9-9 9h-22q-9 0-9-9z"/><path d="M143 48v2M157 48v2M147 56q3 3 6 0"/><path d="M182 24h30v36l-7 7h-23z"/><path d="M205 67v-7h7M188 38h17M188 47h12" opacity=".6"/><path d="M190 20l14 7" stroke="var(--red)" stroke-width="5"/><path d="M130 78h5M142 78h36M130 88h5M142 88h26" opacity=".6"/></svg>`,
  'tecla-magica':`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="34" width="50" height="50" rx="9"/><path d="M27 91h36" opacity=".6"/><path d="M35 50h20M45 50v19"/><path d="M80 59h15M89 53l6 6-6 6"/><rect x="106" y="26" width="134" height="66" rx="8"/><path d="M119 45h66"/><path d="M193 38v14" stroke="var(--red)" stroke-width="3"/><path d="M119 62h108" opacity=".5"/><rect x="119" y="71" width="32" height="11" rx="5.5" fill="var(--red)" stroke="var(--red)"/><rect x="157" y="71" width="30" height="11" rx="5.5"/><rect x="193" y="71" width="34" height="11" rx="5.5"/></svg>`,
+ 'cozinha-de-curriculos':`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="46" y="14" width="56" height="11" rx="3"/><path d="M50 25v5c0 5-8 6-8 14v54a10 10 0 0 0 10 10h44a10 10 0 0 0 10-10V44c0-8-8-9-8-14v-5"/><path d="M42 52q16-5 32 0t32 0"/><path d="M42 70q16-5 32 0t32 0" stroke="var(--red)" stroke-width="3"/><path d="M42 88q16-5 32 0t32 0" opacity=".6"/><path d="M118 64h22M133 57l7 7-7 7"/><path d="M154 14h64v94h-64z"/><path d="M164 28h28" stroke-width="4"/><path d="M164 38h42" opacity=".5"/><path d="M164 52h44M164 78h44" stroke="var(--red)" stroke-width="3"/><path d="M164 61h36M164 68h42M164 87h40M164 94h28" opacity=".5"/></svg>`,
  pasta:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M60 24h46l12 14h82v70H60z"/><path d="M60 50h140" opacity=".5"/></svg>`
 };
 const BASE=[
@@ -201,6 +202,10 @@ const BASE=[
   sum:'Um atalho abre uma caixinha em qualquer lugar do Windows. Você escreve, a IA local sugere o destino e o Enter guarda: recado na parede do Mural, ou ideia, aprendizado e acontecimento no diário do Obsidian.',
   feat:['IA local pelo Ollama: acertou 19 de 20 frases de teste','O Enter nunca espera a IA','Central com histórico, busca e filtros','Tutorial de para onde vai cada anotação','Atalho trocável'],
   links:[{t:'Código',u:'https://github.com/MiojoFrio13/tecla-magica'}]},
+ {id:'cozinha-de-curriculos',name:'Cozinha de currículos',host:'GitHub Pages (também tem versão no Claude)',area:'Carreira',status:'Público',color:'teal',art:'cozinha-de-curriculos',
+  sum:'Monta um currículo sem encher linguiça: você escolhe uma de nove receitas, preenche os blocos, compara com o anúncio da vaga e baixa em PDF ou DOCX. Também ensina o que cortar e mostra de onde vem cada regra.',
+  feat:['9 receitas, do estágio à gestão','Comparação com a vaga','Avisos de clichê e habilidade sem prova','Exercício com 13 frases','45 fontes, com universidades brasileiras'],
+  links:[{t:'Abrir site',u:'https://miojofrio13.github.io/cozinha-de-curriculos/'},{t:'Código',u:'https://github.com/MiojoFrio13/cozinha-de-curriculos'}]},
  {id:'carreira-banco',name:'Carreira em banco',host:'Claude, como artifact (só abre na sua conta)',area:'Carreira',status:'Pronto',color:'gold',on:'#1a2233',art:'banco',
   sum:'Guia visual com as trilhas de carreira em banco, o que estudar a cada semestre, certificações e fontes.',
   feat:['Trilhas','Semestres','Certificações'],
