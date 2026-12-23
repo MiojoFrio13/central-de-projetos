@@ -82,10 +82,10 @@ header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
 .in{flex:1;display:flex;flex-direction:column;border:2px solid var(--c);border-radius:0 14px 14px 14px;background:var(--paper);overflow:hidden}
 .art{position:relative;overflow:hidden;height:160px;padding:0;width:100%;border:0;border-bottom:2px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 11%,var(--paper));color:var(--c);display:grid;place-items:center}
 .art:focus-visible{outline-offset:-5px}
-.art svg{width:min(78%,260px);height:120px;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.art svg{width:min(78%,260px);height:120px;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .2s}
 .art img{position:absolute;inset:14px 18px 0;width:calc(100% - 36px);height:calc(100% - 14px);object-fit:cover;object-position:top;border-radius:8px 8px 0 0;border:1.5px solid var(--c);border-bottom:0;transform:translateY(106%);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
-@media(hover:hover){.f:hover .art img{transform:none}.f:hover .art:has(img) svg{transform:translateY(-120%)}}
-.art:focus-visible img{transform:none}
+@media(hover:hover){.f:hover .art img{transform:none}.f:hover .art:has(img) svg{transform:translateY(-40%);opacity:0}}
+.art:focus-visible img{transform:none}.art:focus-visible:has(img) svg{opacity:0}
 .txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .txt h2{font-size:26px}
 .txt h2 button{all:unset;cursor:pointer}.txt h2 button:hover{text-decoration:underline;text-decoration-thickness:2px}.txt h2 button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -99,7 +99,7 @@ header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
 .links .sec{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
 .links a:hover,.links button:hover{filter:brightness(1.08)}.links .sec:hover{border-color:var(--ink)}
 .del{align-self:flex-start;background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0}
-@media(min-width:980px){.f.wide{grid-column:span 2}.f.wide .in{flex-direction:row}.f.wide .art{width:44%;height:auto;min-height:270px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 30%,transparent)}.f.wide .art svg{height:180px}.f.wide .txt{width:56%;padding:26px}.f.wide h2{font-size:34px}}
+@media(min-width:980px){.f.wide{grid-column:span 2}.f.wide .in{flex-direction:row}.f.wide .art{width:50%;height:auto;min-height:270px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 30%,transparent)}.f.wide .art svg{height:180px}.f.wide .art img{inset:0 20px;margin:auto 0;width:calc(100% - 40px);height:auto;aspect-ratio:16/10;border-bottom:1.5px solid var(--c);border-radius:8px;transform:translateY(200%)}.f.wide:hover .art img,.f.wide .art:focus-visible img{transform:none}.f.wide .txt{width:50%;padding:26px}.f.wide h2{font-size:34px}}
 .empty{color:var(--mut);padding:20px 0;grid-column:1/-1}
 
 /* Mapa: cada área é uma linha, cada projeto uma estação */
