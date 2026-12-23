@@ -3,7 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const lista=html.match(/const BASE=(\[\n[\s\S]*?\n\]);/);
+const lista=html.replace(/\r/g,'').match(/const BASE=(\[\n[\s\S]*?\n\]);/);
 if(!lista)throw new Error('Não achei a lista BASE no index.html');
 const BASE=vm.runInNewContext(lista[1]);
 const H={'User-Agent':'central-de-projetos',...(process.env.GITHUB_TOKEN&&{Authorization:`Bearer ${process.env.GITHUB_TOKEN}`})};
