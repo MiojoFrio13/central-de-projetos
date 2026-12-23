@@ -1,0 +1,278 @@
+{
+ "em": "2026-12-23T20:04:47.662Z",
+ "projetos": {
+  "central-fuvest": {
+   "data": "2026-12-13T00:29:04Z",
+   "commits": [
+    {
+     "d": "2026-12-13T00:29:04Z",
+     "m": "Publica central-fuvest a partir do artefato do Claude (versao de 12/12/2026)"
+    }
+   ]
+  },
+  "revisao-em-dia": {
+   "data": "2026-12-13T00:36:52Z",
+   "commits": [
+    {
+     "d": "2026-12-13T00:36:52Z",
+     "m": "Atualiza para a versao Google Apps Script; versao anterior movida para versao-antiga/"
+    },
+    {
+     "d": "2026-12-03T23:58:07Z",
+     "m": "Importa Revisão em Dia versão 9"
+    },
+    {
+     "d": "2026-12-03T23:57:41Z",
+     "m": "Inicializa repositório"
+    }
+   ]
+  },
+  "central-de-calculo": {
+   "data": "2026-12-22T00:41:34Z",
+   "commits": [
+    {
+     "d": "2026-12-22T00:41:34Z",
+     "m": "Publica a Central de Cálculo para Windows com laboratório e prática offline"
+    },
+    {
+     "d": "2026-12-22T00:37:36Z",
+     "m": "Initial commit"
+    }
+   ]
+  },
+  "laboratorio-calculo": {
+   "data": "2026-12-13T02:02:22Z",
+   "commits": [
+    {
+     "d": "2026-12-13T02:02:22Z",
+     "m": "Salva backup do Laboratório Visual de Cálculo e linka o código"
+    }
+   ]
+  },
+  "radar-medicina": {
+   "data": "2026-12-16T00:05:07Z",
+   "commits": [
+    {
+     "d": "2026-12-16T00:05:07Z",
+     "m": "Provas objetivas como acerto bruto (Famerp, Famema, Unifesp)"
+    },
+    {
+     "d": "2026-12-13T02:14:30Z",
+     "m": "Atualiza Radar Medicina para a versão do Claude: aba ENEM/SISU e FMABC"
+    },
+    {
+     "d": "2026-12-13T00:29:15Z",
+     "m": "Publica radar-medicina a partir do artefato do Claude (versao de 12/12/2026)"
+    }
+   ]
+  },
+  "metro-sp": {
+   "data": "2026-12-13T21:23:45Z",
+   "commits": [
+    {
+     "d": "2026-12-13T21:23:45Z",
+     "m": "Metrô e trens de SP: estimativas condicionadas de 2011 saem da contagem de prazos"
+    },
+    {
+     "d": "2026-12-13T21:20:13Z",
+     "m": "Metrô e trens de SP: aplica correções da checagem de fatos independente"
+    },
+    {
+     "d": "2026-12-13T20:54:15Z",
+     "m": "Adiciona o mapa Metrô e trens de SP (promessa vs realidade) na Central e o backup em backups/metro-sp"
+    }
+   ]
+  },
+  "meridiano": {
+   "data": "2026-12-20T15:25:08Z",
+   "commits": [
+    {
+     "d": "2026-12-20T15:25:08Z",
+     "m": "Atualiza o endereço do Meridiano para o GitHub Pages"
+    },
+    {
+     "d": "2026-12-15T16:52:29Z",
+     "m": "Integra o mapa interativo de alianças militares"
+    },
+    {
+     "d": "2026-12-15T16:52:09Z",
+     "m": "Adiciona comparação histórica e panorama"
+    },
+    {
+     "d": "2026-12-15T16:51:51Z",
+     "m": "Amplia os recursos visuais do Explorar"
+    },
+    {
+     "d": "2026-12-15T16:51:40Z",
+     "m": "Importa o atlas Meridiano com mapas, fichas e ilustrações"
+    }
+   ]
+  },
+  "teia-coreanos-cblol": {
+   "data": "2026-12-15T23:33:16Z",
+   "commits": [
+    {
+     "d": "2026-12-15T23:33:16Z",
+     "m": "Remove scripts de sondagem e versiona o extrator de cor dos logos"
+    },
+    {
+     "d": "2026-12-15T23:33:10Z",
+     "m": "Teia dos coreanos no CBLOL 2015–2026: dados, verificação e visual"
+    },
+    {
+     "d": "2026-12-15T18:34:23Z",
+     "m": "Initial commit"
+    }
+   ]
+  },
+  "business-do-marcelo-youtube": {
+   "data": "2026-12-20T15:26:07Z",
+   "commits": [
+    {
+     "d": "2026-12-20T15:26:07Z",
+     "m": "Versão pública: capítulos, acervo por nicho e caderno"
+    }
+   ]
+  },
+  "estante": {
+   "data": "2026-12-20T15:00:24Z",
+   "commits": [
+    {
+     "d": "2026-12-20T15:00:24Z",
+     "m": "Estante v0.1: interface nova para o Calibre (adicionar, converter, enviar ao Kindle por cabo/MTP ou Send to Kindle)"
+    }
+   ]
+  },
+  "jogo-da-velha-5x5": {
+   "data": "2026-12-20T15:48:32Z",
+   "commits": [
+    {
+     "d": "2026-12-20T15:48:32Z",
+     "m": "Adiciona README e .gitignore"
+    },
+    {
+     "d": "2026-12-20T15:46:08Z",
+     "m": "Jogo da velha 5x5 com 4 em linha e efeitos explosivos"
+    }
+   ]
+  },
+  "jogo-de-damas": {
+   "data": "2026-12-20T16:14:11Z",
+   "commits": [
+    {
+     "d": "2026-12-20T16:14:11Z",
+     "m": "Jogo de damas com regras brasileiras e efeitos visuais"
+    }
+   ]
+  },
+  "painel-de-gastos": {
+   "data": "2026-12-20T20:38:24Z",
+   "commits": [
+    {
+     "d": "2026-12-20T20:38:24Z",
+     "m": "Adiciona o painel pessoal Meu Saldo"
+    }
+   ]
+  },
+  "kanji-do-dia-a-dia": {
+   "data": "2026-12-21T23:27:58Z",
+   "commits": [
+    {
+     "d": "2026-12-21T23:27:58Z",
+     "m": "Tori: frases mais irônicas, pop-up mais longo, fonte Nunito e lembretes às 9h, 15h e 19h30"
+    },
+    {
+     "d": "2026-12-21T23:14:08Z",
+     "m": "Escrever continua de onde parou, Pular, treino livre por kanji e traço fino ou grosso"
+    },
+    {
+     "d": "2026-12-21T23:02:39Z",
+     "m": "Escrever: opção Pontilhado para treinar passando por cima"
+    },
+    {
+     "d": "2026-12-21T22:56:48Z",
+     "m": "Divide Ações e Ideias em 18 grupos e organiza a tela inicial em seções"
+    },
+    {
+     "d": "2026-12-21T22:49:45Z",
+     "m": "Polimento final de temas e significados (Ações e Ideias)"
+    }
+   ]
+  },
+  "mural": {
+   "data": "2026-12-22T23:28:03Z",
+   "commits": [
+    {
+     "d": "2026-12-22T23:28:03Z",
+     "m": "Mural 1.4: recebe recados de outros programas pela pasta de entrada"
+    },
+    {
+     "d": "2026-12-22T22:01:17Z",
+     "m": "Mural: quadro de avisos no segundo monitor, com Google Agenda, recados e painel"
+    }
+   ]
+  },
+  "tecla-magica": {
+   "data": "2026-12-22T23:27:55Z",
+   "commits": [
+    {
+     "d": "2026-12-22T23:27:55Z",
+     "m": "Tecla Mágica: caixinha por atalho que anota no Mural e no Obsidian, com IA local e Central"
+    }
+   ]
+  },
+  "cozinha-de-curriculos": {
+   "data": "2026-12-23T00:03:03Z",
+   "commits": [
+    {
+     "d": "2026-12-23T00:03:03Z",
+     "m": "Cozinha de currículos: montador, receitas, tutorial e pesquisa"
+    }
+   ]
+  },
+  "milhao-bilhao-trilhao": {
+   "data": "2026-12-23T00:45:42Z",
+   "commits": [
+    {
+     "d": "2026-12-23T00:45:42Z",
+     "m": "Publica a experiência 3D Milhão, bilhão, trilhão"
+    }
+   ]
+  }
+ },
+ "links": {
+  "https://miojofrio13.github.io/central-fuvest/": true,
+  "https://github.com/MiojoFrio13/central-fuvest": true,
+  "https://script.google.com/macros/s/AKfycbw9mKu_A_63ozpygTugwBT7d-49k7Og9POTbqRQGZXsLSqKQaH-COR_5Yr244Ow__Cmqg/exec": true,
+  "https://github.com/MiojoFrio13/revisao-em-dia": true,
+  "https://github.com/MiojoFrio13/central-de-calculo": true,
+  "https://github.com/MiojoFrio13/central-de-calculo/archive/refs/heads/main.zip": true,
+  "https://script.google.com/macros/s/AKfycbyioR-BcBgI7yLbtsDtAp7ImqwI3JMTKd9zxiOg_lVgjLaw1janFLHG7qljiluvTs05/exec": true,
+  "https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/laboratorio-calculo": true,
+  "https://miojofrio13.github.io/radar-medicina/": true,
+  "https://github.com/MiojoFrio13/radar-medicina": true,
+  "https://miojofrio13.github.io/central-de-projetos/backups/metro-sp/": true,
+  "https://github.com/MiojoFrio13/central-de-projetos/tree/main/backups/metro-sp": true,
+  "https://miojofrio13.github.io/meridiano/": true,
+  "https://github.com/MiojoFrio13/meridiano": true,
+  "https://miojofrio13.github.io/teia-coreanos-cblol/": true,
+  "https://github.com/MiojoFrio13/teia-coreanos-cblol": true,
+  "https://miojofrio13.github.io/business-do-marcelo-youtube/": true,
+  "https://github.com/MiojoFrio13/business-do-marcelo-youtube": true,
+  "https://github.com/MiojoFrio13/estante": true,
+  "https://miojofrio13.github.io/jogo-da-velha-5x5/": true,
+  "https://github.com/MiojoFrio13/jogo-da-velha-5x5": true,
+  "https://miojofrio13.github.io/jogo-de-damas/": false,
+  "https://github.com/MiojoFrio13/jogo-de-damas": true,
+  "https://miojofrio13.github.io/painel-de-gastos/": true,
+  "https://github.com/MiojoFrio13/painel-de-gastos": true,
+  "https://miojofrio13.github.io/kanji-do-dia-a-dia/": true,
+  "https://github.com/MiojoFrio13/kanji-do-dia-a-dia": true,
+  "https://github.com/MiojoFrio13/mural": true,
+  "https://github.com/MiojoFrio13/tecla-magica": true,
+  "https://miojofrio13.github.io/cozinha-de-curriculos/": true,
+  "https://github.com/MiojoFrio13/cozinha-de-curriculos": true,
+  "https://miojofrio13.github.io/milhao-bilhao-trilhao/": true,
+  "https://github.com/MiojoFrio13/milhao-bilhao-trilhao": true
+ }
+}

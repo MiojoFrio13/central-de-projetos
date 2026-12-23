@@ -14,32 +14,167 @@
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Fichário: papel frio, tinta azul de caneta, cada projeto com a cor da sua pasta */
-:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#12161f);--paper:light-dark(#fbfcf9,#1b2130);--ink:light-dark(#1a2233,#e8eaf0);--mut:light-dark(#5a6273,#9aa3b5);--rule:light-dark(#d5d9d2,#2c3446);--red:#d7263d;--blue:#2e5bff;--teal:#0f9d8a;--gold:#e0a100;--grey:#8a8f99;--plum:#7b3fc4}
+:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#12161f);--paper:light-dark(#fbfcf9,#1b2130);--ink:light-dark(#1a2233,#e8eaf0);--mut:light-dark(#5a6273,#9aa3b5);--rule:light-dark(#d5d9d2,#2c3446);--red:#d7263d;--blue:light-dark(#2e5bff,#5b7dff);--teal:light-dark(#0b8272,#0f9d8a);--gold:#e0a100;--grey:#8a8f99;--plum:light-dark(#7b3fc4,#9a63dd);--green:light-dark(#3f7d20,#5fa03a);--bad:light-dark(#b81c31,#ff7c8c);--good:light-dark(#127a38,#4cc97a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--paper);font-weight:700}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+kbd{font:inherit;font-size:13px;border:1.5px solid currentColor;border-radius:6px;padding:1px 6px;opacity:.75}
+.mut{color:var(--mut);font-size:14px}
 
-<style>
-header{padding:48px 0 0}
+header{padding:44px 0 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
 header h1{font-size:clamp(38px,6.4vw,60px)}
 header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
-.tools input{width:220px;height:46px;border:1.5px solid var(--rule);border-radius:12px;padding:0 14px;background:var(--paper)}
-.btn{height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer}
-.tabs{display:flex;gap:6px;margin-top:34px;overflow-x:auto;padding-top:4px}
-.tab{flex:none;height:46px;padding:0 18px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--ink);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;border-top:4px solid var(--c)}
+.sq{width:46px;padding:0;display:grid;place-items:center}
+.sq svg{width:20px;height:20px}
+
+/* Painel: o que mudou */
+.panel{display:grid;grid-template-columns:1.25fr 1.35fr .9fr;margin-top:30px;border-block:2px solid var(--ink)}
+.panel>section{padding:18px 22px 20px}
+.panel>section:first-child{padding-left:0}.panel>section:last-child{padding-right:0}
+.panel>section+section{border-left:1.5px solid var(--rule)}
+.panel h2{font-size:17px;margin-bottom:12px}
+.last{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;background:none;border:0;padding:0;text-align:left;width:100%}
+.last img,.last .mini{width:132px;height:88px;object-fit:cover;object-position:top;border-radius:0 10px 10px 10px;border:2px solid var(--c)}
+.last strong{font:700 21px/1.1 "Familjen Grotesk",system-ui,sans-serif;display:block;margin-bottom:4px}
+.last:hover strong,.news button:hover b{text-decoration:underline}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.news button{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:baseline;width:100%;background:none;border:0;padding:5px 0;text-align:left;font-size:15px}
+.news i{width:10px;height:10px;border-radius:0 3px 3px 3px;background:var(--c)}
+.news span span{color:var(--mut)}
+.news span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links-ok{font:700 21px/1.15 "Familjen Grotesk",system-ui,sans-serif;margin:0 0 4px;color:var(--good)}
+.links-ok.bad{color:var(--bad)}
+.badlist{margin:6px 0;padding:0;list-style:none}
+.badlist button{background:none;border:0;padding:4px 0;color:var(--bad);text-decoration:underline;text-align:left}
+@media(max-width:900px){.panel{grid-template-columns:1fr}.panel>section{padding:16px 0!important}.panel>section+section{border-left:0;border-top:1.5px solid var(--rule)}}
+
+/* Barra de abas e filtros */
+.tabs{display:flex;gap:6px;margin-top:30px;overflow-x:auto;padding:4px 3px 0;scrollbar-width:thin}
+.tab{flex:none;height:46px;padding:0 18px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--c) 16%,var(--bg));font-weight:700;display:flex;align-items:center;gap:8px;border-top:4px solid var(--c)}
 .tab b{font-weight:400;color:var(--mut)}
 .tab[aria-pressed=true]{background:var(--paper)}
+.tab:focus-visible{outline-offset:-4px}
+.sheet{background:var(--paper);border-radius:0 0 16px 16px;padding:18px 0 34px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 26px 14px;border-bottom:1.5px solid var(--rule)}
+.bar input,.bar select{height:44px;border:1.5px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--paper)}
+.bar input{flex:1 1 180px;max-width:260px}
+.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--rule);background:transparent}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.seg{display:flex;margin-left:auto;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{min-height:42px;padding:0 16px;border:0;background:transparent;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline-offset:-4px}
+
+/* Pastas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 22px;padding:20px 26px 0}
+.f{position:relative;display:flex;flex-direction:column;padding-top:30px}
+.lip{position:absolute;top:0;left:0;height:34px;padding:0 16px;border-radius:12px 12px 0 0;background:var(--c);color:var(--on);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;max-width:80%;white-space:nowrap}
+.fav{position:absolute;top:-10px;right:-4px;width:44px;height:40px;border:0;background:none;color:var(--mut);display:grid;place-items:center;z-index:2}
+.fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fav[aria-pressed=true]{color:var(--gold)}.fav[aria-pressed=true] svg{fill:currentColor}
+.in{flex:1;display:flex;flex-direction:column;border:2px solid var(--c);border-radius:0 14px 14px 14px;background:var(--paper);overflow:hidden}
+.art{position:relative;overflow:hidden;height:160px;padding:0;width:100%;border:0;border-bottom:2px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 11%,var(--paper));color:var(--c);display:grid;place-items:center}
+.art:focus-visible{outline-offset:-5px}
+.art svg{width:min(78%,260px);height:120px;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.art img{position:absolute;inset:14px 18px 0;width:calc(100% - 36px);height:calc(100% - 14px);object-fit:cover;object-position:top;border-radius:8px 8px 0 0;border:1.5px solid var(--c);border-bottom:0;transform:translateY(106%);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+@media(hover:hover){.f:hover .art img{transform:none}.f:hover .art:has(img) svg{transform:translateY(-120%)}}
+.art:focus-visible img{transform:none}
+.txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.txt h2{font-size:26px}
+.txt h2 button{all:unset;cursor:pointer}.txt h2 button:hover{text-decoration:underline;text-decoration-thickness:2px}.txt h2 button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.st{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:14px;color:var(--mut)}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--s)}
+.host{margin:0;font-size:14px;color:var(--mut)}.host b{color:var(--ink)}
+.txt p{margin:0}.sum{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.off{color:var(--bad);font-size:14px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--c);color:var(--on);border:0}
+.links .sec{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.links a:hover,.links button:hover{filter:brightness(1.08)}.links .sec:hover{border-color:var(--ink)}
+.del{align-self:flex-start;background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0}
+@media(min-width:980px){.f.wide{grid-column:span 2}.f.wide .in{flex-direction:row}.f.wide .art{width:44%;height:auto;min-height:270px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 30%,transparent)}.f.wide .art svg{height:180px}.f.wide .txt{width:56%;padding:26px}.f.wide h2{font-size:34px}}
+.empty{color:var(--mut);padding:20px 0;grid-column:1/-1}
+
+/* Mapa: cada área é uma linha, cada projeto uma estação */
+.map{position:relative;padding:30px 26px 0}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map>svg path{fill:none;stroke:var(--mut);stroke-width:2.5;stroke-dasharray:3 6;stroke-linecap:round}
+.map>svg path.on{stroke:var(--ink);stroke-width:4;stroke-dasharray:none}
+.line{display:grid;grid-template-columns:178px 1fr}
+.lname{position:relative;padding:32px 14px 0 24px;border-left:8px solid var(--ink)}
+.line:first-child .lname{border-radius:8px 0 0 0}.line:last-child .lname{border-left-color:transparent}
+.line:last-child .lname::after{content:"";position:absolute;left:-8px;top:0;width:8px;height:52px;background:var(--ink)}
+.line:only-child .lname::after{display:none}
+.lname::before{content:"";position:absolute;left:-8px;right:0;top:44px;height:8px;background:var(--c)}
+.lname span{position:relative;display:inline-block;background:var(--c);color:var(--on);font-weight:700;font-size:14px;line-height:1.2;padding:8px 11px;border-radius:7px}
+.sts{display:flex;flex-wrap:wrap}
+.stn{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 126px;background:none;border:0;padding:66px 6px 20px;text-align:center;font-size:14.5px;line-height:1.2}
+.stn::before{content:"";position:absolute;left:0;right:0;top:44px;height:8px;background:var(--c)}
+.stn:last-child::before{right:50%}
+.stn::after{content:"";position:absolute;left:50%;top:36px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--paper);border:5px solid var(--ink);transition:transform .15s}
+.stn:hover::after,.stn:focus-visible::after{transform:scale(1.3)}
+.stn:hover{font-weight:700}.stn:focus-visible{outline-offset:-3px}
+.stn.fv::after{background:var(--gold)}.stn.bad::after{background:var(--red)}
+.leg{padding:18px 26px 0;margin:0}
+@media(max-width:700px){.map{padding:18px 14px 0}.line{display:block;padding-bottom:22px}.lname{border:0!important;padding:0 0 10px}.lname::before,.lname::after{display:none!important}.sts{display:block;margin-left:10px}.stn{justify-content:flex-start;align-items:center;width:100%;text-align:left;padding:12px 8px 12px 40px;min-height:46px;font-size:16px}.stn::before{left:8px!important;right:auto!important;top:0;bottom:0;width:8px;height:auto}.stn:first-child::before{top:50%}.stn:last-child::before{bottom:50%}.stn:only-child::before{display:none}.stn::after{left:12px;top:50%;margin-top:-12px}.map>svg{display:none}}
+
+/* Janelas */
+dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,22,.6)}
+dialog form{padding:26px;display:grid;gap:12px}
+dialog label{display:grid;gap:5px;font-weight:700;font-size:14px}
+dialog form input,dialog textarea,dialog select{border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mut);margin:0}
+#det{max-width:940px;background:transparent;overflow:visible;padding-top:34px;max-height:calc(100dvh - 24px)}
+#det .lip{z-index:1}
+.sheet2{position:relative;background:var(--paper);border:3px solid var(--c);border-radius:0 16px 16px 16px;max-height:calc(100dvh - 70px);overflow:auto;overscroll-behavior:contain}
+.cover{position:absolute;inset:34px 0 0;background:var(--c);border-radius:0 16px 16px 16px;transform-origin:top;pointer-events:none;opacity:0;animation:abre .5s cubic-bezier(.5,0,.3,1);z-index:3}
+@keyframes abre{0%{transform:perspective(1400px) rotateX(0);opacity:1}75%{opacity:1}100%{transform:perspective(1400px) rotateX(88deg);opacity:0}}
+.sheet2:focus{outline:none}
+.shot{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-bottom:2px solid var(--rule)}
+.shotart{display:grid;place-items:center;height:220px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,var(--paper))}.shotart svg{height:160px;width:80%}
+.dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dtop h2{font-size:clamp(28px,4.6vw,42px)}
+.dbody{padding:24px 28px 30px;display:grid;gap:16px}
+.dcols{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:start}
+.dcols h3{font-size:18px;margin:0 0 10px}.dcols p{margin:0 0 16px}
+.dcols ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:8px}
+.ft li{padding-left:18px;position:relative}.ft li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:0 2px 2px 2px;background:var(--c)}
+.hist li{font-size:15px;line-height:1.4}.hist time{display:block;color:var(--mut);font-size:14px}
+.rel button{background:none;border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;width:100%;text-align:left}.rel button:hover{border-color:var(--ink)}
+.rel small{display:block;color:var(--mut);font-size:14px}
+.x{flex:none}
+@media(max-width:700px){.dcols{grid-template-columns:1fr;gap:4px}.dbody{padding:20px 18px 26px}.shot{aspect-ratio:16/10}}
+/* Lançador */
+#lan{max-width:760px;margin-top:9vh}
+.lq{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
+.lq input{flex:1;height:64px;border:0;background:none;padding:0 22px;font-size:20px;outline:none}
+.lq button{margin-right:12px}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:6px;padding:16px;max-height:58vh;overflow:auto}
+.li{display:grid;justify-items:center;align-content:start;gap:8px;padding:12px 6px;border-radius:12px;border:2px solid transparent;text-align:center;font-size:14px;line-height:1.2;cursor:pointer}
+.li .mini{width:82px;height:52px;border:2px solid var(--c);border-radius:0 8px 8px 8px;background:color-mix(in srgb,var(--c) 13%,var(--paper));color:var(--c);display:grid;place-items:center}
+.li .mini svg{width:70px;height:38px}
+.li[aria-selected=true]{border-color:var(--ink);background:var(--bg)}
+.lh{padding:10px 20px 14px;margin:0;border-top:1.5px solid var(--rule)}
+.mini{display:grid;place-items:center;color:var(--c)}.last .mini svg{width:110px}
+footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
+@media(max-width:600px){header{padding-top:28px}.grid{padding:16px 14px 0}.bar{padding:0 14px 14px}.bar input{max-width:none;flex-basis:100%}.seg{margin-left:0}.bar select{flex:1 1 150px}.tools{gap:8px}.tools .btn{padding:0 13px}.tools .sq{padding:0}.f .in{border-radius:0 14px 14px 14px}kbd{display:none}.leg{padding-inline:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
+<script>try{const t=localStorage.getItem('central-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <header>
   <div class="wrap">
     <div class="head">
@@ -48,56 +183,33 @@ header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
         <p>Os sites e apps que estou construindo, cada um na sua pasta: o que faz, em que pé está e onde abrir.</p>
       </div>
       <div class="tools">
-        <input id="q" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto">
-        <button class="btn" id="openAdd">Adicionar projeto</button>
+        <button class="btn" id="openLan">Abrir rápido <kbd>Ctrl K</kbd></button>
+        <button class="btn ghost" id="openAdd">Adicionar projeto</button>
+        <button class="btn ghost sq" id="tema" aria-label="Trocar entre tema claro e escuro" title="Trocar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
       </div>
     </div>
+    <div class="panel" id="panel" hidden></div>
     <nav class="tabs" id="tabs" aria-label="Filtrar por área"></nav>
   </div>
 </header>
 
-<style>
-.sheet{background:var(--paper);border-radius:0 16px 16px 16px;padding:26px 0 34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 22px;padding:14px 26px 0}
-@media(max-width:600px){.grid{padding:14px 14px 0}}
-.f{position:relative;display:flex;flex-direction:column;padding-top:30px}
-.f .lip{position:absolute;top:0;left:0;height:34px;padding:0 16px;border-radius:12px 12px 0 0;background:var(--c);color:var(--on,#fff);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;max-width:80%}
-.in{flex:1;display:flex;flex-direction:column;border:2px solid var(--c);border-radius:0 14px 14px 14px;background:var(--paper);overflow:hidden}
-.art{height:150px;background:color-mix(in srgb,var(--c) 11%,var(--paper));color:var(--c);display:grid;place-items:center;border-bottom:2px solid color-mix(in srgb,var(--c) 30%,transparent)}
-.art svg{width:min(78%,260px);height:120px}
-.txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
-.txt h2{font-size:27px}
-.st{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}
-.st i{width:9px;height:9px;border-radius:50%;background:var(--s)}
-.host{margin:0;font-size:14px;color:var(--mut)}.host b{color:var(--ink);font-weight:700}
-.txt p{margin:0}
-.feat{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}
-.feat li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--c);margin-right:7px;vertical-align:2px}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--c);color:var(--on,#fff)}
-.links a.sec{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
-.links a:hover{filter:brightness(1.08)}
-.pend{font-size:15px;border:1.5px dashed var(--grey);border-radius:10px;padding:10px 12px;color:var(--mut)}
-.del{align-self:flex-start;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
-@media(min-width:980px){.f.wide{grid-column:span 2}.f.wide .in{flex-direction:row}.f.wide .art{width:44%;height:auto;min-height:250px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 30%,transparent)}.f.wide .art svg{height:180px}.f.wide .txt{width:56%;padding:26px}.f.wide h2{font-size:34px}}
-.empty{color:var(--mut);padding:20px 26px}
-</style>
 <main class="wrap">
-  <div class="sheet"><div class="grid" id="grid"></div></div>
+  <div class="sheet">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto">
+      <button class="chip" id="cFav" aria-pressed="false">Favoritos</button>
+      <button class="chip" data-tipo="web" aria-pressed="false">Abre no navegador</button>
+      <button class="chip" data-tipo="pc" aria-pressed="false">App do PC</button>
+      <button class="chip" id="cObra" aria-pressed="false" hidden>Em construção</button>
+      <select id="ord" aria-label="Ordenar"><option value="base">Ordem da Central</option><option value="data">Atualizados primeiro</option><option value="nome">Nome, de A a Z</option></select>
+      <div class="seg" role="group" aria-label="Visualização"><button data-v="fichario" aria-pressed="true">Fichário</button><button data-v="mapa" aria-pressed="false">Mapa</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div id="mapa" hidden><div class="map" id="map"></div><p class="leg mut">Cada área é uma linha e cada projeto, uma estação. O tracejado liga projetos que conversam entre si. Dourada é favorita; vermelha tem link fora do ar.</p></div>
+  </div>
 </main>
 
-<style>
-dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
-dialog::backdrop{background:rgba(10,14,22,.55)}
-dialog form{padding:26px;display:grid;gap:12px}
-dialog label{display:grid;gap:5px;font-weight:700;font-size:14px}
-dialog input,dialog textarea,dialog select{border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
-.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
-.note{font-size:14px;color:var(--mut);margin:0}
-footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
-</style>
-<dialog id="dlg">
+<dialog id="dlg" aria-label="Adicionar projeto">
   <form id="f">
     <h3 style="font-size:26px">Nova pasta</h3>
     <label>Nome<input name="name" required></label>
@@ -105,18 +217,25 @@ footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
     <label>Link<input name="url" type="url" placeholder="https://"></label>
     <label>Área<select name="area" id="areaSel"></select></label>
     <label>Status<select name="status"><option>No ar</option><option>Em construção</option><option>Ideia</option></select></label>
-    <p class="note">Fica salvo só neste navegador. Para entrar de vez na central, me peça no chat.</p>
+    <p class="note">Fica salvo só neste navegador. Para entrar de vez na Central, o projeto precisa ser publicado no GitHub.</p>
     <div class="row"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Criar pasta</button></div>
   </form>
 </dialog>
+<dialog id="det" aria-labelledby="detH"></dialog>
+<dialog id="lan" aria-label="Abrir rápido">
+  <div class="lq"><input id="lq" type="text" autocomplete="off" placeholder="Digite o nome do projeto" aria-label="Digite o nome do projeto" role="combobox" aria-expanded="true" aria-controls="lg"><button class="btn ghost" id="lanX">Fechar</button></div>
+  <div class="lg" id="lg" role="listbox" aria-label="Projetos"></div>
+  <p class="lh mut">Enter abre o projeto. Apps do PC abrem a pasta de detalhes.</p>
+</dialog>
 
-<footer><div class="wrap">Atualizado em 22 de dezembro de 2026. O botão principal de cada pasta abre sempre a versão mais recente do projeto; a cópia no GitHub é o backup fora do Claude.</div></footer>
+<footer><div class="wrap" id="foot"></div></footer>
 
 <script>
 {
-const C={red:'var(--red)',blue:'var(--blue)',teal:'var(--teal)',gold:'var(--gold)',grey:'var(--grey)',plum:'var(--plum)'};
+const DONO='MiojoFrio13',REPO='central-de-projetos';
+const C={red:'var(--red)',blue:'var(--blue)',teal:'var(--teal)',gold:'var(--gold)',grey:'var(--grey)',plum:'var(--plum)',green:'var(--green)'};
 const S={'No ar':'#16a34a','Público':'#16a34a','Pronto':'#16a34a','Em construção':'#e0a100','Ideia':'#8a8f99','Falta o link':'#d7263d'};
-const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Finanças',c:'blue'},{a:'Geopolítica e Estudos',c:'plum'},{a:'Outros',c:'teal'}];
+const AREAS=[{a:'Vestibular',c:'red'},{a:'Estudos',c:'blue'},{a:'Carreira',c:'gold'},{a:'Finanças',c:'green'},{a:'Geopolítica e Estudos',c:'plum'},{a:'Outros',c:'teal'}];
 const ART={
  gabarito:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5">${[0,1,2,3].map(r=>[0,1,2,3,4].map(k=>`<circle cx="${22+k*24}" cy="${20+r*26}" r="8" ${(k===(r*2+1)%5)?'fill="currentColor"':''}/>`).join('')).join('')}<path d="M160 100V70M184 100V48M208 100V58M232 100V26" stroke-width="14" stroke-linecap="round"/><path d="M150 18h96" stroke-dasharray="5 6"/></svg>`,
  agenda:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="20" y="10" width="220" height="100" rx="10"/><path d="M20 34h220"/>${[0,1,2,3,4,5,6].map(i=>[0,1,2].map(j=>{const d=j*7+i+1,on=[1,5,10,17].includes(d);return `<circle cx="${40+i*30}" cy="${50+j*22}" r="${on?8:3.5}" ${on?'fill="currentColor"':''}/>`}).join('')).join('')}</svg>`,
@@ -143,7 +262,7 @@ const BASE=[
   sum:'Site aberto para vestibulandos: calcula a nota da FUVEST, compara com as notas de corte de cada carreira e explica o que muda na prova de 2028.',
   feat:['Calculadora','Notas de corte','Guia 2028','Comparativo 2027 e 2028'],
   links:[{t:'Abrir site',u:'https://miojofrio13.github.io/central-fuvest/'},{t:'Código',u:'https://github.com/MiojoFrio13/central-fuvest'}]},
- {id:'revisao-em-dia',name:'Revisão em Dia',host:'Google Apps Script (pede login no Google; código no GitHub, repositório privado)',area:'Estudos',status:'No ar',color:'blue',art:'agenda',
+ {id:'revisao-em-dia',name:'Revisão em Dia',host:'Google Apps Script (pede login no Google; código aberto no GitHub)',area:'Estudos',status:'No ar',color:'blue',art:'agenda',
   sum:'Agenda as revisões em intervalos, organiza disciplinas e cards e guarda um caderno de erros. Dados e backup no seu Google Drive.',
   feat:['Revisões do dia','Cards','Caderno de erros','Backup diário'],
   links:[{t:'Abrir app',u:'https://script.google.com/macros/s/AKfycbw9mKu_A_63ozpygTugwBT7d-49k7Og9POTbqRQGZXsLSqKQaH-COR_5Yr244Ow__Cmqg/exec'},{t:'Código',u:'https://github.com/MiojoFrio13/revisao-em-dia'}]},
@@ -175,7 +294,7 @@ const BASE=[
   sum:'Economia dos pequenos negócios a partir dos vídeos e lives de Marcelo Baccarini: 10 capítulos (margem, estoque, filas, capital de giro, preço, recorrência), acervo de 75 estudos de caso por nicho e um caderno de anotações.',
   feat:['10 capítulos','75 fichas por nicho','Meu caderno'],
   links:[{t:'Abrir site',u:'https://miojofrio13.github.io/business-do-marcelo-youtube/'},{t:'Versão completa no Claude',u:'https://claude.ai/artifact/QeiWAjZBxhMV6UNKucUn4J'},{t:'Código',u:'https://github.com/MiojoFrio13/business-do-marcelo-youtube'},{t:'Completo (privado)',u:'https://github.com/MiojoFrio13/business-do-marcelo-youtube-completo'}]},
- {id:'estante',name:'Estante — Calibre repaginado',host:'App de desktop no Windows (roda no seu PC com o Calibre instalado; código no GitHub, repositório privado)',area:'Outros',status:'Pronto',color:'plum',art:'livros',
+ {id:'estante',name:'Estante — Calibre repaginado',host:'App de desktop no Windows (roda no seu PC com o Calibre instalado; código aberto no GitHub)',area:'Outros',status:'Pronto',color:'plum',art:'livros',
   sum:'Interface nova e simples para a biblioteca do Calibre: adiciona livros arrastando, converte com barra de progresso e envia ao Kindle por cabo ou pelo Send to Kindle, escolhendo o formato sozinho.',
   feat:['Arrastar e soltar','Conversão com progresso','Kindle por cabo (MTP)','Send to Kindle','Tema claro e escuro'],
   links:[{t:'Código',u:'https://github.com/MiojoFrio13/estante'}]},
@@ -216,41 +335,156 @@ const BASE=[
   feat:['Trilhas','Semestres','Certificações'],
   links:[{t:'Abrir guia',u:'https://claude.ai/artifact/G1Sxv7bAdowDtk4pe5vo2D'}]}
 ];
+
+/* Projetos que conversam entre si: [id, id, como se ligam]. Aparece nos detalhes e no mapa. */
+const LIGA=[
+ ['tecla-magica','mural','A Tecla Mágica manda recados para a parede do Mural'],
+ ['central-fuvest','radar-medicina','Os dois simulam notas de vestibular'],
+ ['central-de-calculo','laboratorio-calculo','Os dois são para estudar cálculo'],
+ ['cozinha-de-curriculos','carreira-banco','Currículo e trilha de carreira'],
+ ['jogo-da-velha-5x5','jogo-de-damas','Jogos de tabuleiro no navegador']
+];
+/* Prints em prints/<id>.jpg. Sem print, a pasta mostra só o desenho. */
+const PRINTS=['business-do-marcelo-youtube','central-fuvest','cozinha-de-curriculos','jogo-da-velha-5x5','jogo-de-damas','kanji-do-dia-a-dia','laboratorio-calculo','meridiano','metro-sp','milhao-bilhao-trilhao','mural','painel-de-gastos','radar-medicina','tecla-magica','teia-coreanos-cblol'];
+
+const $=i=>document.getElementById(i);
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const KEY='central-projetos-extra';
-let extra=[];try{extra=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(extra))}catch(e){}};
+let extra=ler(KEY,[]),favs=ler('central-favoritos',[]),dados={projetos:{},links:{}};
+if(!Array.isArray(extra))extra=[];if(!Array.isArray(favs))favs=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
-let area='Todos',q='';
+const lim=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const all=()=>BASE.concat(extra);
-const folder=p=>{const c=C[p.color]||C.grey,L=(p.links||[]).filter(l=>safe(l.u));return `<article class="f${p.wide&&area==='Todos'&&!q?' wide':''}" id="${esc(p.id)}" style="--c:${c};--on:${p.on||'#fff'}">
- <span class="lip">${p.icon?`<span aria-hidden="true">${esc(p.icon)}</span>`:''}${esc(p.area)}</span>
- <div class="in"><div class="art" aria-hidden="true">${ART[p.art]||ART.pasta}</div>
- <div class="txt"><h2>${esc(p.name)}</h2><span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}</span>
- ${p.host?`<p class="host">Hospedado em: <b>${esc(p.host)}</b></p>`:''}
- <p>${esc(p.sum)}</p>
- ${p.feat&&p.feat.length?`<ul class="feat">${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
- ${L.length?`<div class="links">${L.map((l,i)=>`<a href="${esc(safe(l.u))}" target="_blank" rel="noopener" class="${i?'sec':''}">${esc(l.t)}</a>`).join('')}</div>`:'<div class="pend">Me mande o link no chat que eu completo esta pasta.</div>'}
+const acha=id=>all().find(p=>p.id===id);
+const cor=p=>`--c:${C[p.color]||C.grey};--on:${p.on||(p.color==='gold'?'#1a2233':'#fff')}`;
+const links=p=>(p.links||[]).filter(l=>safe(l.u));
+const ehGit=u=>/^https:\/\/github\.com\//.test(u);
+const site=p=>links(p).find(l=>!ehGit(l.u));
+const ehPC=p=>/windows/i.test(p.host||'');
+const curto=n=>n.split(/ — |: /)[0];
+const info=p=>dados.projetos[p.id]||{};
+const fora=p=>links(p).filter(l=>dados.links[l.u]===false);
+const quando=d=>{if(!d)return'';const x=new Date(d),h=new Date(),n=Math.round((new Date(h.getFullYear(),h.getMonth(),h.getDate())-new Date(x.getFullYear(),x.getMonth(),x.getDate()))/864e5);return n<=0?'hoje':n===1?'ontem':n<7?`há ${n} dias`:x.toLocaleDateString('pt-BR',{day:'numeric',month:'long',...(x.getFullYear()!==h.getFullYear()&&{year:'numeric'})})};
+const estrela=p=>`<button class="fav" data-fav="${esc(p.id)}" aria-pressed="${favs.includes(p.id)}" aria-label="Favoritar ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.200l-5.600 3.100 1.200-6.300L3 9.600l6.300-.800z"/></svg></button>`;
+const ligacoes=p=>LIGA.filter(l=>l[0]===p.id||l[1]===p.id).map(l=>({p:acha(l[0]===p.id?l[1]:l[0]),t:l[2]})).filter(x=>x.p);
+
+let area='Todos',q='',soFav=false,tipo='',obra=false,ordem=ler('central-ordem','base'),vista=ler('central-vista','fichario');
+const filtra=()=>{
+ let L=all().filter(p=>(area==='Todos'||p.area===area)&&(!soFav||favs.includes(p.id))&&(!tipo||(tipo==='pc'?ehPC(p):!ehPC(p)&&site(p)))&&(!obra||p.status==='Em construção')&&lim([p.name,p.sum,p.area,...(p.feat||[])].join(' ')).includes(q));
+ if(ordem==='nome')L=[...L].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ if(ordem==='data')L=[...L].sort((a,b)=>String(info(b).data||'').localeCompare(String(info(a).data||'')));
+ return L};
+const folder=p=>{const L=links(p),m=site(p)||L[0],d=info(p).data,wide=p.wide&&area==='Todos'&&!q&&!soFav&&!tipo&&ordem==='base';return `<article class="f${wide?' wide':''}" id="${esc(p.id)}" style="${cor(p)}">
+ <span class="lip">${p.icon?`<span aria-hidden="true">${esc(p.icon)}</span>`:''}${esc(p.area)}</span>${estrela(p)}
+ <div class="in"><button class="art" data-det="${esc(p.id)}" aria-label="Ver detalhes de ${esc(p.name)}">${ART[p.art]||ART.pasta}${PRINTS.includes(p.id)?`<img src="prints/${esc(p.id)}.jpg" alt="" loading="lazy">`:''}</button>
+ <div class="txt"><h2><button data-det="${esc(p.id)}">${esc(p.name)}</button></h2><span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}${d?`, atualizado ${/^\d/.test(quando(d))?'em ':''}${quando(d)}`:''}</span>
+ ${p.host?`<p class="host">Hospedado em: <b>${esc(p.host.split(' (')[0])}</b></p>`:''}
+ <p class="sum">${esc(p.sum)}</p>
+ ${m&&dados.links[m.u]===false?'<span class="off">Este link não abriu na última conferência.</span>':''}
+ <div class="links">${m?`<a href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a>`:''}<button class="sec" data-det="${esc(p.id)}">Detalhes</button></div>
  ${p.mine?`<button class="del" data-del="${esc(p.id)}">Remover deste navegador</button>`:''}
  </div></div></article>`};
+
+const desenhaMapa=L=>{
+ $('map').innerHTML=(L.length?'<svg aria-hidden="true"></svg><div>'+AREAS.map(x=>{const P=L.filter(p=>p.area===x.a);return P.length?`<div class="line" style="${cor({color:x.c})}"><div class="lname"><span>${esc(x.a)}</span></div><div class="sts">${P.map(p=>`<button class="stn${favs.includes(p.id)?' fv':''}${fora(p).length?' bad':''}" data-det="${esc(p.id)}" data-st="${esc(p.id)}">${esc(curto(p.name))}</button>`).join('')}</div></div>`:''}).join('')+'</div>':'<p class="empty">Nenhum projeto com esses filtros.</p>');
+ ligaMapa()};
+const ligaMapa=()=>{const m=$('map'),s=m.querySelector('svg');if(!s||$('mapa').hidden)return;const o=m.getBoundingClientRect();
+ const pt=id=>{const e=m.querySelector(`[data-st="${CSS.escape(id)}"]`);if(!e)return;const r=e.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+36]};
+ s.innerHTML=LIGA.map(([a,b])=>{const A=pt(a),B=pt(b);if(!A||!B)return'';const h=Math.min(34,16+Math.abs(A[0]-B[0])/14),y=Math.min(A[1],B[1])-h;return `<path data-a="${a}" data-b="${b}" d="M${A[0]} ${A[1]}C${A[0]} ${y} ${B[0]} ${y} ${B[0]} ${B[1]}"/>`}).join('')};
+addEventListener('resize',ligaMapa);document.fonts?.ready.then(ligaMapa);
+const acende=e=>{const id=e.target.closest('[data-st]')?.dataset.st;$('map').querySelectorAll('path').forEach(p=>p.classList.toggle('on',!!id&&(p.dataset.a===id||p.dataset.b===id)))};
+$('map').addEventListener('mouseover',acende);$('map').addEventListener('focusin',acende);
+
+const painel=()=>{
+ const R=all().filter(p=>info(p).data).sort((a,b)=>info(b).data.localeCompare(info(a).data));$('panel').hidden=!R.length;if(!R.length)return;
+ const u=R[0],msg=p=>{const m=info(p).commits?.[0]?.m||'',n=curto(p.name)+':';return m.startsWith(n)?m.slice(n.length).trim():m};
+ const conf=Object.keys(dados.links).length,ruins=all().filter(p=>fora(p).length);
+ $('panel').innerHTML=`<section><h2>Mexido por último</h2><button class="last" style="${cor(u)}" data-det="${esc(u.id)}">${PRINTS.includes(u.id)?`<img src="prints/${esc(u.id)}.jpg" alt="">`:`<span class="mini">${ART[u.art]||ART.pasta}</span>`}<span><strong>${esc(u.name)}</strong><span class="mut">Atualizado ${/^\d/.test(quando(info(u).data))?'em ':''}${quando(info(u).data)}</span></span></button></section>
+ <section><h2>Novidades</h2><ul class="news">${R.slice(1,5).map(p=>`<li><button data-det="${esc(p.id)}" style="${cor(p)}"><i></i><span><b>${esc(curto(p.name))}</b> <span>${esc(msg(p))}</span></span><span class="mut">${quando(info(p).data)}</span></button></li>`).join('')}</ul></section>
+ <section><h2>Links</h2>${conf?(ruins.length?`<p class="links-ok bad">${ruins.length===1?'1 projeto com link fora do ar':ruins.length+' projetos com link fora do ar'}</p><ul class="badlist">${ruins.map(p=>`<li><button data-det="${esc(p.id)}">${esc(curto(p.name))}</button></li>`).join('')}</ul>`:`<p class="links-ok">Todos os ${conf} links abrindo</p>`)+`<span class="mut">Conferido ${/^\d/.test(quando(dados.em))?'em ':''}${quando(dados.em)}</span>`:'<span class="mut">Ainda não conferidos.</span>'}</section>`};
+
 const render=()=>{
- const list=all().filter(p=>(area==='Todos'||p.area===area)&&(p.name+' '+p.sum).toLowerCase().includes(q));
- document.getElementById('grid').innerHTML=list.length?list.map(folder).join(''):'<p class="empty">Nenhuma pasta com esse nome nesta aba.</p>';
+ const L=filtra(),mapa=vista==='mapa';
+ $('grid').hidden=mapa;$('mapa').hidden=!mapa;
+ if(mapa)desenhaMapa(L);else $('grid').innerHTML=L.length?L.map(folder).join(''):`<p class="empty">${soFav&&!favs.length?'Você ainda não tem favoritos. Toque na estrela de uma pasta para guardá-la aqui.':'Nenhuma pasta com esses filtros.'}</p>`;
  const tabs=[{a:'Todos',c:'grey'}].concat(AREAS.filter(x=>all().some(p=>p.area===x.a)));
- document.getElementById('tabs').innerHTML=tabs.map(t=>{const n=t.a==='Todos'?all().length:all().filter(p=>p.area===t.a).length;return `<button class="tab" data-a="${t.a}" style="--c:${C[t.c]}" aria-pressed="${t.a===area}">${t.a} <b>${n}</b></button>`}).join('');
-};
-document.getElementById('areaSel').innerHTML=AREAS.map(x=>`<option>${x.a}</option>`).join('');
-document.getElementById('q').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();render()});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){area=b.dataset.a;render()}});
-document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){extra=extra.filter(p=>p.id!==b.dataset.del);save();render()}});
-const dlg=document.getElementById('dlg'),f=document.getElementById('f');
-document.getElementById('openAdd').onclick=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
-document.getElementById('cancel').onclick=()=>dlg.close();
+ const foco=document.activeElement?.dataset?.a;
+ $('tabs').innerHTML=tabs.map(t=>{const n=t.a==='Todos'?all().length:all().filter(p=>p.area===t.a).length;return `<button class="tab" data-a="${t.a}" style="--c:${C[t.c]}" aria-pressed="${t.a===area}">${t.a} <b>${n}</b></button>`}).join('');
+ if(foco)$('tabs').querySelector(`[data-a="${foco}"]`)?.focus();
+ $('cObra').hidden=!all().some(p=>p.status==='Em construção');
+ $('cFav').setAttribute('aria-pressed',soFav);$('cObra').setAttribute('aria-pressed',obra);
+ document.querySelectorAll('[data-tipo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tipo===tipo));
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
+ $('ord').value=ordem};
+
+/* Detalhes: o endereço vira #pasta=<id>, então dá para mandar o link e o botão voltar fecha */
+const det=$('det');
+const abrir=id=>{if(location.hash==='#pasta='+id)mostra();else location.hash='pasta='+id};
+const mostra=()=>{const id=decodeURIComponent((location.hash.match(/^#pasta=(.+)/)||[])[1]||''),p=id&&acha(id);
+ if(!p){if(det.open)det.close();return}
+ const L=links(p),m=site(p),O=m?[m,...L.filter(l=>l!==m)]:L,I=info(p),rel=ligacoes(p);
+ det.setAttribute('style',cor(p));
+ det.innerHTML=`<span class="lip">${esc(p.area)}</span><div class="cover"></div><div class="sheet2" tabindex="-1">
+ ${PRINTS.includes(p.id)?`<img class="shot" src="prints/${esc(p.id)}.jpg" alt="Tela do projeto ${esc(p.name)}">`:`<div class="shotart" aria-hidden="true">${ART[p.art]||ART.pasta}</div>`}
+ <div class="dbody"><div class="dtop"><h2 id="detH">${esc(p.name)}</h2><button class="btn ghost x" data-x>Fechar</button></div>
+ <span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}${I.data?`, atualizado ${/^\d/.test(quando(I.data))?'em ':''}${quando(I.data)}`:''}</span>
+ ${fora(p).length?`<span class="off">Não abriu na última conferência: ${fora(p).map(l=>esc(l.t)).join(', ')}.</span>`:''}
+ <div class="links">${O.map((l,i)=>`<a href="${esc(l.u)}" target="_blank" rel="noopener" class="${i?'sec':''}">${esc(l.t)}</a>`).join('')}<button class="sec" data-fav="${esc(p.id)}" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id)?'Tirar dos favoritos':'Favoritar'}</button><button class="sec" data-copia>Copiar link desta pasta</button></div>
+ <div class="dcols"><div><h3>O que faz</h3><p>${esc(p.sum)}</p>${p.feat?.length?`<ul class="ft">${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${p.host?`<h3>Onde fica</h3><p>${esc(p.host)}</p>`:''}</div>
+ <div>${I.commits?.length?`<h3>Histórico</h3><ul class="hist">${I.commits.map(c=>`<li><time datetime="${esc(c.d)}">${quando(c.d)}</time>${esc(c.m)}</li>`).join('')}</ul>`:''}
+ ${rel.length?`<h3>Conversa com</h3><ul class="rel">${rel.map(r=>`<li><button data-det="${esc(r.p.id)}">${esc(curto(r.p.name))}<small>${esc(r.t)}</small></button></li>`).join('')}</ul>`:''}</div></div></div></div>`;
+ if(!det.open)det.showModal();det.querySelector('.sheet2').focus()};
+const fecha=()=>{try{if(location.hash)history.pushState(null,'',location.pathname+location.search)}catch(e){location.hash=''}if(det.open)det.close()};
+det.addEventListener('cancel',e=>{e.preventDefault();fecha()});
+det.addEventListener('click',e=>{if(e.target===det||e.target.closest('[data-x]'))fecha();
+ const c=e.target.closest('[data-copia]');if(c)navigator.clipboard?.writeText(location.href).then(()=>c.textContent='Link copiado',()=>c.textContent='Não deu para copiar')});
+addEventListener('hashchange',mostra);addEventListener('popstate',mostra);
+
+/* Lançador */
+const lan=$('lan'),lq=$('lq'),lg=$('lg');let sel=0,LL=[];
+const lista=()=>{const t=lim(lq.value.trim()),peso=p=>{const n=lim(p.name);return n.startsWith(t)?0:n.split(/\W+/).some(w=>w.startsWith(t))?1:n.includes(t)?2:3};
+ LL=all().filter(p=>!t||lim([p.name,p.area,...(p.feat||[]),p.sum].join(' ')).includes(t)).map((p,i)=>({p,k:(t?peso(p)*1e4:0)+(favs.includes(p.id)?0:1e3)+i})).sort((a,b)=>a.k-b.k).map(x=>x.p);
+ sel=Math.max(0,Math.min(sel,LL.length-1));
+ lg.innerHTML=LL.length?LL.map((p,i)=>`<div class="li" role="option" id="lo${i}" data-i="${i}" aria-selected="${i===sel}" style="${cor(p)}"><span class="mini" aria-hidden="true">${ART[p.art]||ART.pasta}</span>${esc(curto(p.name))}</div>`).join(''):'<p class="empty">Nenhum projeto com esse nome.</p>';marca()};
+const marca=()=>{[...lg.querySelectorAll('.li')].forEach((e,i)=>e.setAttribute('aria-selected',i===sel));const e=$('lo'+sel);e?.scrollIntoView({block:'nearest'});lq.setAttribute('aria-activedescendant',e?e.id:'')};
+const vai=p=>{if(!p)return;lan.close();const s=site(p);if(s&&!ehPC(p)&&dados.links[s.u]!==false)window.open(s.u,'_blank','noopener');else abrir(p.id)};
+const abreLan=()=>{if(lan.open)return;if($('dlg').open)return;if(det.open)fecha();lq.value='';sel=0;lan.showModal();lista();lq.focus()};
+$('openLan').onclick=abreLan;$('lanX').onclick=()=>lan.close();
+lq.addEventListener('input',()=>{sel=0;lista()});
+lq.addEventListener('keydown',e=>{const E=[...lg.querySelectorAll('.li')],col=E.filter(x=>x.offsetTop===E[0].offsetTop).length||1,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:col,ArrowUp:-col}[e.key];
+ if(d&&!(lq.value&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))){e.preventDefault();const n=sel+d;if(n>=0&&n<LL.length)sel=n;marca()}
+ if(e.key==='Enter'){e.preventDefault();vai(LL[sel])}});
+lg.addEventListener('click',e=>{const o=e.target.closest('[data-i]');if(o)vai(LL[+o.dataset.i])});
+lan.addEventListener('click',e=>{if(e.target===lan)lan.close()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();lan.open?lan.close():abreLan()}});
+
+/* Cliques gerais */
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-fav]');if(v){const id=v.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];gravar('central-favoritos',favs);const on=favs.includes(id);v.setAttribute('aria-pressed',on);if(det.contains(v))v.textContent=on?'Tirar dos favoritos':'Favoritar';const noCard=!det.contains(v);if(!noCard||soFav)render();return}
+ const d=e.target.closest('[data-det]');if(d){abrir(d.dataset.det);return}
+ const x=e.target.closest('[data-del]');if(x){extra=extra.filter(p=>p.id!==x.dataset.del);gravar(KEY,extra);render()}});
+$('areaSel').innerHTML=AREAS.map(x=>`<option>${x.a}</option>`).join('');
+$('q').addEventListener('input',e=>{q=lim(e.target.value.trim());render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){area=b.dataset.a;b.focus();render()}});
+$('cFav').onclick=()=>{soFav=!soFav;render()};$('cObra').onclick=()=>{obra=!obra;render()};
+document.querySelectorAll('[data-tipo]').forEach(b=>b.onclick=()=>{tipo=tipo===b.dataset.tipo?'':b.dataset.tipo;render()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;gravar('central-vista',vista);render()});
+$('ord').onchange=e=>{ordem=e.target.value;gravar('central-ordem',ordem);render()};
+$('tema').onclick=()=>{const r=document.documentElement,esc=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,t=esc?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('central-tema',t)}catch(e){}};
+const dlg=$('dlg'),f=$('f');
+$('openAdd').onclick=()=>dlg.showModal();$('cancel').onclick=()=>dlg.close();
 f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
- const col=(AREAS.find(x=>x.a===d.area)||{}).c||'teal';
- extra.push({id:'p'+Date.now(),name:d.name,sum:d.sum,area:d.area,status:d.status,color:col,on:col==='gold'?'#1a2233':'',art:'pasta',feat:[],links:d.url?[{t:'Abrir',u:d.url}]:[],mine:true});
- save();f.reset();dlg.close();render()});
-render();
+ extra.push({id:'p'+Date.now(),name:d.name,sum:d.sum,area:d.area,status:d.status,color:(AREAS.find(x=>x.a===d.area)||{}).c||'teal',art:'pasta',feat:[],links:d.url?[{t:'Abrir',u:d.url}]:[],mine:true});
+ gravar(KEY,extra);f.reset();dlg.close();render()});
+
+/* Dados: o robô do GitHub confere datas, histórico e links todo dia e guarda na ramificação "status" */
+const pega=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const usa=d=>{if(d&&d.projetos&&d.links){dados=d;painel();render();if(det.open)mostra();$('foot').textContent=`${all().length} projetos. Datas, histórico e links conferidos no GitHub ${/^\d/.test(quando(d.em))?'em ':''}${quando(d.em)}.`}};
+$('foot').textContent=`${all().length} projetos.`;
+render();mostra();
+pega(`https://raw.githubusercontent.com/${DONO}/${REPO}/status/status.json`).catch(()=>pega('dados/status.json')).then(usa).catch(()=>{});
 }
 </script>
 </body>
