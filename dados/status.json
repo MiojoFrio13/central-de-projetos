@@ -1,5 +1,5 @@
 {
- "em": "2026-12-23T20:08:02.921Z",
+ "em": "2026-12-23T20:19:51.405Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -8,7 +8,8 @@
      "d": "2026-12-13T00:29:04Z",
      "m": "Publica central-fuvest a partir do artefato do Claude (versao de 12/12/2026)"
     }
-   ]
+   ],
+   "readme": true
   },
   "revisao-em-dia": {
    "data": "2026-12-13T00:36:52Z",
@@ -25,7 +26,8 @@
      "d": "2026-12-03T23:57:41Z",
      "m": "Inicializa repositório"
     }
-   ]
+   ],
+   "readme": true
   },
   "central-de-calculo": {
    "data": "2026-12-22T00:41:34Z",
@@ -38,7 +40,8 @@
      "d": "2026-12-22T00:37:36Z",
      "m": "Initial commit"
     }
-   ]
+   ],
+   "readme": true
   },
   "laboratorio-calculo": {
    "data": "2026-12-13T02:02:22Z",
@@ -47,7 +50,8 @@
      "d": "2026-12-13T02:02:22Z",
      "m": "Salva backup do Laboratório Visual de Cálculo e linka o código"
     }
-   ]
+   ],
+   "readme": true
   },
   "radar-medicina": {
    "data": "2026-12-16T00:05:07Z",
@@ -64,7 +68,8 @@
      "d": "2026-12-13T00:29:15Z",
      "m": "Publica radar-medicina a partir do artefato do Claude (versao de 12/12/2026)"
     }
-   ]
+   ],
+   "readme": true
   },
   "metro-sp": {
    "data": "2026-12-13T21:23:45Z",
@@ -81,7 +86,8 @@
      "d": "2026-12-13T20:54:15Z",
      "m": "Adiciona o mapa Metrô e trens de SP (promessa vs realidade) na Central e o backup em backups/metro-sp"
     }
-   ]
+   ],
+   "readme": true
   },
   "meridiano": {
    "data": "2026-12-20T15:25:08Z",
@@ -106,7 +112,8 @@
      "d": "2026-12-15T16:51:40Z",
      "m": "Importa o atlas Meridiano com mapas, fichas e ilustrações"
     }
-   ]
+   ],
+   "readme": true
   },
   "teia-coreanos-cblol": {
    "data": "2026-12-15T23:33:16Z",
@@ -123,7 +130,8 @@
      "d": "2026-12-15T18:34:23Z",
      "m": "Initial commit"
     }
-   ]
+   ],
+   "readme": true
   },
   "business-do-marcelo-youtube": {
    "data": "2026-12-20T15:26:07Z",
@@ -132,7 +140,8 @@
      "d": "2026-12-20T15:26:07Z",
      "m": "Versão pública: capítulos, acervo por nicho e caderno"
     }
-   ]
+   ],
+   "readme": true
   },
   "estante": {
    "data": "2026-12-20T15:00:24Z",
@@ -141,7 +150,8 @@
      "d": "2026-12-20T15:00:24Z",
      "m": "Estante v0.1: interface nova para o Calibre (adicionar, converter, enviar ao Kindle por cabo/MTP ou Send to Kindle)"
     }
-   ]
+   ],
+   "readme": true
   },
   "jogo-da-velha-5x5": {
    "data": "2026-12-20T15:48:32Z",
@@ -154,7 +164,8 @@
      "d": "2026-12-20T15:46:08Z",
      "m": "Jogo da velha 5x5 com 4 em linha e efeitos explosivos"
     }
-   ]
+   ],
+   "readme": true
   },
   "jogo-de-damas": {
    "data": "2026-12-20T16:14:11Z",
@@ -163,7 +174,8 @@
      "d": "2026-12-20T16:14:11Z",
      "m": "Jogo de damas com regras brasileiras e efeitos visuais"
     }
-   ]
+   ],
+   "readme": true
   },
   "painel-de-gastos": {
    "data": "2026-12-20T20:38:24Z",
@@ -172,7 +184,8 @@
      "d": "2026-12-20T20:38:24Z",
      "m": "Adiciona o painel pessoal Meu Saldo"
     }
-   ]
+   ],
+   "readme": true
   },
   "kanji-do-dia-a-dia": {
    "data": "2026-12-21T23:27:58Z",
@@ -197,7 +210,8 @@
      "d": "2026-12-21T22:49:45Z",
      "m": "Polimento final de temas e significados (Ações e Ideias)"
     }
-   ]
+   ],
+   "readme": true
   },
   "mural": {
    "data": "2026-12-22T23:28:03Z",
@@ -210,7 +224,8 @@
      "d": "2026-12-22T22:01:17Z",
      "m": "Mural: quadro de avisos no segundo monitor, com Google Agenda, recados e painel"
     }
-   ]
+   ],
+   "readme": true
   },
   "tecla-magica": {
    "data": "2026-12-22T23:27:55Z",
@@ -219,7 +234,8 @@
      "d": "2026-12-22T23:27:55Z",
      "m": "Tecla Mágica: caixinha por atalho que anota no Mural e no Obsidian, com IA local e Central"
     }
-   ]
+   ],
+   "readme": true
   },
   "cozinha-de-curriculos": {
    "data": "2026-12-23T00:03:03Z",
@@ -228,7 +244,8 @@
      "d": "2026-12-23T00:03:03Z",
      "m": "Cozinha de currículos: montador, receitas, tutorial e pesquisa"
     }
-   ]
+   ],
+   "readme": true
   },
   "milhao-bilhao-trilhao": {
    "data": "2026-12-23T00:45:42Z",
@@ -237,7 +254,8 @@
      "d": "2026-12-23T00:45:42Z",
      "m": "Publica a experiência 3D Milhão, bilhão, trilhão"
     }
-   ]
+   ],
+   "readme": true
   }
  },
  "links": {

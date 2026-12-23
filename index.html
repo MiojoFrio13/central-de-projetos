@@ -33,6 +33,7 @@ header{padding:44px 0 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
 header h1{font-size:clamp(38px,6.4vw,60px)}
 header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
+.head>div:first-child{flex:1 1 380px}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 .sq{width:46px;padding:0;display:grid;place-items:center}
 .sq svg{width:20px;height:20px}
@@ -52,10 +53,6 @@ header p{color:var(--mut);margin:10px 0 0;max-width:52ch;font-size:17.5px}
 .news i{width:10px;height:10px;border-radius:0 3px 3px 3px;background:var(--c)}
 .news span span{color:var(--mut)}
 .news span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.links-ok{font:700 21px/1.15 "Familjen Grotesk",system-ui,sans-serif;margin:0 0 4px;color:var(--good)}
-.links-ok.bad{color:var(--bad)}
-.badlist{margin:6px 0;padding:0;list-style:none}
-.badlist button{background:none;border:0;padding:4px 0;color:var(--bad);text-decoration:underline;text-align:left}
 @media(max-width:900px){.panel{grid-template-columns:1fr}.panel>section{padding:16px 0!important}.panel>section+section{border-left:0;border-top:1.5px solid var(--rule)}}
 
 /* Barra de abas e filtros */
@@ -156,6 +153,25 @@ dialog form input,dialog textarea,dialog select{border:1.5px solid var(--rule);b
 .rel small{display:block;color:var(--mut);font-size:14px}
 .x{flex:none}
 @media(max-width:700px){.dcols{grid-template-columns:1fr;gap:4px}.dbody{padding:20px 18px 26px}.shot{aspect-ratio:16/10}}
+/* Meus dados, checagem e continuar com IA */
+.jan{max-width:640px;max-height:calc(100dvh - 32px);overflow:auto}
+.jan>div{padding:26px;display:grid;gap:14px}
+.jan h2{font-size:28px}.jan h3{font-size:19px;margin-top:8px}.jan p{margin:0}
+.jan ul{margin:0;padding:0;list-style:none}
+.jan input[type=text],.jan textarea{border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper);width:100%}
+.jan .row{justify-content:flex-start}
+.jan input,.jan textarea{font-weight:400}
+@media(pointer:coarse){.sopc{display:none!important}}
+.dl li{border-top:1.5px solid var(--rule);padding:9px 0;display:flex;justify-content:space-between;gap:12px}
+.dl label{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:400;min-height:32px}.dl input{width:20px;height:20px}
+.ck li{border-top:1.5px solid var(--rule);padding:12px 0}.ck button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline}.ck button:focus-visible{outline:3px solid var(--blue)}
+.ck span{display:block;font-size:15px}
+.msg:empty{display:none}.msg{font-weight:700}
+.sit{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.sit button{background:none;border:0;padding:5px 0;text-align:left;width:100%;font-size:15px;line-height:1.3}.sit b{display:block}.sit button:hover b{text-decoration:underline}
+.sit .r{color:var(--bad)}.sit .g{color:var(--good)}
+.trab{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-block:1.5px solid var(--rule);padding:12px 0}
+.trab .btn{min-height:44px}
 /* Lançador */
 #lan{max-width:760px;margin-top:9vh}
 .lq{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
@@ -185,6 +201,7 @@ footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
       <div class="tools">
         <button class="btn" id="openLan">Abrir rápido <kbd>Ctrl K</kbd></button>
         <button class="btn ghost" id="openAdd">Adicionar projeto</button>
+        <button class="btn ghost" id="openDad">Meus dados</button>
         <button class="btn ghost sq" id="tema" aria-label="Trocar entre tema claro e escuro" title="Trocar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
       </div>
     </div>
@@ -222,6 +239,23 @@ footer{padding:22px 0 44px;color:var(--mut);font-size:14px}
   </form>
 </dialog>
 <dialog id="det" aria-labelledby="detH"></dialog>
+<dialog id="dad" class="jan" aria-labelledby="dadH"><div>
+  <div class="dtop"><h2 id="dadH">Meus dados</h2><button class="btn ghost x" data-fecha>Fechar</button></div>
+  <h3>Backup de tudo</h3>
+  <p>Estes projetos guardam seus dados só neste navegador. Se ele for limpo, tudo some.</p>
+  <ul class="dl" id="dadL"></ul>
+  <div class="row"><button class="btn" id="bkp">Baixar backup</button><button class="btn ghost" id="resB">Restaurar de um arquivo</button><input type="file" id="resF" accept=".json,application/json" hidden></div>
+  <p class="note" id="bkpN"></p>
+  <div id="resP" hidden></div>
+  <p class="msg" id="dadM" aria-live="polite"></p>
+  <h3 class="sopc">Pasta dos projetos neste PC</h3>
+  <p class="note sopc">Serve para o botão "Abrir no Cursor". Fica salva só neste navegador.</p>
+  <label class="sopc" style="font-size:14px">Caminho da pasta<input type="text" id="pcD" placeholder="C:\Users\voce\Documents\GitHub" spellcheck="false" autocomplete="off"></label>
+  <div class="row sopc"><button class="btn ghost" id="pcS">Salvar pasta</button></div>
+  <p class="msg" id="pcM" aria-live="polite"></p>
+</div></dialog>
+<dialog id="che" class="jan" aria-labelledby="cheH"></dialog>
+<dialog id="ia" class="jan" aria-labelledby="iaH"></dialog>
 <dialog id="lan" aria-label="Abrir rápido">
   <div class="lq"><input id="lq" type="text" autocomplete="off" placeholder="Digite o nome do projeto" aria-label="Digite o nome do projeto" role="combobox" aria-expanded="true" aria-controls="lg"><button class="btn ghost" id="lanX">Fechar</button></div>
   <div class="lg" id="lg" role="listbox" aria-label="Projetos"></div>
@@ -347,6 +381,11 @@ const LIGA=[
 /* Prints em prints/<id>.jpg. Sem print, a pasta mostra só o desenho. */
 const PRINTS=['business-do-marcelo-youtube','central-fuvest','cozinha-de-curriculos','jogo-da-velha-5x5','jogo-de-damas','kanji-do-dia-a-dia','laboratorio-calculo','meridiano','metro-sp','milhao-bilhao-trilhao','mural','painel-de-gastos','radar-medicina','tecla-magica','teia-coreanos-cblol'];
 
+/* Onde cada projeto guarda dados no navegador: [começo da chave, nome]. Tudo mora em miojofrio13.github.io, por isso a Central enxerga. */
+const GUARDA=[['meu-saldo','Meu Saldo'],['cozinha-curriculos','Cozinha de currículos'],['kanji-','Kanji do Dia a Dia'],['radar-','Radar Medicina'],['bacca-','Business do Marcelo YouTube'],['central-','Central de projetos']];
+/* Pasta no PC: igual ao nome do repositório, menos nestes casos. '' = ainda não está no PC. */
+const PASTA={'laboratorio-calculo':'laboratorio-visual-calculo','central-de-calculo':'','teia-coreanos-cblol':'','business-do-marcelo-youtube':'','jogo-de-damas':'','carreira-banco':''};
+
 const $=i=>document.getElementById(i);
 const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -397,13 +436,84 @@ addEventListener('resize',ligaMapa);document.fonts?.ready.then(ligaMapa);
 const acende=e=>{const id=e.target.closest('[data-st]')?.dataset.st;$('map').querySelectorAll('path').forEach(p=>p.classList.toggle('on',!!id&&(p.dataset.a===id||p.dataset.b===id)))};
 $('map').addEventListener('mouseover',acende);$('map').addEventListener('focusin',acende);
 
+/* Checagem: as regras de todo projeto da Central */
+const ehClaude=u=>/^https:\/\/claude\.ai\//.test(u);
+const faltas=p=>{const F=[],g=links(p).some(l=>ehGit(l.u)),m=site(p);
+ if(!g)F.push('O código não está no GitHub. Publique num repositório e ponha o link no card.');
+ if(g&&info(p).readme===false)F.push('Falta o README, que explica o que o projeto faz e como usar.');
+ if(m&&ehClaude(m.u))F.push(links(p).some(l=>!ehGit(l.u)&&!ehClaude(l.u))?'O botão principal abre no Claude, mas já existe uma cópia fora dele. Troque a ordem dos links.':'Só abre pelo Claude. Publique também no GitHub Pages.');
+ fora(p).forEach(l=>F.push(`O link "${l.t}" não abre.`));
+ return F};
+const checa=()=>BASE.map(p=>({p,F:faltas(p)})).filter(x=>x.F.length);
+const abreChe=()=>{const P=checa();$('che').innerHTML=`<div><div class="dtop"><h2 id="cheH">Checagem dos projetos</h2><button class="btn ghost x" data-fecha>Fechar</button></div>
+ <p>Todo projeto precisa ter código no GitHub, um README, abrir sem depender do Claude e ter os links funcionando.</p>
+ <p><b>${BASE.length-P.length} de ${BASE.length} em dia.</b></p>
+ ${P.length?`<ul class="ck">${P.map(x=>`<li><button data-det="${esc(x.p.id)}">${esc(x.p.name)}</button>${x.F.map(f=>`<span>${esc(f)}</span>`).join('')}</li>`).join('')}</ul>`:''}</div>`;$('che').showModal()};
+
+/* Backup: lê o que todos os sites do mesmo endereço guardaram neste navegador */
+const BK='central-ultimo-backup';
+const chaves=()=>{try{return Object.keys(localStorage).filter(k=>k!==BK)}catch(e){return[]}};
+const dono=k=>(GUARDA.find(g=>k.startsWith(g[0]))||[,'Outros dados'])[1];
+const grupos=K=>{const G={};K.forEach(k=>(G[dono(k)]??=[]).push(k));return G};
+const tam=n=>n<1024?'menos de 1 KB':(n/1024).toLocaleString('pt-BR',{maximumFractionDigits:0})+' KB';
+const avisoBackup=()=>{const tem=chaves().some(k=>!k.startsWith('central-')),u=ler(BK,null),d=u?Math.floor((Date.now()-new Date(u))/864e5):null;
+ return !tem?{t:'Backup',d:'Nenhum dado de projeto neste navegador'}:u===null?{t:'Nenhum backup ainda',d:'Há dados salvos só neste navegador',ruim:true}:{t:d>14?`Último backup há ${d} dias`:'Backup em dia',d:`Feito ${/^\d/.test(quando(u))?'em ':''}${quando(u)}`,ruim:d>14}};
+const pintaDados=()=>{const G=grupos(chaves()),N=Object.keys(G);
+ $('dadL').innerHTML=N.length?N.map(n=>`<li><span>${esc(n)}</span><span class="mut">${tam(G[n].reduce((t,k)=>t+(localStorage.getItem(k)||'').length,0))}</span></li>`).join(''):'<li>Nenhum dado salvo neste navegador ainda.</li>';
+ $('bkp').hidden=!N.length;const u=ler(BK,null);
+ $('bkpN').textContent=(u?`Último backup: ${quando(u)}. `:'')+'O arquivo contém seus gastos, currículos e anotações sem senha. Guarde-o num lugar só seu. O Revisão em Dia fica de fora porque já salva no Google Drive.'};
+const limpaRes=()=>{$('resP').hidden=true;$('resP').innerHTML='';$('resF').value=''};
+const abreDad=()=>{limpaRes();$('dadM').textContent=$('pcM').textContent='';$('pcD').value=ler('central-pasta-pc','');pintaDados();$('dad').showModal()};
+const rele=()=>{extra=ler(KEY,[]);favs=ler('central-favoritos',[]);if(!Array.isArray(extra))extra=[];if(!Array.isArray(favs))favs=[];painel();render();pintaDados()};
+$('bkp').onclick=()=>{const D={};chaves().forEach(k=>D[k]=localStorage.getItem(k));const em=new Date().toISOString();
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({tipo:'backup-central-de-projetos',versao:1,em,dados:D},null,1)],{type:'application/json'}));
+ a.download=`backup-projetos-${new Date().toLocaleDateString('sv')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);gravar(BK,em);pintaDados();painel();$('dadM').textContent='Backup baixado. Confira na pasta de downloads.'};
+$('resB').onclick=()=>$('resF').click();
+$('resF').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('dadM').textContent='';let j;
+ try{j=JSON.parse(await f.text());if(j.tipo!=='backup-central-de-projetos'||!j.dados||typeof j.dados!=='object'||!Object.keys(j.dados).length||Object.values(j.dados).some(v=>typeof v!=='string'))throw 0}
+ catch(x){limpaRes();$('dadM').textContent='Este arquivo não é um backup da Central. Nada foi alterado.';return}
+ const G=grupos(Object.keys(j.dados).filter(k=>k!==BK)),N=Object.keys(G),P=$('resP');
+ P.innerHTML=`<p><b>Backup de ${esc(new Date(j.em).toLocaleDateString('pt-BR'))}.</b> O que você marcar substitui o que está neste navegador. Feche as abas desses projetos antes.</p><ul class="dl">${N.map((n,i)=>`<li><label><input type="checkbox" value="${i}" checked>${esc(n)}</label></li>`).join('')}</ul><div class="row"><button class="btn" data-sim>Restaurar marcados</button><button class="btn ghost" data-nao>Cancelar</button></div>`;P.hidden=false;
+ P.querySelector('[data-nao]').onclick=limpaRes;
+ P.querySelector('[data-sim]').onclick=()=>{const K=[...P.querySelectorAll('input:checked')].flatMap(c=>G[N[+c.value]]);if(!K.length){$('dadM').textContent='Marque pelo menos um projeto.';return}
+  const antes=K.map(k=>[k,localStorage.getItem(k)]),volta=()=>{antes.forEach(([k])=>localStorage.removeItem(k));antes.forEach(([k,v])=>v!==null&&localStorage.setItem(k,v))};
+  try{K.forEach(k=>localStorage.setItem(k,j.dados[k]))}catch(x){volta();$('dadM').textContent='Não coube neste navegador. Nada foi alterado.';return}
+  limpaRes();rele();$('dadM').innerHTML='Dados restaurados. <button class="btn ghost" type="button">Desfazer</button>';
+  $('dadM').querySelector('button').onclick=()=>{volta();rele();$('dadM').textContent='Desfeito. Voltou ao que estava antes.'}}};
+$('pcS').onclick=()=>{const v=$('pcD').value.trim().replace(/^"|"$/g,'').replace(/[\\/]+$/,'');if(v&&!/^([a-z]:[\\/]|\/)/i.test(v)){$('pcM').textContent='Use o caminho completo, começando por C:\\';return}gravar('central-pasta-pc',v);$('pcD').value=v;$('pcM').textContent=v?'Pasta salva.':'Pasta removida.';if(det.open)mostra()};
+
+/* Pasta no PC, Cursor e texto para continuar com IA */
+const git=p=>links(p).map(l=>l.u.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)(?:\/tree\/[^/]+\/(.+))?$/)).find(Boolean);
+const pastaPC=p=>{const b=ler('central-pasta-pc',''),g=git(p),n=p.id in PASTA?PASTA[p.id]:g?g[2]+(g[3]?'/'+g[3]:''):'';return b&&n?b.replace(/\\/g,'/')+'/'+n:''};
+const textoIA=(p,q)=>{const I=info(p),pc=pastaPC(p),g=git(p),m=site(p);return [
+ `Quero continuar um projeto meu: ${p.name}.`,'',
+ `O que é: ${p.sum}`,`Situação: ${p.status}. Onde fica: ${p.host||'não informado'}.`,
+ m&&`Site: ${m.u}`,g?`Código: ${g[0]}`:'Código: ainda não está no GitHub.',
+ pc?`Pasta no meu PC: ${pc}`:g&&'Pasta no meu PC: confira se já existe; se não, clone o repositório.',
+ I.commits?.length&&'\nÚltimas mudanças:\n'+I.commits.slice(0,4).map(c=>`- ${new Date(c.d).toLocaleDateString('pt-BR')}: ${c.m}`).join('\n'),
+ `\nO que quero agora: ${q.trim()||'leia o projeto e me diga em que pé está e o que vale fazer em seguida.'}`,
+ '\nComo trabalhar:\n- Leia o README e o código antes de mudar qualquer coisa.\n- Confira se a cópia do PC está igual à do GitHub.\n- Mantenha o padrão que o projeto já usa e não apague arquivos sem me perguntar.\n- Teste antes de dizer que terminou.\n- No fim, atualize o GitHub e o card do projeto na Central de projetos.'
+ ].filter(x=>x||x==='').join('\n')};
+const abreIA=p=>{const d=$('ia');d.innerHTML=`<div><div class="dtop"><h2 id="iaH">Continuar com IA</h2><button class="btn ghost x" data-fecha>Fechar</button></div>
+ <label style="font-size:15px">O que você quer fazer em ${esc(curto(p.name))}?<textarea id="iaQ" rows="2" placeholder="Pode deixar em branco"></textarea></label>
+ <label style="font-size:15px">Texto pronto para colar no Claude ou no Codex<textarea id="iaT" rows="11" readonly></textarea></label>
+ <div class="row"><button class="btn" id="iaC">Copiar texto</button></div><p class="msg" id="iaM" aria-live="polite"></p></div>`;
+ const T=$('iaT'),at=()=>{T.value=textoIA(p,$('iaQ').value);$('iaM').textContent=''};at();$('iaQ').oninput=at;
+ $('iaC').onclick=async()=>{try{await navigator.clipboard.writeText(T.value);$('iaM').textContent='Copiado. Agora é só colar.'}catch(e){T.focus();T.select();$('iaM').textContent='Não deu para copiar sozinho. O texto está selecionado: aperte Ctrl+C.'}};
+ d.showModal();$('iaQ').focus()};
+const blocoTrab=p=>{if(p.mine)return'';const pc=pastaPC(p),base=ler('central-pasta-pc',''),toque=matchMedia('(pointer:coarse)').matches;
+ return `<div class="trab"><button class="btn" data-ia="${esc(p.id)}">Continuar com IA</button>${toque?'':pc?`<a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="cursor://file/${encodeURI(pc).replace(/#/g,'%23')}">Abrir no Cursor</a>`:base?'<span class="mut">Este projeto ainda não tem pasta no PC.</span>':'<button class="btn ghost" data-dad>Abrir no Cursor</button><span class="mut">Precisa informar a pasta uma vez.</span>'}</div>`};
+
 const painel=()=>{
  const R=all().filter(p=>info(p).data).sort((a,b)=>info(b).data.localeCompare(info(a).data));$('panel').hidden=!R.length;if(!R.length)return;
  const u=R[0],msg=p=>{const m=info(p).commits?.[0]?.m||'',n=curto(p.name)+':';return m.startsWith(n)?m.slice(n.length).trim():m};
- const conf=Object.keys(dados.links).length,ruins=all().filter(p=>fora(p).length);
+ const conf=Object.keys(dados.links).length,ruins=all().filter(p=>fora(p).length),pend=checa(),B=avisoBackup();
  $('panel').innerHTML=`<section><h2>Mexido por último</h2><button class="last" style="${cor(u)}" data-det="${esc(u.id)}">${PRINTS.includes(u.id)?`<img src="prints/${esc(u.id)}.jpg" alt="">`:`<span class="mini">${ART[u.art]||ART.pasta}</span>`}<span><strong>${esc(u.name)}</strong><span class="mut">Atualizado ${/^\d/.test(quando(info(u).data))?'em ':''}${quando(info(u).data)}</span></span></button></section>
  <section><h2>Novidades</h2><ul class="news">${R.slice(1,5).map(p=>`<li><button data-det="${esc(p.id)}" style="${cor(p)}"><i></i><span><b>${esc(curto(p.name))}</b> <span>${esc(msg(p))}</span></span><span class="mut">${quando(info(p).data)}</span></button></li>`).join('')}</ul></section>
- <section><h2>Links</h2>${conf?(ruins.length?`<p class="links-ok bad">${ruins.length===1?'1 projeto com link fora do ar':ruins.length+' projetos com link fora do ar'}</p><ul class="badlist">${ruins.map(p=>`<li><button data-det="${esc(p.id)}">${esc(curto(p.name))}</button></li>`).join('')}</ul>`:`<p class="links-ok">Todos os ${conf} links abrindo</p>`)+`<span class="mut">Conferido ${/^\d/.test(quando(dados.em))?'em ':''}${quando(dados.em)}</span>`:'<span class="mut">Ainda não conferidos.</span>'}</section>`};
+ <section><h2>Situação</h2><ul class="sit">
+ <li><button data-che><b class="${ruins.length?'r':'g'}">${!conf?'Links ainda não conferidos':ruins.length?`Fora do ar: ${ruins.map(p=>esc(curto(p.name))).join(', ')}`:`Os ${conf} links estão abrindo`}</b>${conf?`<span class="mut">Conferido ${/^\d/.test(quando(dados.em))?'em ':''}${quando(dados.em)}</span>`:''}</button></li>
+ <li><button data-che><b class="${pend.length?'r':'g'}">${pend.length?`${pend.length} ${pend.length===1?'projeto com pendência':'projetos com pendências'}`:'Todos seguem as regras'}</b><span class="mut">${BASE.length-pend.length} de ${BASE.length} em dia</span></button></li>
+ <li><button data-dad><b class="${B.ruim?'r':''}">${B.t}</b><span class="mut">${B.d}</span></button></li></ul></section>`};
 
 const render=()=>{
  const L=filtra(),mapa=vista==='mapa';
@@ -432,6 +542,7 @@ const mostra=()=>{const id=decodeURIComponent((location.hash.match(/^#pasta=(.+)
  <span class="st" style="--s:${S[p.status]||'#8a8f99'}"><i></i>${esc(p.status)}${I.data?`, atualizado ${/^\d/.test(quando(I.data))?'em ':''}${quando(I.data)}`:''}</span>
  ${fora(p).length?`<span class="off">Não abriu na última conferência: ${fora(p).map(l=>esc(l.t)).join(', ')}.</span>`:''}
  <div class="links">${O.map((l,i)=>`<a href="${esc(l.u)}" target="_blank" rel="noopener" class="${i?'sec':''}">${esc(l.t)}</a>`).join('')}<button class="sec" data-fav="${esc(p.id)}" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id)?'Tirar dos favoritos':'Favoritar'}</button><button class="sec" data-copia>Copiar link desta pasta</button></div>
+ ${blocoTrab(p)}
  <div class="dcols"><div><h3>O que faz</h3><p>${esc(p.sum)}</p>${p.feat?.length?`<ul class="ft">${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${p.host?`<h3>Onde fica</h3><p>${esc(p.host)}</p>`:''}</div>
  <div>${I.commits?.length?`<h3>Histórico</h3><ul class="hist">${I.commits.map(c=>`<li><time datetime="${esc(c.d)}">${quando(c.d)}</time>${esc(c.m)}</li>`).join('')}</ul>`:''}
  ${rel.length?`<h3>Conversa com</h3><ul class="rel">${rel.map(r=>`<li><button data-det="${esc(r.p.id)}">${esc(curto(r.p.name))}<small>${esc(r.t)}</small></button></li>`).join('')}</ul>`:''}</div></div></div></div>`;
@@ -450,7 +561,7 @@ const lista=()=>{const t=lim(lq.value.trim()),peso=p=>{const n=lim(p.name);retur
  lg.innerHTML=LL.length?LL.map((p,i)=>`<div class="li" role="option" id="lo${i}" data-i="${i}" aria-selected="${i===sel}" style="${cor(p)}"><span class="mini" aria-hidden="true">${ART[p.art]||ART.pasta}</span>${esc(curto(p.name))}</div>`).join(''):'<p class="empty">Nenhum projeto com esse nome.</p>';marca()};
 const marca=()=>{[...lg.querySelectorAll('.li')].forEach((e,i)=>e.setAttribute('aria-selected',i===sel));const e=$('lo'+sel);e?.scrollIntoView({block:'nearest'});lq.setAttribute('aria-activedescendant',e?e.id:'')};
 const vai=p=>{if(!p)return;lan.close();const s=site(p);if(s&&!ehPC(p)&&dados.links[s.u]!==false)window.open(s.u,'_blank','noopener');else abrir(p.id)};
-const abreLan=()=>{if(lan.open)return;if($('dlg').open)return;if(det.open)fecha();lq.value='';sel=0;lan.showModal();lista();lq.focus()};
+const abreLan=()=>{if(lan.open)return;if(['dlg','dad','che','ia'].some(i=>$(i).open))return;if(det.open)fecha();lq.value='';sel=0;lan.showModal();lista();lq.focus()};
 $('openLan').onclick=abreLan;$('lanX').onclick=()=>lan.close();
 lq.addEventListener('input',()=>{sel=0;lista()});
 lq.addEventListener('keydown',e=>{const E=[...lg.querySelectorAll('.li')],col=E.filter(x=>x.offsetTop===E[0].offsetTop).length||1,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:col,ArrowUp:-col}[e.key];
@@ -461,6 +572,12 @@ lan.addEventListener('click',e=>{if(e.target===lan)lan.close()});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();lan.open?lan.close():abreLan()}});
 
 /* Cliques gerais */
+['dad','che','ia'].forEach(i=>$(i).addEventListener('click',e=>{if(e.target===$(i)||e.target.closest('[data-fecha]'))$(i).close()}));
+$('openDad').onclick=abreDad;
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-dad]'))abreDad();else if(t.closest('[data-che]'))abreChe();
+ else if(t.closest('[data-ia]')){const p=acha(t.closest('[data-ia]').dataset.ia);if(p)abreIA(p)}
+ else if($('che').contains(t)&&t.closest('[data-det]'))$('che').close()},true);
 document.addEventListener('click',e=>{
  const v=e.target.closest('[data-fav]');if(v){const id=v.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];gravar('central-favoritos',favs);const on=favs.includes(id);v.setAttribute('aria-pressed',on);if(det.contains(v))v.textContent=on?'Tirar dos favoritos':'Favoritar';const noCard=!det.contains(v);if(!noCard||soFav)render();return}
  const d=e.target.closest('[data-det]');if(d){abrir(d.dataset.det);return}
