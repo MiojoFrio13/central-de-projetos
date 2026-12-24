@@ -28,7 +28,7 @@ for(const p of BASE){
     const d=await fetch(`https://api.github.com/repos/${g[1]}/${g[2]?`contents/${g[2]}/README.md`:'readme'}`,{headers:H});
     if(projetos[p.id]&&(d.ok||d.status===404))projetos[p.id].readme=d.ok;
   }
-  for(const l of p.links){if(pula(l.u)||l.u in links)continue;const ok=await abre(l.u);if(ok!==null)links[l.u]=ok;if(ok===false)console.log(`FORA DO AR  ${p.name}: ${l.u}`)}
+  for(const l of p.links){if(pula(l.u)||/privado/i.test(l.t)||l.u in links)continue;const ok=await abre(l.u);if(ok!==null)links[l.u]=ok;if(ok===false)console.log(`FORA DO AR  ${p.name}: ${l.u}`)}
 }
 if(!Object.keys(projetos).length)throw new Error('Nenhum projeto respondeu; mantenho os dados anteriores');
 writeFileSync(process.argv[2]||'status.json',JSON.stringify({em:new Date().toISOString(),projetos,links},null,1));
