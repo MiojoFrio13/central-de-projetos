@@ -1,5 +1,5 @@
 {
- "em": "2026-12-23T20:28:46.329Z",
+ "em": "2026-12-25T00:47:03.061Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -144,8 +144,12 @@
    "readme": true
   },
   "estante": {
-   "data": "2026-12-20T15:00:24Z",
+   "data": "2026-12-23T21:11:53Z",
    "commits": [
+    {
+     "d": "2026-12-23T21:11:53Z",
+     "m": "Adiciona a aba Links para baixar: guardar, editar e abrir links"
+    },
     {
      "d": "2026-12-20T15:00:24Z",
      "m": "Estante v0.1: interface nova para o Calibre (adicionar, converter, enviar ao Kindle por cabo/MTP ou Send to Kindle)"
@@ -257,6 +261,58 @@
    ],
    "readme": true
   },
+  "colecao-pokemon": {
+   "data": "2026-12-24T01:03:27Z",
+   "commits": [
+    {
+     "d": "2026-12-24T01:03:27Z",
+     "m": "Inclui os arquivos da coleção de 23/12/2026"
+    },
+    {
+     "d": "2026-12-24T01:02:59Z",
+     "m": "Guarda a cópia da coleção de 23/12/2026"
+    },
+    {
+     "d": "2026-12-24T01:00:25Z",
+     "m": "Central de Cartas Pokémon 3.10.0: app de Windows para catalogar cartas e reunir preços"
+    }
+   ],
+   "readme": true
+  },
+  "central-do-calculo-suprema": {
+   "data": "2026-12-24T13:47:22Z",
+   "commits": [
+    {
+     "d": "2026-12-24T13:47:22Z",
+     "m": "Central do Cálculo Suprema: aulas animadas, treino completo e laboratório"
+    }
+   ],
+   "readme": true
+  },
+  "filme-destrava": {
+   "data": "2026-12-24T13:58:35Z",
+   "commits": [
+    {
+     "d": "2026-12-24T13:58:35Z",
+     "m": "Filme DESTRAVA: guia, código e versão legendada"
+    }
+   ],
+   "readme": true
+  },
+  "saio-agora": {
+   "data": "2026-12-25T00:45:29Z",
+   "commits": [
+    {
+     "d": "2026-12-25T00:45:29Z",
+     "m": "Pula feriados e permite marcar dias sem aula"
+    },
+    {
+     "d": "2026-12-25T00:41:20Z",
+     "m": "Primeira versão: hora de sair, viagens, chuva e mochila"
+    }
+   ],
+   "readme": true
+  },
   "carreira-banco": {
    "data": "2026-12-23T20:27:11Z",
    "commits": [
@@ -302,6 +358,12 @@
   "https://github.com/MiojoFrio13/cozinha-de-curriculos": true,
   "https://miojofrio13.github.io/milhao-bilhao-trilhao/": true,
   "https://github.com/MiojoFrio13/milhao-bilhao-trilhao": true,
+  "https://miojofrio13.github.io/central-do-calculo-suprema/": true,
+  "https://github.com/MiojoFrio13/central-do-calculo-suprema": true,
+  "https://miojofrio13.github.io/filme-destrava/": true,
+  "https://github.com/MiojoFrio13/filme-destrava": true,
+  "https://miojofrio13.github.io/saio-agora/": true,
+  "https://github.com/MiojoFrio13/saio-agora": true,
   "https://miojofrio13.github.io/carreira-banco/": true,
   "https://github.com/MiojoFrio13/carreira-banco": true
  }

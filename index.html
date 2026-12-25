@@ -292,6 +292,7 @@ const ART={
  'colecao-pokemon':`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="24" y="8" width="104" height="104" rx="8"/><path d="M33 8v104" opacity=".5"/><rect x="42" y="18" width="22" height="30" rx="3"/><rect x="70" y="18" width="22" height="30" rx="3"/><rect x="98" y="18" width="22" height="30" rx="3" opacity=".5"/><rect x="42" y="58" width="22" height="30" rx="3" opacity=".5"/><g transform="rotate(8 91 74)"><rect x="66" y="50" width="38" height="52" rx="4" fill="var(--red)" fill-opacity=".12" stroke="var(--red)" stroke-width="3"/><path d="M66 76h14M90 76h14" stroke="var(--red)"/><circle cx="85" cy="76" r="6" stroke="var(--red)"/></g><path d="M142 64h16m-6-6 6 6-6 6"/><path d="M176 98V78M200 98V54M224 98V28" stroke-width="12" stroke-linecap="butt" opacity=".25"/><path d="M168 98h66"/><path d="M176 78l24-24 24-26" stroke="var(--red)" stroke-width="3"/><circle cx="176" cy="78" r="3" fill="var(--red)" stroke="var(--red)"/><circle cx="200" cy="54" r="3" fill="var(--red)" stroke="var(--red)"/><circle cx="224" cy="28" r="3" fill="var(--red)" stroke="var(--red)"/></svg>`,
  'central-do-calculo-suprema':`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="58" cy="46" r="32"/><path d="M58 14v64M26 46h64M35.4 23.4l45.2 45.2M80.6 23.4L35.4 68.6" opacity=".55"/><path d="M58 46V14A32 32 0 0 1 80.6 23.4z" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="3"/><path d="M102 46h18m-6-6 6 6-6 6"/><path d="M136 66l12-42 12 42 12-42 12 42 12-42 12 42 12-42 12 42z"/><path d="M148 24h72" stroke="var(--red)" stroke-width="3"/><path d="M26 92l11 7-11 7z" fill="currentColor"/><path d="M50 99h182" opacity=".35" stroke-width="4"/><path d="M50 99h98" stroke="var(--red)" stroke-width="4"/><circle cx="148" cy="99" r="5" fill="var(--red)" stroke="var(--red)"/></svg>`,
  'filme-destrava':`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="92" y="8" width="62" height="104" rx="8"/><path d="M106 94V28h34" stroke-width="5" opacity=".45"/><path d="M106 94c8-6 6-18 14-24s8-16 20-42" stroke="var(--red)" stroke-width="4" stroke-dasharray="1 7"/><circle cx="106" cy="94" r="5" fill="currentColor"/><path d="M134 28l6-9 6 9z" fill="var(--red)" stroke="var(--red)"/><path d="M20 26h50v18H20zM20 51h50v18H20zM20 76h50v18H20z"/><path d="M27 35h22M27 60h30M27 85h16" opacity=".55"/><path d="M174 60v0M184 48v24M194 34v52M204 46v28M214 26v68M224 44v32M234 54v12" stroke-width="4"/></svg>`,
+ 'saio-agora':`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 58l28-24 28 24"/><path d="M26 52v46h40V52"/><path d="M40 98V74h13v24"/><path d="M66 98h22c26 0 14-46 42-46h14" stroke="var(--red)" stroke-width="3" stroke-dasharray="1 8"/><rect x="96" y="82" width="42" height="24" rx="5"/><path d="M96 92h42M110 82v10M124 82v10" opacity=".6"/><circle cx="106" cy="107" r="4" fill="currentColor"/><circle cx="128" cy="107" r="4" fill="currentColor"/><circle cx="196" cy="58" r="42"/><path d="M196 24v6M196 86v6M162 58h6M224 58h6" opacity=".6"/><path d="M196 58l-17 17" stroke-width="4"/><path d="M196 58V33" stroke="var(--red)" stroke-width="4"/><circle cx="196" cy="58" r="4" fill="currentColor"/></svg>`,
  pasta:`<svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M60 24h46l12 14h82v70H60z"/><path d="M60 50h140" opacity=".5"/></svg>`
 };
 const BASE=[
@@ -379,6 +380,10 @@ const BASE=[
   sum:'O passo a passo de um filme 3D vertical de 2 min 30 s feito só com código: do roteiro em tabela à montagem do MP4. Mostra as 38 cenas, as vozes que falharam, a que deu certo e como repetir tudo no próximo vídeo.',
   feat:['10 passos, do roteiro ao MP4','38 cenas em Three.js para reaproveitar','Comparação de 6 tentativas de voz','Lista de conferência do próximo vídeo','Pedido pronto para colar no Claude'],
   links:[{t:'Abrir o guia',u:'https://miojofrio13.github.io/filme-destrava/'},{t:'Código',u:'https://github.com/MiojoFrio13/filme-destrava'}]},
+ {id:'saio-agora',name:'Saio agora?',host:'GitHub Pages (seus endereços e viagens ficam só no aparelho)',area:'Outros',status:'Público',color:'blue',art:'saio-agora',
+  sum:'Diz a que horas sair de casa para chegar no horário, contando o tempo que você realmente leva. Você marca quando saiu e quando chegou; com 5 viagens, ele passa a reservar o tempo que deu conta de 9 em cada 10.',
+  feat:['Contagem que muda de cor na hora de sair','Compara qual ônibus é mais rápido','Previsão de chuva soma 8 min','Mochila do dia','Rota no Maps e lembrete na Agenda'],
+  links:[{t:'Abrir app',u:'https://miojofrio13.github.io/saio-agora/'},{t:'Código',u:'https://github.com/MiojoFrio13/saio-agora'}]},
  {id:'carreira-banco',name:'Carreira em banco',host:'GitHub Pages (também tem versão no Claude)',area:'Carreira',status:'Público',color:'gold',on:'#1a2233',art:'banco',
   sum:'Guia visual em 8 páginas para quem estuda Economia e quer trabalhar em banco: seis trilhas de carreira, o que estudar a cada semestre, as certificações da ANBIMA de 2026 e quando os bancos abrem vaga.',
   feat:['6 trilhas','5 fases, do 1º ao 8º semestre','Certificações de 2026','Processos seletivos','Salva em PDF'],
@@ -387,6 +392,7 @@ const BASE=[
 
 /* Projetos que conversam entre si: [id, id, como se ligam]. Aparece nos detalhes e no mapa. */
 const LIGA=[
+ ['saio-agora','metro-sp','Os dois tratam do transporte de São Paulo'],
  ['filme-destrava','milhao-bilhao-trilhao','O filme nasceu do estilo 3D desta experiência'],
  ['tecla-magica','mural','A Tecla Mágica manda recados para a parede do Mural'],
  ['central-fuvest','radar-medicina','Os dois simulam notas de vestibular'],
@@ -397,10 +403,10 @@ const LIGA=[
  ['jogo-da-velha-5x5','jogo-de-damas','Jogos de tabuleiro no navegador']
 ];
 /* Prints em prints/<id>.jpg. Sem print, a pasta mostra só o desenho. */
-const PRINTS=['carreira-banco','central-do-calculo-suprema','business-do-marcelo-youtube','central-fuvest','cozinha-de-curriculos','filme-destrava','jogo-da-velha-5x5','jogo-de-damas','kanji-do-dia-a-dia','laboratorio-calculo','meridiano','metro-sp','milhao-bilhao-trilhao','mural','painel-de-gastos','radar-medicina','tecla-magica','teia-coreanos-cblol'];
+const PRINTS=['carreira-banco','central-do-calculo-suprema','business-do-marcelo-youtube','central-fuvest','cozinha-de-curriculos','filme-destrava','jogo-da-velha-5x5','jogo-de-damas','kanji-do-dia-a-dia','laboratorio-calculo','meridiano','metro-sp','milhao-bilhao-trilhao','mural','painel-de-gastos','radar-medicina','saio-agora','tecla-magica','teia-coreanos-cblol'];
 
 /* Onde cada projeto guarda dados no navegador: [começo da chave, nome]. Tudo mora em miojofrio13.github.io, por isso a Central enxerga. */
-const GUARDA=[['meu-saldo','Meu Saldo'],['cozinha-curriculos','Cozinha de currículos'],['kanji-','Kanji do Dia a Dia'],['radar-','Radar Medicina'],['bacca-','Business do Marcelo YouTube'],['central.suprema','Central do Cálculo Suprema'],['central-','Central de projetos']];
+const GUARDA=[['saio-agora','Saio agora?'],['meu-saldo','Meu Saldo'],['cozinha-curriculos','Cozinha de currículos'],['kanji-','Kanji do Dia a Dia'],['radar-','Radar Medicina'],['bacca-','Business do Marcelo YouTube'],['central.suprema','Central do Cálculo Suprema'],['central-','Central de projetos']];
 /* Pasta no PC: igual ao nome do repositório, menos nestes casos. '' = ainda não está no PC. */
 const PASTA={'laboratorio-calculo':'laboratorio-visual-calculo','central-de-calculo':'','teia-coreanos-cblol':'','business-do-marcelo-youtube':'','jogo-de-damas':''};
 
