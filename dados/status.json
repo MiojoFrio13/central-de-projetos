@@ -1,5 +1,5 @@
 {
- "em": "2026-12-25T00:47:03.061Z",
+ "em": "2026-12-26T02:06:30.163Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -218,8 +218,12 @@
    "readme": true
   },
   "mural": {
-   "data": "2026-12-22T23:28:03Z",
+   "data": "2026-12-26T00:00:49Z",
    "commits": [
+    {
+     "d": "2026-12-26T00:00:49Z",
+     "m": "Folha do dia estica na horizontal, com segunda coluna em dia cheio"
+    },
     {
      "d": "2026-12-22T23:28:03Z",
      "m": "Mural 1.4: recebe recados de outros programas pela pasta de entrada"
@@ -300,8 +304,16 @@
    "readme": true
   },
   "saio-agora": {
-   "data": "2026-12-25T00:45:29Z",
+   "data": "2026-12-25T01:47:36Z",
    "commits": [
+    {
+     "d": "2026-12-25T01:47:36Z",
+     "m": "Faixa de chegada calibrada com ônibus reais"
+    },
+    {
+     "d": "2026-12-25T01:45:10Z",
+     "m": "Ônibus ao vivo pelo GPS da SPTrans"
+    },
     {
      "d": "2026-12-25T00:45:29Z",
      "m": "Pula feriados e permite marcar dias sem aula"
@@ -309,6 +321,16 @@
     {
      "d": "2026-12-25T00:41:20Z",
      "m": "Primeira versão: hora de sair, viagens, chuva e mochila"
+    }
+   ],
+   "readme": true
+  },
+  "calendario-dos-vestibulares": {
+   "data": "2026-12-26T02:04:26Z",
+   "commits": [
+    {
+     "d": "2026-12-26T02:04:26Z",
+     "m": "Publica o calendario dos vestibulares (ingresso 2027)"
     }
    ],
    "readme": true
@@ -364,6 +386,8 @@
   "https://github.com/MiojoFrio13/filme-destrava": true,
   "https://miojofrio13.github.io/saio-agora/": true,
   "https://github.com/MiojoFrio13/saio-agora": true,
+  "https://miojofrio13.github.io/calendario-dos-vestibulares/": true,
+  "https://github.com/MiojoFrio13/calendario-dos-vestibulares": true,
   "https://miojofrio13.github.io/carreira-banco/": true,
   "https://github.com/MiojoFrio13/carreira-banco": true
  }
