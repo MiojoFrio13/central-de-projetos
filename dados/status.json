@@ -1,5 +1,5 @@
 {
- "em": "2026-12-26T02:06:30.163Z",
+ "em": "2026-12-28T01:56:32.398Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -326,11 +326,41 @@
    "readme": true
   },
   "calendario-dos-vestibulares": {
-   "data": "2026-12-26T02:04:26Z",
+   "data": "2026-12-28T01:55:54Z",
    "commits": [
+    {
+     "d": "2026-12-28T01:55:54Z",
+     "m": "README: uma cor para cada etapa"
+    },
+    {
+     "d": "2026-12-28T01:33:44Z",
+     "m": "Leva a cor de cada etapa para o site todo"
+    },
+    {
+     "d": "2026-12-28T01:24:14Z",
+     "m": "Mais contraste e uma cor para cada etapa"
+    },
+    {
+     "d": "2026-12-26T02:10:01Z",
+     "m": "Datas conferidas, selo de confianca e arquivo para o Google Agenda"
+    },
     {
      "d": "2026-12-26T02:04:26Z",
      "m": "Publica o calendario dos vestibulares (ingresso 2027)"
+    }
+   ],
+   "readme": true
+  },
+  "central-de-questoes": {
+   "data": "2026-12-27T21:46:00Z",
+   "commits": [
+    {
+     "d": "2026-12-27T21:46:00Z",
+     "m": "Trilha de lições interativas e leitor de PDF com caneta"
+    },
+    {
+     "d": "2026-12-27T01:31:53Z",
+     "m": "Central de questões: app, testes e exemplos inventados"
     }
    ],
    "readme": true
@@ -388,6 +418,8 @@
   "https://github.com/MiojoFrio13/saio-agora": true,
   "https://miojofrio13.github.io/calendario-dos-vestibulares/": true,
   "https://github.com/MiojoFrio13/calendario-dos-vestibulares": true,
+  "https://script.google.com/macros/s/AKfycbxDbsKSV1H-VR7vu9BtgUjEhLN5Yz_zmmxoJlEsvhpYR8zE_s7DkZgOnJ73sdVg8KXA/exec": true,
+  "https://github.com/MiojoFrio13/central-de-questoes": true,
   "https://miojofrio13.github.io/carreira-banco/": true,
   "https://github.com/MiojoFrio13/carreira-banco": true
  }
