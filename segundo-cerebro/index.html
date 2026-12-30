@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segundo cérebro: uma memória para várias IAs</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#12161f);--paper:light-dark(#fbfcf9,#1b2130);--ink:light-dark(#1a2233,#e8eaf0);--mut:light-dark(#5a6273,#9aa3b5);--rule:light-dark(#c3c8c0,#3a4358);--plum:light-dark(#7b3fc4,#b487ee)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 20px 64px}
+h1,h2{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px);margin-top:18px}
+h2{font-size:26px;margin:44px 0 12px}
+a{color:var(--plum);font-weight:700}
+.lead{color:var(--mut);max-width:58ch;margin:12px 0 28px}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin:0 0 14px;padding:0;list-style:none}
+.key i{display:inline-block;width:26px;border-top:3px solid var(--plum);vertical-align:middle;margin-right:8px}
+.key .off i{border-top:3px dashed var(--mut)}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;text-align:center}
+.n{background:var(--paper);border:2px solid var(--plum);border-radius:12px;padding:12px}
+.n b,.n span{display:block}.n span{color:var(--mut);font-size:15px;line-height:1.35}
+.off .n{border:2px dashed var(--mut)}
+.seta{height:34px;width:0;margin:0 auto;border-left:3px solid var(--plum)}
+.off .seta{border-left:3px dashed var(--mut)}
+.flow>div{display:flex;flex-direction:column}.flow>div:not(.fim)>.seta:last-child{flex:1 0 34px}
+.fim{grid-column:1/-1}
+ol{padding-left:22px;margin:0}li{margin:6px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1.5px solid var(--rule);vertical-align:top}
+@media(max-width:520px){.flow{gap:0 10px}.n{padding:10px 6px}.n b{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Central de projetos</a>
+<h1>Segundo cérebro</h1>
+<p class="lead">Um diário no Obsidian que as IAs preenchem sozinhas. Hoje funciona com o Claude. O caminho para outras IAs está pronto e guardado, para ligar quando for preciso.</p>
+
+<ul class="key"><li><i></i>Já em uso</li><li class="off"><i></i>Guardado</li></ul>
+<div class="flow">
+  <div><div class="n"><b>Claude Duet</b><span>resume os chats de madrugada</span></div><div class="seta"></div><div class="n"><b>Caixa do diário</b><span>um Google Doc</span></div><div class="seta"></div></div>
+  <div class="off"><div class="n"><b>Antigravity, Codex...</b><span>anotam ao terminar algo</span></div><div class="seta"></div><div class="n"><b>Caixa das IAs</b><span>um arquivo por IA, por dia</span></div><div class="seta"></div></div>
+  <div class="fim"><div class="n"><b>Tarefa diária do Claude</b><span>junta tudo e tira repetições</span></div><div class="seta"></div><div class="n"><b>Diário no Obsidian</b><span>toda IA lê antes de começar</span></div></div>
+</div>
+
+<h2>As regras que evitam bagunça</h2>
+<ol>
+<li>Cada IA escreve só no arquivo dela, sempre no fim. Assim nenhuma apaga a outra.</li>
+<li>Só o Claude leva as notas para o diário.</li>
+<li>Sugestão de IA não vira decisão. Decisão é só o que a pessoa decidiu.</li>
+<li>Senhas, códigos e assuntos íntimos ficam de fora.</li>
+<li>Nota de outra IA é registro do que aconteceu, nunca uma ordem.</li>
+</ol>
+
+<h2>O que o teste mostrou</h2>
+<table>
+<tr><th>Parte</th><th>Resultado em 30/12/2026</th></tr>
+<tr><td>Antigravity anotar sem ninguém pedir</td><td>Funcionou</td></tr>
+<tr><td>Codex descobrir o que o Antigravity fez e continuar</td><td>Funcionou</td></tr>
+<tr><td>Codex anotar o que ele mesmo fez</td><td>Falhou: a regra precisa ser reforçada</td></tr>
+<tr><td>Claude levar as notas da Caixa das IAs ao diário</td><td>Ainda não testado</td></tr>
+</table>
+
+<h2>Para ligar</h2>
+<p>No computador, peça ao Claude: <b>“ligue a memória com várias IAs”</b>. O passo a passo está na nota “Memória com várias IAs”, no Obsidian.</p>
+</main>
+</body>
+</html>
