@@ -1,5 +1,5 @@
 {
- "em": "2026-12-30T22:23:35.098Z",
+ "em": "2026-12-30T22:29:13.150Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -44,8 +44,12 @@
    "readme": true
   },
   "laboratorio-calculo": {
-   "data": "2026-12-13T02:02:22Z",
+   "data": "2026-12-30T22:23:35Z",
    "commits": [
+    {
+     "d": "2026-12-30T22:23:35Z",
+     "m": "Atualiza a copia do Laboratorio de Calculo e a conferencia dos projetos"
+    },
     {
      "d": "2026-12-13T02:02:22Z",
      "m": "Salva backup do Laboratório Visual de Cálculo e linka o código"
@@ -479,6 +483,16 @@
    ],
    "readme": true
   },
+  "tempo-em-reels": {
+   "data": "2026-12-30T22:27:18Z",
+   "commits": [
+    {
+     "d": "2026-12-30T22:27:18Z",
+     "m": "Publica a calculadora Tempo em Reels"
+    }
+   ],
+   "readme": true
+  },
   "carreira-banco": {
    "data": "2026-12-23T20:27:11Z",
    "commits": [
@@ -549,6 +563,8 @@
   "https://github.com/MiojoFrio13/closet-virtual": true,
   "https://miojofrio13.github.io/mapa-mental-e-lousa/": true,
   "https://github.com/MiojoFrio13/mapa-mental-e-lousa": true,
+  "https://miojofrio13.github.io/tempo-em-reels/": true,
+  "https://github.com/MiojoFrio13/tempo-em-reels": true,
   "https://miojofrio13.github.io/carreira-banco/": true,
   "https://github.com/MiojoFrio13/carreira-banco": true
  }
