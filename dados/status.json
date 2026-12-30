@@ -1,5 +1,5 @@
 {
- "em": "2026-12-28T01:56:32.398Z",
+ "em": "2026-12-30T22:23:35.098Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -144,8 +144,12 @@
    "readme": true
   },
   "estante": {
-   "data": "2026-12-23T21:11:53Z",
+   "data": "2026-12-30T22:23:02Z",
    "commits": [
+    {
+     "d": "2026-12-30T22:23:02Z",
+     "m": "Guarda o icone do app"
+    },
     {
      "d": "2026-12-23T21:11:53Z",
      "m": "Adiciona a aba Links para baixar: guardar, editar e abrir links"
@@ -236,8 +240,12 @@
    "readme": true
   },
   "tecla-magica": {
-   "data": "2026-12-22T23:27:55Z",
+   "data": "2026-12-30T22:23:00Z",
    "commits": [
+    {
+     "d": "2026-12-30T22:23:00Z",
+     "m": "Abre direto na caixinha com --anotar (botao do PhoneBox)"
+    },
     {
      "d": "2026-12-22T23:27:55Z",
      "m": "Tecla Mágica: caixinha por atalho que anota no Mural e no Obsidian, com IA local e Central"
@@ -365,6 +373,112 @@
    ],
    "readme": true
   },
+  "arvore-da-familia": {
+   "data": "2026-12-26T02:09:36Z",
+   "commits": [
+    {
+     "d": "2026-12-26T02:09:36Z",
+     "m": "Árvore da família: primeira versão pública do código"
+    }
+   ],
+   "readme": true
+  },
+  "phonebox-painel-ias": {
+   "data": "2026-12-29T20:39:47Z",
+   "commits": [
+    {
+     "d": "2026-12-29T20:39:47Z",
+     "m": "Paineis, atalhos e instaladores do PhoneBox no Moto G7"
+    }
+   ],
+   "readme": true
+  },
+  "jogo-da-velha": {
+   "data": "2026-12-29T20:39:30Z",
+   "commits": [
+    {
+     "d": "2026-12-29T20:39:30Z",
+     "m": "Jogo da velha 3x3 com placar e vez alternada"
+    }
+   ],
+   "readme": true
+  },
+  "do-manga-ao-video": {
+   "data": "2026-12-29T20:39:38Z",
+   "commits": [
+    {
+     "d": "2026-12-29T20:39:38Z",
+     "m": "Guia Do manga ao video e scripts de animacao em camadas"
+    }
+   ],
+   "readme": true
+  },
+  "chances-mega-sena": {
+   "data": "2026-12-30T00:23:09Z",
+   "commits": [
+    {
+     "d": "2026-12-30T00:23:09Z",
+     "m": "Cria o programa Chances da Mega-Sena"
+    }
+   ],
+   "readme": true
+  },
+  "segundo-cerebro": {
+   "data": "2026-12-30T15:15:36Z",
+   "commits": [
+    {
+     "d": "2026-12-30T15:15:36Z",
+     "m": "Adiciona Segundo cérebro à Central de Projetos"
+    }
+   ],
+   "readme": true
+  },
+  "simulador-juros-compostos": {
+   "data": "2026-12-30T15:23:30Z",
+   "commits": [
+    {
+     "d": "2026-12-30T15:23:30Z",
+     "m": "Simulador de juros compostos: primeira versão no GitHub"
+    }
+   ],
+   "readme": true
+  },
+  "closet-virtual": {
+   "data": "2026-12-30T16:42:10Z",
+   "commits": [
+    {
+     "d": "2026-12-30T16:42:10Z",
+     "m": "README com o link do site"
+    },
+    {
+     "d": "2026-12-30T15:53:26Z",
+     "m": "Travar, cesto, vestir hoje, mapa de combinacoes, 3D e forca do recorte"
+    },
+    {
+     "d": "2026-12-30T15:10:05Z",
+     "m": "Animacoes refeitas e provador de looks"
+    },
+    {
+     "d": "2026-12-30T15:02:18Z",
+     "m": "Visual novo: closet planejado com luz de LED"
+    },
+    {
+     "d": "2026-12-30T14:57:30Z",
+     "m": "Meu closet: primeira versao"
+    }
+   ],
+   "readme": true
+  },
+  "mapa-mental-e-lousa": {
+   "data": "2026-12-30T17:32:52Z",
+   "commits": [
+    {
+     "d": "2026-12-30T17:32:52Z",
+     "m": "Mapa Mental e Lousa: primeira versão do site"
+    }
+   ],
+   "readme": true
+  },
   "carreira-banco": {
    "data": "2026-12-23T20:27:11Z",
    "commits": [
@@ -420,6 +534,21 @@
   "https://github.com/MiojoFrio13/calendario-dos-vestibulares": true,
   "https://script.google.com/macros/s/AKfycbxDbsKSV1H-VR7vu9BtgUjEhLN5Yz_zmmxoJlEsvhpYR8zE_s7DkZgOnJ73sdVg8KXA/exec": true,
   "https://github.com/MiojoFrio13/central-de-questoes": true,
+  "https://github.com/MiojoFrio13/arvore-da-familia": true,
+  "https://miojofrio13.github.io/jogo-da-velha/": true,
+  "https://github.com/MiojoFrio13/jogo-da-velha": true,
+  "https://miojofrio13.github.io/do-manga-ao-video/": true,
+  "https://github.com/MiojoFrio13/do-manga-ao-video": true,
+  "https://miojofrio13.github.io/chances-mega-sena/": true,
+  "https://github.com/MiojoFrio13/chances-mega-sena": true,
+  "https://miojofrio13.github.io/central-de-projetos/segundo-cerebro/": true,
+  "https://github.com/MiojoFrio13/central-de-projetos/tree/main/segundo-cerebro": true,
+  "https://miojofrio13.github.io/simulador-juros-compostos/": true,
+  "https://github.com/MiojoFrio13/simulador-juros-compostos": true,
+  "https://miojofrio13.github.io/closet-virtual/": true,
+  "https://github.com/MiojoFrio13/closet-virtual": true,
+  "https://miojofrio13.github.io/mapa-mental-e-lousa/": true,
+  "https://github.com/MiojoFrio13/mapa-mental-e-lousa": true,
   "https://miojofrio13.github.io/carreira-banco/": true,
   "https://github.com/MiojoFrio13/carreira-banco": true
  }
