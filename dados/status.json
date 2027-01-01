@@ -1,5 +1,5 @@
 {
- "em": "2027-01-01T03:42:04.673Z",
+ "em": "2027-01-01T03:55:10.848Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -306,8 +306,12 @@
    "readme": true
   },
   "filme-destrava": {
-   "data": "2026-12-24T13:58:35Z",
+   "data": "2027-01-01T03:48:47Z",
    "commits": [
+    {
+     "d": "2027-01-01T03:48:47Z",
+     "m": "Guia: compara o codigo do filme com o kit do WillianIA"
+    },
     {
      "d": "2026-12-24T13:58:35Z",
      "m": "Filme DESTRAVA: guia, código e versão legendada"
@@ -388,8 +392,20 @@
    "readme": true
   },
   "phonebox-painel-ias": {
-   "data": "2026-12-29T20:39:47Z",
+   "data": "2027-01-01T03:48:45Z",
    "commits": [
+    {
+     "d": "2027-01-01T03:48:45Z",
+     "m": "Guia do Moto G7: root, controle de carga e repouso"
+    },
+    {
+     "d": "2027-01-01T03:48:45Z",
+     "m": "LED de estado no microfone do Discord e na Luz de noite"
+    },
+    {
+     "d": "2026-12-31T17:55:06Z",
+     "m": "Repouso: o G7 dorme quando o PC desliga"
+    },
     {
      "d": "2026-12-29T20:39:47Z",
      "m": "Paineis, atalhos e instaladores do PhoneBox no Moto G7"
