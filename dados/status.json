@@ -1,5 +1,5 @@
 {
- "em": "2026-12-30T23:02:41.217Z",
+ "em": "2027-01-01T03:42:04.673Z",
  "projetos": {
   "central-fuvest": {
    "data": "2026-12-13T00:29:04Z",
@@ -499,6 +499,16 @@
     {
      "d": "2026-12-30T23:01:34Z",
      "m": "Publica o Controle por gestos"
+    }
+   ],
+   "readme": true
+  },
+  "ligar-pc": {
+   "data": "2027-01-01T03:41:05Z",
+   "commits": [
+    {
+     "d": "2027-01-01T03:41:05Z",
+     "m": "Ligar PC: bot no Moto G7, servico no Windows e passo a passo"
     }
    ],
    "readme": true
