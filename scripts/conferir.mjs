@@ -18,13 +18,15 @@ async function abre(u){
   }
   return false;
 }
+// O robô do GitHub não lê os repositórios privados: para eles vale a última conferência feita no PC (dados/status.json)
+let antes={};try{antes=JSON.parse(readFileSync(new URL('../dados/status.json',import.meta.url),'utf8')).projetos}catch{}
 const projetos={},links={};
 for(const p of BASE){
   const g=p.links.map(l=>l.u.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)(?:\/tree\/[^/]+\/(.+))?$/)).find(Boolean);
   if(g){
     const r=await fetch(`https://api.github.com/repos/${g[1]}/commits?per_page=5${g[2]?`&path=${encodeURIComponent(g[2])}`:''}`,{headers:H});
     if(r.ok){const c=(await r.json()).map(x=>({d:x.commit.committer.date,m:x.commit.message.split('\n')[0]}));if(c.length)projetos[p.id]={data:c[0].d,commits:c}}
-    else console.error(`${p.id}: GitHub respondeu ${r.status}`);
+    else{console.error(`${p.id}: GitHub respondeu ${r.status}${antes[p.id]?'; mantive a data anterior':''}`);if(antes[p.id])projetos[p.id]=antes[p.id]}
     const d=await fetch(`https://api.github.com/repos/${g[1]}/${g[2]?`contents/${g[2]}/README.md`:'readme'}`,{headers:H});
     if(projetos[p.id]&&(d.ok||d.status===404))projetos[p.id].readme=d.ok;
   }
